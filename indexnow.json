@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-12T20:22:14.572153+00:00",
+  "http": 200,
+  "urls": [
+    "https://politicodigitale.eu/nido-cavazzoni-bologna"
+  ],
+  "pages": {
+    "https://politicodigitale.eu/": "1b13b1500d1fbb16b8ba523ecb9d9c668d8219cdc724ad1e0ece2da80f9dbae3",
+    "https://politicodigitale.eu/proposta": "58a225f91db65bd26f2e448b47e10089dd4914d4a50eccd518b01e0879b5addb",
+    "https://politicodigitale.eu/temi": "0ab199f6d4dc5fc8e9bf2fcdf6cfe6c1c8294cf3149805396df5b9350a028064",
+    "https://politicodigitale.eu/notizie-2026-12-11": "8f1dd04b15514bf4a72f32f148de527ce906226d3929424e1b102f17616a316b",
+    "https://politicodigitale.eu/video": "71f98b0c449596eff3c68187edda35cda6739f9969d86cbe678562f4a2e6a021",
+    "https://politicodigitale.eu/nido-cavazzoni-bologna": "20bc3a7d253c63f12922d39769221a5bbf7160ffd902c4d91dd6c4676847d3e5",
+    "https://politicodigitale.eu/sistema": "e0dd5a46cd4314ac6c98683fe056229eb96550edf232c51925e82cb88fee0aec"
+  }
+}
