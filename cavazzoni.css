@@ -1,0 +1,35 @@
+.cav { max-width: 1360px; font-size: clamp(1rem, 1.2vw, 1.16rem); }
+.cav a:not(.pd-button) { font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+.cav a:not(.pd-button):hover { color: var(--pd-red); }
+.cav-lead, .cav-row { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(26px, 4vw, 78px); align-items: start; }
+.cav-lead { padding: .5vw 0 1.7rem; }
+.cav h1 { font: 900 clamp(46px, 5.2vw, 80px)/.93 var(--pd-font-display); text-transform: uppercase; color: var(--pd-green); text-wrap: balance; }
+.cav .rubric { margin-bottom: .85rem; }
+.cav-lead h1 + p, .cav h2 + p, .cav-row p + p { margin-top: 1.1rem; }
+.cav-lead .pd-button { margin-top: 1.4rem; }
+.cav .movie { outline: 1px solid var(--pd-line); }
+.cav-sign { font-size: .88rem; padding-bottom: 1.25rem; }
+.cav-row { padding-block: clamp(30px, 4.2vw, 64px); border-top: 1px solid var(--pd-line-dark); }
+.cav-row h2 { color: var(--pd-green); font-size: clamp(37px, 3.65vw, 55px); text-wrap: balance; }
+.cav-row code { font-size: .96em; font-weight: 700; user-select: all; overflow-wrap: anywhere; }
+.cav-bars { background: var(--pd-tint); padding: clamp(18px, 2.2vw, 34px); }
+.cav-bars dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3em 1em; margin-bottom: 1.1em; color: var(--pd-green); }
+.cav-bars dl > div::after { content: ''; width: 100%; height: .55em; background: currentColor; }
+.cav-bars dl > div + div { color: var(--pd-red); }
+.cav-bars dl > div + div::after { background: linear-gradient(to right, currentColor 78.55%, #cbd9cc 78.55%); }
+.cav-bars dt { font-weight: 700; }
+.cav-bars dd { font: 900 clamp(34px, 3vw, 52px)/1 var(--pd-font-display); }
+.cav-bars p, .cav-notes { font-size: .9rem; }
+.cav ol { margin: 0; padding-left: 1.4em; }
+.cav li::marker { color: var(--pd-red); font-weight: 700; }
+.cav li { padding-left: .4em; }
+.cav li + li, .cav-notes p + p { margin-top: 1em; }
+.cav-notes { border-top: 2px solid var(--pd-green); padding-block: 1.6em; }
+.cav-notes p { max-width: 96ch; }
+@media (max-width: 860px) {
+  .cav-lead, .cav-row { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; }
+  .cav h1 { font-size: clamp(44px, 9.5vw, 70px); }
+  .cav-row h2 { max-width: 24ch; }
+  .cav-lead { padding-bottom: 1rem; }
+  .cav-lead .pd-button { max-width: 100%; white-space: normal; }
+}
