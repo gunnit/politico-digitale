@@ -1,5 +1,3 @@
-@import url("sistema.css");
-
 .cover {
   display: grid;
   grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
@@ -77,3 +75,13 @@ h3, #proposta-form label { font-size: 1.28rem; line-height: 1.25; font-weight: 7
   .play-circle { width: 42px; height: 42px; font-size: 15px; right: 12px; bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .feature-art img { transition: none; } }
+
+.method { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(24px,6vw,88px); padding-block: clamp(36px,5vw,76px); border-top: 3px solid var(--pd-green); }
+.method .rubric { color: var(--pd-red); margin-bottom: 14px; }
+.method h2 { font-size: clamp(40px,5vw,78px); overflow-wrap: anywhere; }
+.method p:not(.rubric), .method li { line-height: 1.55; font-size: clamp(1rem,1.12vw,1.125rem); }
+.method ol { padding-left: 1.35rem; margin-block: 1.2em; }
+.method li { padding-left: .35rem; margin-bottom: .6em; }
+.method li::marker { font-weight: bold; color: var(--pd-red); }
+.method a { text-decoration: underline; text-underline-offset: .15em; color: var(--pd-green); }
+@media (max-width: 750px) { .method { grid-template-columns: minmax(0,1fr); } }

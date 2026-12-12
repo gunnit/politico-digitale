@@ -30,6 +30,8 @@
 .mark-board {
   position: relative;
   display: grid;
+  width: 100%;
+  min-width: 0;
   min-height: 210px;
   aspect-ratio: 1.84;
   place-items: center;
@@ -166,11 +168,14 @@
 .guide-rules > div { display: grid; grid-template-columns: minmax(90px, .28fr) 1fr; gap: 16px; }
 .guide-rules dd { margin: 0; }
 .guide-return { margin-top: 18px; }
+@media (max-width: 1000px) {
+  .mark-board { min-height: 0; }
+}
 @media (max-width: 850px) {
   .guide-layout { grid-template-columns: minmax(136px, .27fr) minmax(0, 1fr); gap: 28px; }
   .cover-grid { gap: 28px; }
-  .mark-board { min-height: 185px; }
-  .guide-lockup { font-size: clamp(36px, 5.3vw, 47px); }
+  .mark-board { min-height: 0; aspect-ratio: 1.65; }
+  .guide-lockup { font-size: clamp(32px, 5vw, 43px); }
   .art-specimen figcaption { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {

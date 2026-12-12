@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://politicodigitale.eu/</loc>
+  </url>
+  <url>
+    <loc>https://politicodigitale.eu/proposta</loc>
+  </url>
+  <url>
+    <loc>https://politicodigitale.eu/temi</loc>
+  </url>
+  <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-11</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-11/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario dell’11 dicembre 2026</video:title>
+      <video:description>Le accuse sui cantieri della Napoli–Bari, le Case della Comunità senza servizi obbligatori, il patto europeo sull’asilo e i diritti dei rider.</video:description>
+      <video:content_loc>https://politicodigitale.eu/notizie/2026-12-11/notiziario.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T15:13:39+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://politicodigitale.eu/video</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/film/poltrona.webp</video:thumbnail_loc>
+      <video:title>L’IA non ha cugini. Ma chi la programma?</video:title>
+      <video:description>Il film di Politico Digitale in 49 secondi. La proposta di un’IA al governo e i pagamenti del nido Cavazzoni di Bologna, con trascrizione e fonti.</video:description>
+      <video:content_loc>https://politicodigitale.eu/film/il-movimento.mp4</video:content_loc>
+      <video:publication_date>2026-12-12T15:13:39+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://politicodigitale.eu/sistema</loc>
+  </url>
+</urlset>

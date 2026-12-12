@@ -14,7 +14,7 @@
   const copy = document.getElementById("proposta-copia");
   const limit = 160;
   const question = "Chi può fermare una decisione dell’IA?";
-  const projectUrl = location.protocol === "https:" ? new URL("proposta.html", document.baseURI).href : "";
+  const projectUrl = location.protocol === "https:" ? new URL("/proposta", document.baseURI).href : "";
   const channel = "YouTube / @TastoAllaProva";
   const segmenter = typeof Intl.Segmenter === "function"
     ? new Intl.Segmenter("it", { granularity: "grapheme" })

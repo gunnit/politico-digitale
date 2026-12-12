@@ -1,5 +1,5 @@
-// The static host may send an entire file for a byte-range request.
-// Use a local blob for reliable seeking and keep native controls as a fallback.
+// The host returns whole files for range requests. Fetch one seekable copy
+// on the first play gesture. Links and previews alone never start a download.
 (() => {
   const film = document.querySelector('#film');
   const play = document.querySelector('.play');
@@ -9,7 +9,16 @@
   const source = sources.find(item => film.canPlayType(item.type));
   const mp4 = sources.find(item => item.type === 'video/mp4');
   const track = film.querySelector('track');
-  let blobUrl, cue = null, failed = false;
+  let blobUrl, cue = null, loading = false, requested = false;
+  const canCache = source && window.fetch && URL.createObjectURL;
+  const feedback = document.createElement('span');
+  feedback.setAttribute('role', 'status');
+  feedback.hidden = true;
+  film.closest('figure')?.querySelector('figcaption')?.prepend(feedback);
+  function message(text) {
+    feedback.hidden = !text;
+    feedback.textContent = text;
+  }
   const share = document.querySelector('.share');
   const status = document.querySelector('.copy-status');
   const permalink = share?.href;
@@ -66,10 +75,52 @@
   function clearCover() {
     document.querySelector('.chapter-cover')?.remove();
   }
-  function start() {
-    clearCover();
+  function setSource(url) {
+    const captions = track?.track.mode;
+    film.src = url;
+    film.preload = 'auto';
+    if (captions === 'showing') track.track.mode = captions;
+  }
+
+  function playNow() {
+    message('');
     play.hidden = true;
-    film.play().catch(() => { if (film.paused) play.hidden = false; });
+    film.play()?.catch(error => {
+      if (film.paused) play.hidden = false;
+      // Some mobile browsers require another gesture after an async fetch.
+      if (error.name === 'NotAllowedError') message('Video pronto. Premi Riproduci.');
+    });
+  }
+
+  async function start() {
+    if (loading) return;
+    const firstPlay = !requested;
+    requested = true;
+    if (firstPlay && canCache && !film.controls) {
+      loading = true;
+      play.setAttribute('aria-busy', 'true');
+      const icon = play.firstElementChild;
+      play.textContent = '…';
+      message('Caricamento del video…');
+      try {
+        const options = window.AbortSignal?.timeout ? {signal: AbortSignal.timeout(45000)} : {};
+        const response = await fetch(source.src, options);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const file = await response.blob();
+        if (!file.size) throw new Error('Video vuoto');
+        blobUrl = URL.createObjectURL(file.slice(0, file.size, source.type.split(';')[0]));
+        setSource(blobUrl);
+      } catch {
+        // Leave the HTML <source> list intact for native playback.
+      } finally {
+        film.controls = true;
+        loading = false;
+        play.removeAttribute('aria-busy');
+        play.textContent = '';
+        play.append(icon);
+      }
+    }
+    playNow();
   }
 
   function chapter(item, autoplay) {
@@ -90,11 +141,22 @@
     }
   }
 
-  function fromHash() {
-    const item = chapters.find(i => i.hash === location.hash);
+  function fromLocation() {
+    const time = new URLSearchParams(location.search).get('t');
+    const item = location.hash ? chapters.find(i => i.hash === location.hash)
+      : time && chapters.find(i => Number(i.dataset.start) === Number(time)
+        || Math.round(Number(i.dataset.start)) === Number(time));
     if (item) {
       chapter(item, false);
-      if (film.getBoundingClientRect().bottom > innerHeight) film.scrollIntoView({block:'center'});
+      // A native fragment targets the chapter link, below the player on mobile.
+      // Wait until initial fragment navigation has finished before centering.
+      const center = () => requestAnimationFrame(() => {
+        if (!location.hash || location.hash === item.hash) {
+          film.scrollIntoView({block:'center', behavior:'instant'});
+        }
+      });
+      if (document.readyState === 'complete') center();
+      else window.addEventListener('load', center, {once:true});
     }
     const details = document.getElementById(location.hash.slice(1));
     if (details instanceof HTMLDetailsElement) details.open = true;
@@ -103,52 +165,43 @@
     item.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
       event.preventDefault();
-      history.replaceState(null, '', item.hash);
+      const url = new URL(location.href);
+      url.searchParams.delete('t');
+      url.hash = item.hash;
+      history.replaceState(null, '', url);
       chapter(item, true);
     });
   }
-  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('hashchange', fromLocation);
   film.addEventListener('loadedmetadata', seek);
   film.addEventListener('canplay', seek);
   film.addEventListener('progress', seek);
   film.addEventListener('timeupdate', () => mark(cue ?? film.currentTime));
-  film.addEventListener('play', () => { clearCover(); play.hidden = true; });
+  film.addEventListener('play', () => { requested = true; clearCover(); message(''); play.hidden = true; });
   film.addEventListener('seeking', () => {
     const current = chapters.find(i => i.hash === location.hash);
     if (!current || Math.abs(film.currentTime - Number(current.dataset.start)) > .1) clearCover();
   });
   film.addEventListener('ended', () => { play.hidden = false; });
-  play.addEventListener('click', start);
-  play.hidden = false;
-  fromHash();
-
-  function replace(url) {
-    const resume = !film.paused && !film.ended;
-    const captions = track?.track.mode;
-    if (film.currentTime > 0 && cue === null) cue = film.currentTime;
-    film.preload = 'auto';
-    film.src = url;
-    if (captions === 'showing') track.track.mode = captions;
-    if (resume) start();
-  }
-
   film.addEventListener('error', () => {
-    if (failed || !mp4 || film.src === mp4.src) return;
-    failed = true;
-    replace(mp4.src);
+    if (!requested) return;
+    if (!mp4 || film.src === mp4.src || film.currentSrc === mp4.src) {
+      message('Video non disponibile. Prova il link per scaricare il file MP4.');
+      return;
+    }
+    if (film.currentTime > 0 && cue === null) cue = film.currentTime;
+    setSource(mp4.src);
     if (blobUrl) URL.revokeObjectURL(blobUrl);
+    playNow();
   });
 
-  async function loadCopy() {
-    if (!source || !window.fetch || !URL.createObjectURL) return;
-    try {
-      const response = await fetch(source.src);
-      if (!response.ok) return;
-      const file = await response.blob();
-      if (failed || !file.size || film.ended) return;
-      blobUrl = URL.createObjectURL(file.slice(0, file.size, source.type.split(';')[0]));
-      replace(blobUrl);
-    } catch { /* Native sources and the MP4 link remain available. */ }
+  play.addEventListener('click', start);
+  play.hidden = false;
+  fromLocation();
+  // Avoid starting the native download in parallel with the blob request.
+  // Without JS or blob support, keep the original controls and sources.
+  if (canCache) {
+    film.controls = false;
+    film.addEventListener('click', () => { if (!film.controls) start(); });
   }
-  loadCopy();
 })();
