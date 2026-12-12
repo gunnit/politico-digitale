@@ -1,0 +1,31 @@
+POLITICO DIGITALE
+Verifica una promessa del tuo Comune
+
+1. L’impegno
+Riporta le parole di chi ha preso l’impegno. Indica nome, incarico, data,
+link alla fonte, risultato promesso e scadenza annunciata.
+
+2. Il progetto
+Quale ente è responsabile? Qual è il codice unico di progetto (CUP)?
+Annota il finanziamento previsto, la data e il link all’atto.
+
+3. I soldi
+Cerca il codice identificativo gara (CIG) e registra separatamente
+importo di gara, importo del contratto, somme liquidate e pagamenti
+eseguiti. Per ogni cifra conserva data e fonte. Segna le voci mancanti.
+
+4. Il risultato
+Che cosa è stato consegnato? Quando? Chi può usare il servizio?
+Conserva una fonte per l’apertura e una per i risultati effettivi.
+
+5. La domanda aperta
+Quale documento manca? Scrivi una domanda precisa all’ente competente.
+Annota la data della richiesta, l’eventuale risposta e le correzioni.
+
+Conclusione provvisoria
+Confermato da un documento:
+Ancora da verificare:
+Ultimo aggiornamento:
+
+Esempio svolto
+https://politicodigitale.eu/temi.html#corruzione

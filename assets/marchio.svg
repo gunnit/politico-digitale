@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-1 -1 42 42" role="img" aria-labelledby="titolo">
+  <title id="titolo">Segno tricolore di Politico Digitale</title>
+  <defs>
+    <path id="segno" d="M1 2h24v7H8v18H1zM14 13h25v25H14v-7h18V20H14z"/>
+    <linearGradient id="tricolore" x1="1" x2="39" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C8944"/><stop offset="33.3333%" stop-color="#0C8944"/>
+      <stop offset="33.3333%" stop-color="#FFFFFE"/><stop offset="66.6667%" stop-color="#FFFFFE"/>
+      <stop offset="66.6667%" stop-color="#BC2C38"/><stop offset="100%" stop-color="#BC2C38"/>
+    </linearGradient>
+  </defs>
+  <use href="#segno" fill="none" stroke="#FFFFFE" stroke-width="3"/>
+  <use href="#segno" fill="url(#tricolore)" stroke="#192B24" stroke-width="1.15"/>
+</svg>
