@@ -1,18 +1,44 @@
+.hero-media { display: grid; align-self: stretch; min-width: 0; }
+.hero-watch, .hero-cover { grid-area: 1 / 1; min-width: 0; }
 .hero-cover, .hero-cover img { display: block; width: 100%; height: auto; }
+.hero-cover[inert] { visibility: hidden; }
 .hero-cover { overflow: hidden; background: var(--pd-tint); }
 .hero-cover img { transition: transform .3s ease; }
 .hero-cover:hover img { transform: scale(1.015); }
 .hero-cover:focus-visible { outline-offset: 4px; }
 .agenda-hero h1 { font-size: clamp(52px,7vw,116px); }
 .agenda-hero .question { color: var(--pd-red); margin-bottom: .48em; }
+.agenda-hero .intro { text-wrap: pretty; }
 .agenda-hero { padding-block: clamp(24px,2.7vw,45px); }
+.hero-watch { display: grid; align-content: center; color: var(--pd-green); }
+.hero-screen video { display: block; width: 100%; aspect-ratio: 16/9; background: #101914; }
+.hero-screen video:focus-visible { outline-color: var(--pd-green); }
+.hero-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: .86rem; font-weight: 700; }
+.hero-tools a, .hero-tools button { display: inline-flex; align-items: center; min-height: 44px; }
+.hero-tools button { font: inherit; margin-left: auto; padding: 0; border: 0; color: inherit; background: transparent; }
+.hero-tools button, .hero-watch a { text-decoration: underline; text-underline-offset: .23em; }
+.hero-credit { font-size: .82rem; padding-top: 10px; color: var(--pd-field-hint); }
 @media (min-width: 751px) {
-  .hero-cover { align-self: stretch; position: relative; }
+  .hero-cover { position: relative; }
   .hero-cover img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 }
-@media (max-width: 750px) { .agenda-hero h1 { font-size: 11vw; } }
+@media (max-width: 750px) {
+  .agenda-hero h1 { font-size: clamp(2.5rem,14vw,5.25rem); }
+}
 .agenda-hero .actions { margin-top: clamp(16px,1.8vw,28px); color: var(--pd-green); }
-.agenda-hero .play-icon { font-size: .9rem; }
+.agenda-hero .pd-button { gap: 12px; justify-content: center; min-width: 12.875rem; }
+.agenda-hero .pd-button .play-icon { font: .8rem/1 Arial, sans-serif; width: 11px; text-align: center; }
+@media (min-width: 751px) and (max-width: 900px) {
+  .agenda-hero { grid-template-columns: minmax(0,.98fr) minmax(0,1.02fr); }
+  .agenda-hero .actions { column-gap: 12px; }
+  .agenda-hero .pd-button { padding-inline: 10px; font-size: .88rem; min-height: 45px; min-width: 11rem; }
+  .agenda-hero .pd-link { font-size: .86rem; }
+  .hero-media { align-self: center; }
+  .hero-cover { aspect-ratio: 1.27; width: 100%; }
+}
+@media (max-width: 640px) {
+  .agenda-hero .pd-button { min-width: 11.375rem; }
+}
 .edition-head, .edition-head > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px clamp(14px,1.8vw,28px); }
 .edition-head { color: var(--pd-green); justify-content: space-between; padding-bottom: 14px; border-bottom: 3px solid; margin-bottom: 20px; align-items: center; }
 .viewing h2, .edition-head h1, .film-heading h1 {
@@ -110,6 +136,5 @@
   .player figcaption > span { flex-basis: 100%; }
   .news-actions { gap: 3px 14px; }
   .viewing details { font-size: .94rem; }
-  .agenda-hero h1 { font-size: 14vw; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-cover img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-cover img, .hero-cover:hover img { transition: none; transform: none; } }

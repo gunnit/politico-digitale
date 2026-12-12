@@ -1,16 +1,13 @@
-// The host returns whole files for range requests. Fetch one seekable copy
-// on the first play gesture. Links and previews alone never start a download.
+// Keep preload="none" until a gesture. The browser streams the chosen source
+// and requests byte ranges for seeks, including links to individual stories.
 (() => {
   const film = document.querySelector('#film');
   const play = document.querySelector('.play');
   if (!film || !play) return;
   const chapters = [...document.querySelectorAll('.chapters a[data-start]')];
-  const sources = [...film.querySelectorAll('source')];
-  const source = sources.find(item => film.canPlayType(item.type));
-  const mp4 = sources.find(item => item.type === 'video/mp4');
+  const mp4 = film.querySelector('source[type="video/mp4"]');
   const track = film.querySelector('track');
-  let blobUrl, cue = null, loading = false, requested = false;
-  const canCache = source && window.fetch && URL.createObjectURL;
+  let cue = null, requested = false;
   const feedback = document.createElement('span');
   feedback.setAttribute('role', 'status');
   feedback.hidden = true;
@@ -75,52 +72,25 @@
   function clearCover() {
     document.querySelector('.chapter-cover')?.remove();
   }
-  function setSource(url) {
-    const captions = track?.track.mode;
-    film.src = url;
-    film.preload = 'auto';
-    if (captions === 'showing') track.track.mode = captions;
+  function unavailable() {
+    message('Video non disponibile. Prova il link per scaricare il file MP4.');
   }
 
-  function playNow() {
-    message('');
-    play.hidden = true;
-    film.play()?.catch(error => {
-      if (film.paused) play.hidden = false;
-      // Some mobile browsers require another gesture after an async fetch.
-      if (error.name === 'NotAllowedError') message('Video pronto. Premi Riproduci.');
-    });
-  }
-
-  async function start() {
-    if (loading) return;
-    const firstPlay = !requested;
+  function start() {
     requested = true;
-    if (firstPlay && canCache && !film.controls) {
-      loading = true;
-      play.setAttribute('aria-busy', 'true');
-      const icon = play.firstElementChild;
-      play.textContent = '…';
-      message('Caricamento del video…');
-      try {
-        const options = window.AbortSignal?.timeout ? {signal: AbortSignal.timeout(45000)} : {};
-        const response = await fetch(source.src, options);
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const file = await response.blob();
-        if (!file.size) throw new Error('Video vuoto');
-        blobUrl = URL.createObjectURL(file.slice(0, file.size, source.type.split(';')[0]));
-        setSource(blobUrl);
-      } catch {
-        // Leave the HTML <source> list intact for native playback.
-      } finally {
-        film.controls = true;
-        loading = false;
-        play.removeAttribute('aria-busy');
-        play.textContent = '';
-        play.append(icon);
-      }
-    }
-    playNow();
+    film.controls = true;
+    if (document.activeElement === play) film.focus({preventScroll: true});
+    play.hidden = true;
+    // Before metadata, currentTime sets the initial position. Keep the cue
+    // until the media becomes seekable in case the browser resets it on load.
+    if (cue !== null && !film.readyState) film.currentTime = cue;
+    if (film.readyState < 3) message('Caricamento del video…');
+    film.play()?.catch(error => {
+      if (error.name === 'AbortError') return; // A pause or source change.
+      if (film.paused) play.hidden = false;
+      if (error.name === 'NotAllowedError') message('Video pronto. Premi Riproduci.');
+      else unavailable();
+    });
   }
 
   function chapter(item, autoplay) {
@@ -177,31 +147,34 @@
   film.addEventListener('canplay', seek);
   film.addEventListener('progress', seek);
   film.addEventListener('timeupdate', () => mark(cue ?? film.currentTime));
-  film.addEventListener('play', () => { requested = true; clearCover(); message(''); play.hidden = true; });
+  film.addEventListener('play', () => { requested = true; clearCover(); play.hidden = true; });
+  film.addEventListener('playing', () => message(''));
+  film.addEventListener('pause', () => { if (!film.error) message(''); });
   film.addEventListener('seeking', () => {
     const current = chapters.find(i => i.hash === location.hash);
     if (!current || Math.abs(film.currentTime - Number(current.dataset.start)) > .1) clearCover();
   });
   film.addEventListener('ended', () => { play.hidden = false; });
+  // Browsers try <source> elements in order before playback. A decode or
+  // network failure after playback starts needs an explicit MP4 retry.
+  mp4?.addEventListener('error', unavailable);
   film.addEventListener('error', () => {
     if (!requested) return;
     if (!mp4 || film.src === mp4.src || film.currentSrc === mp4.src) {
-      message('Video non disponibile. Prova il link per scaricare il file MP4.');
+      unavailable();
       return;
     }
     if (film.currentTime > 0 && cue === null) cue = film.currentTime;
-    setSource(mp4.src);
-    if (blobUrl) URL.revokeObjectURL(blobUrl);
-    playNow();
+    const captions = track?.track.mode;
+    film.src = mp4.src;
+    if (captions === 'showing') track.track.mode = captions;
+    start();
   });
 
   play.addEventListener('click', start);
   play.hidden = false;
   fromLocation();
-  // Avoid starting the native download in parallel with the blob request.
-  // Without JS or blob support, keep the original controls and sources.
-  if (canCache) {
-    film.controls = false;
-    film.addEventListener('click', () => { if (!film.controls) start(); });
-  }
+  // Leave native controls intact when JavaScript is disabled.
+  film.controls = false;
+  film.addEventListener('click', () => { if (!film.controls) start(); });
 })();

@@ -5,6 +5,7 @@
   if (!form) return;
 
   const field = document.getElementById("proposta-testo");
+  const clear = document.getElementById("proposta-cancella");
   const counter = document.getElementById("proposta-conteggio");
   const status = document.getElementById("proposta-stato");
   const submit = form.querySelector('button[type="submit"]');
@@ -20,7 +21,12 @@
     ? new Intl.Segmenter("it", { granularity: "grapheme" })
     : null;
   let posterText = "";
+  let posterValue = "";
   let manualCopy;
+
+  function statement() {
+    return field.value.trim().replace(/\s+/gu, " ");
+  }
 
   function characters(value) {
     return segmenter
@@ -31,10 +37,12 @@
   function resetResult() {
     result.hidden = true;
     preview.removeAttribute("src");
+    preview.alt = "Anteprima del manifesto";
     download.removeAttribute("href");
     manualCopy?.remove();
     manualCopy = undefined;
     posterText = "";
+    posterValue = "";
   }
 
   function updateField(event) {
@@ -48,9 +56,11 @@
       field.setSelectionRange(position, position);
     }
     submit.disabled = !field.value.trim();
+    if (clear) clear.hidden = !field.value;
     counter.textContent = Math.min(parts.length, limit) + " / " + limit;
     field.removeAttribute("aria-invalid");
     field.setCustomValidity("");
+    if (posterText && posterValue === statement() && !tooLong) return;
     const hadPoster = Boolean(posterText);
     if (hadPoster) resetResult();
     if (tooLong) {
@@ -159,8 +169,8 @@
   }
 
   async function create(event) {
-    event.preventDefault();
-    const value = field.value.trim().replace(/\s+/gu, " ");
+    event?.preventDefault();
+    const value = statement();
     resetResult();
     if (!value) {
       const message = "Scrivi la tua proposta prima di creare il manifesto.";
@@ -174,16 +184,21 @@
     try {
       const mark = document.querySelector("img.pd-brand-mark");
       await Promise.all([mark.decode(), document.fonts.ready]);
-      if (field.value.trim().replace(/\s+/gu, " ") !== value) return;
+      if (statement() !== value) return;
       const png = makePoster(value, mark);
       preview.src = png;
       preview.alt = question + " Proposta personale «" + value + "». " + channel;
       download.href = png;
       download.download = "politico-digitale-proposta.png";
+      posterValue = value;
       posterText = "Politico Digitale\n" + question + "\n\nProposta personale: " + value
         + (projectUrl ? "\n\nIl progetto: " + projectUrl : "");
       result.hidden = false;
-      status.textContent = "Il manifesto è pronto sul tuo dispositivo. Puoi scaricarlo o copiarne il testo.";
+      status.textContent = "Il manifesto è pronto.";
+      if (event) {
+        download.focus({ preventScroll: true });
+        download.parentElement.scrollIntoView({ block: "nearest" });
+      }
     } catch {
       status.textContent = "Questo browser non ha creato l’immagine. La tua proposta è ancora nel campo di testo.";
     }
@@ -197,12 +212,58 @@
       manualCopy.style.width = "100%";
       manualCopy.style.boxSizing = "border-box";
       manualCopy.setAttribute("aria-label", "Testo del manifesto da copiare");
-      result.append(manualCopy);
+      preview.before(manualCopy);
     }
     manualCopy.value = posterText;
     manualCopy.focus();
     manualCopy.select();
     manualCopy.setSelectionRange(0, manualCopy.value.length);
+  }
+
+  // Keep the draft with this history entry only. Never put the PNG, the
+  // clipboard text or the draft in the URL or in persistent web storage.
+  function saveDraft() {
+    if (!field.value.trim()) return;
+    const draft = { text: field.value, generated: posterValue === statement() };
+    try {
+      history.replaceState({ ...history.state, pdDraft: draft }, "");
+    } catch {
+      // The in-memory page still works when the browser restricts history.
+    }
+  }
+
+  function removeDraft() {
+    try {
+      if (!history.state?.pdDraft) return;
+      const { pdDraft, ...rest } = history.state;
+      history.replaceState(Object.keys(rest).length ? rest : null, "");
+      return pdDraft;
+    } catch {
+      return undefined;
+    }
+  }
+
+  function restoreDraft(event) {
+    const draft = removeDraft();
+    const returning = event.persisted ||
+      performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+    if (returning && typeof draft?.text === "string" && !field.value) {
+      field.value = draft.text;
+    }
+    updateField();
+    // A cached page already has a working image and its download link.
+    if (returning && draft?.generated && field.value === draft.text && !posterText && statement()) {
+      create();
+    }
+  }
+
+  function clearDraft() {
+    removeDraft();
+    field.value = "";
+    resetResult();
+    updateField();
+    status.textContent = "Bozza cancellata.";
+    field.focus();
   }
 
   async function copyText() {
@@ -238,6 +299,8 @@
   field.addEventListener("compositionend", updateField);
   form.addEventListener("submit", create);
   copy.addEventListener("click", copyText);
+  clear?.addEventListener("click", clearDraft);
   updateField();
-  window.addEventListener("pageshow", updateField);
+  window.addEventListener("pagehide", saveDraft);
+  window.addEventListener("pageshow", restoreDraft);
 })();

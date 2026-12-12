@@ -11,15 +11,16 @@
   <meta name="theme-color" content="#fffdf7">
   <link rel="canonical" href="https://politicodigitale.eu/">
   <link rel="icon" href="assets/marchio.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="sistema.css?v=b33ecdfe44bc">
-  <link rel="stylesheet" href="manifesto.css?v=1540fc6b656e">
+  <link rel="stylesheet" href="sistema.css?v=79b41079890b">
+  <link rel="stylesheet" href="manifesto.css?v=42743069c6fc">
   <link rel="stylesheet" href="agenda.css?v=ae3cbf90a7a4">
-  <link rel="stylesheet" href="edizioni.css?v=961eae2e88c5">
+  <link rel="stylesheet" href="edizioni.css?v=e224e5145954">
   <link rel="stylesheet" href="privacy.css?v=bf84dc038bb3">
   <meta name="google-site-verification" content="wLfV4k7v3lP4SzSpL89mYnVOckN8L1XdzpfMzIE2l_Y" />
   <meta name="msvalidate.01" content="CDC518F62EDD051FE1738DD26855F058" />
   <meta name="yandex-verification" content="bdef6391900026ba" />
-  <script src="partecipazione.js" defer></script>
+  <script src="film-home.js?v=d0c0e016e656" defer></script>
+  <script src="partecipazione.js?v=ca32f46f8995" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Politico Digitale">
@@ -42,7 +43,7 @@
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
       <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-11">Notizie</a><a href="/temi">I temi</a><a href="/proposta">La proposta</a><a href="/video">Il film</a><a href="/#partecipa">Partecipa</a></nav>
+      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-11">Notizie</a><a href="/temi">I dossier</a><a href="/proposta">La proposta</a><a href="/video">Il film</a><a href="/#partecipa">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto">
@@ -51,38 +52,53 @@
         <p class="rubric">La proposta · Un’IA al governo</p>
         <h1 id="titolo"><span>Un’IA non ha</span> <span>cugini da</span> <span>sistemare.</span></h1>
         <p class="question">Ma chi la programma?</p>
-        <p class="intro">Politico Digitale è un movimento italiano. Il fondatore propone di affidare la guida dell’Italia a un’intelligenza artificiale e si offre di farle da vice.</p>
+        <p class="intro">Il fondatore di Politico Digitale propone un’IA alla guida dell’Italia e si offre di farle da&nbsp;vice.</p>
         <div class="actions">
-          <a class="pd-button pd-button-primary" href="/video"><span class="play-icon" aria-hidden="true">▶</span> Guarda il film · 49 s</a>
+          <a class="pd-button pd-button-primary" id="guarda-film" href="/video"><span class="play-icon" aria-hidden="true">▶</span><span class="film-label">Guarda il film · 0:49</span></a>
           <a class="pd-link" href="/proposta">Leggi la proposta</a>
         </div>
       </div>
-      <a class="hero-cover" href="/video" aria-label="Guarda il film del movimento, L’IA non ha cugini">
-        <img src="film/poltrona.webp" width="1440" height="960" fetchpriority="high" alt="Una poltrona vuota collegata a una tastiera davanti a Palazzo Chigi.">
-      </a>
+      <div class="hero-media">
+        <a class="hero-cover" href="/video" aria-label="Guarda il film del movimento, L’IA non ha cugini">
+          <img src="film/poltrona.webp" width="1440" height="960" fetchpriority="high"
+            srcset="film/poltrona-480.webp 480w, film/poltrona-768.webp 768w, film/poltrona-1056.webp 1056w, film/poltrona.webp 1440w"
+            sizes="(max-width: 750px) 90vw, (max-width: 1000px) 56vw, min(55vw, 880px)"
+            alt="Una poltrona vuota collegata a una tastiera davanti a Palazzo Chigi.">
+        </a>
+        <div class="hero-watch" id="film-in-pagina" hidden>
+          <div class="hero-screen" data-webm="film/il-movimento.webm" data-mp4="film/il-movimento.mp4" data-captions="film/sottotitoli.vtt"></div>
+          <p class="hero-credit">Riprese a Vicenza e in Kansas. Dati di Bologna. <a href="/video#crediti">Crediti</a></p>
+          <div class="hero-tools">
+            <a href="/video#trascrizione">Trascrizione</a>
+            <a href="/video#pagamenti">Fonti</a>
+            <button type="button">Chiudi il film</button>
+          </div>
+          <p role="status" hidden>Video non disponibile. <a href="/video">Apri la pagina del film</a></p>
+        </div>
+      </div>
     </section>
     <section class="frame latest" aria-labelledby="titolo-edizione">
       <header class="front-date">
         <h2 id="titolo-edizione">Il notiziario</h2>
         <time datetime="2026-12-11">11 dicembre 2026</time>
-        <a href="/notizie-2026-12-11" class="pd-link">Guarda l’edizione · 1:05 <span aria-hidden="true">→</span></a>
+        <a href="/notizie-2026-12-11" class="pd-link"><span>Guarda l’edizione · 1:05</span> <span aria-hidden="true">→</span></a>
       </header>
       <div class="front-stories">
         <article class="lead-story">
           <a href="/notizie-2026-12-11#appalti"><img width="680" height="400" src="notizie/2026-12-11/appalti.webp" alt="Cantiere ferroviario di Ariano Irpino" decoding="async">
-            <div class="story-meta"><span>Appalti</span><span class="cue">0:01</span></div>
+            <div class="story-meta"><span>Appalti</span><span class="cue">Da 0:01</span></div>
             <h3>Napoli–Bari, le accuse di tangenti nei cantieri</h3><p>Secondo gli inquirenti, alcune tangenti sarebbero passate in una scatola di panettone.</p>
           </a>
           <div class="photo-source"><span>Ariano Irpino, 8 dicembre 2021 · Foto ALC</span><a href="/notizie-2026-12-11#crediti">Crediti delle immagini</a></div>
         </article>
         <ol class="running-order" aria-label="Altri capitoli"><li><a href="/notizie-2026-12-11#sanita">
-            <div class="story-meta"><span>Sanità</span><span class="cue">0:17</span></div>
+            <div class="story-meta"><span>Sanità</span><span class="cue">Da 0:17</span></div>
             <h3>A giugno 332 Case della Comunità senza servizi obbligatori</h3>
           </a></li><li><a href="/notizie-2026-12-11#asilo">
-            <div class="story-meta"><span>Immigrazione</span><span class="cue">0:30</span></div>
+            <div class="story-meta"><span>Immigrazione</span><span class="cue">Da 0:30</span></div>
             <h3>Asilo, gli aiuti previsti per l’Italia dall’accordo europeo</h3>
           </a></li><li><a href="/notizie-2026-12-11#lavoro">
-            <div class="story-meta"><span>Lavoro</span><span class="cue">0:43</span></div>
+            <div class="story-meta"><span>Lavoro</span><span class="cue">Da 0:43</span></div>
             <h3>Rider, la decisione di chiudere un account spetta a una persona</h3>
           </a></li></ol>
       </div>
@@ -100,11 +116,11 @@
             <div><dt>Fonte</dt><dd>Italia Domani</dd></div>
             <div><dt>Codice CUP</dt><dd>F35E22000310006</dd></div>
           </dl>
-          <a href="assets/pagamenti-cavazzoni-2026-06-13.csv" class="pd-link" download>Scarica i dati del progetto (CSV) <span aria-hidden="true">↓</span></a>
+          <a href="assets/pagamenti-cavazzoni-2026-06-13.csv" class="pd-link" download><span>Scarica i dati del progetto (CSV)</span> <span aria-hidden="true">↓</span></a>
         </div>
         <div class="record-context">
           <p>Il 1° dicembre 2025 sono entrati i primi 36 bambini, secondo il Comune. Restano da verificare il costo finale e le presenze di oggi.</p>
-          <a class="pd-link" href="/nido-cavazzoni-bologna">Guarda come verificare i pagamenti <span aria-hidden="true">→</span></a>
+          <a class="pd-link" href="/nido-cavazzoni-bologna"><span>Verifica i pagamenti</span> <span aria-hidden="true">→</span></a>
         </div>
         <a class="record-art" href="/nido-cavazzoni-bologna" aria-label="Apri la guida sul nido Cavazzoni">
           <img src="assets/appalti-italia.webp" width="1440" height="960" loading="lazy" alt="Un tratto di matita collega il registro contabile all’ingresso di un asilo.">
@@ -115,7 +131,7 @@
       <h2 id="agenda-titolo">L’agenda del movimento</h2>
       <ul class="topic-index">
         <li><a href="/temi#immigrazione">
-          <span class="rubric">Asilo</span>
+          <span class="rubric">Immigrazione e&nbsp;asilo</span>
           <strong>In Italia 361.030 persone in attesa di una decisione, ricorsi compresi</strong>
           <span class="reference">Eurostat · 30 settembre 2026</span>
         </a></li>
@@ -135,30 +151,33 @@
           <span class="reference">INAPP · Banca d’Italia</span>
         </a></li>
       </ul>
-      <a class="pd-link all-topics" href="/temi">Tutti i dossier <span aria-hidden="true">→</span></a>
+      <a class="pd-link all-topics" href="/temi"><span>Tutti i dossier</span> <span aria-hidden="true">→</span></a>
     </section>
     <div class="frame reader">
       <section class="participation" id="partecipa" aria-labelledby="partecipa-titolo">
         <h2 id="partecipa-titolo">Partecipa</h2>
         <p class="scenario">Un algoritmo ti nega una visita urgente. <em>Chi può intervenire?</em></p>
         <form id="proposta-form">
-          <label for="proposta-testo">La tua regola <span>in 160 caratteri</span></label>
-          <textarea autocomplete="off" spellcheck="false" id="proposta-testo" rows="3" maxlength="160" required aria-describedby="proposta-aiuto proposta-conteggio" placeholder="La decisione si ferma quando…"></textarea>
+          <label for="proposta-testo">La tua regola <span>Max 160 caratteri</span></label>
+          <textarea autocomplete="off" spellcheck="false" id="proposta-testo" rows="3" maxlength="160" required aria-describedby="proposta-aiuto proposta-conteggio" placeholder="Può intervenire…"></textarea>
           <div class="input-caption">
             <span id="proposta-aiuto">Il testo resta nel tuo browser.</span>
             <span id="proposta-conteggio">0 / 160</span>
           </div>
-          <button type="submit" class="button button-primary" disabled>Crea il manifesto</button>
+          <div class="actions">
+            <button type="submit" class="button button-primary" disabled>Crea il manifesto</button>
+            <button type="button" id="proposta-cancella" class="underlink" hidden>Cancella</button>
+          </div>
           <p class="form-help">Puoi scaricare l’immagine o copiare il testo. Solo tu decidi se pubblicarlo. Evita nomi, dati sanitari e altri dettagli personali.</p>
           <noscript><p>Per creare l’immagine, attiva JavaScript nel browser. Puoi comunque aprire il profilo su Nostr.</p></noscript>
         </form>
         <p role="status" aria-live="polite" id="proposta-stato"></p>
         <div id="proposta-risultato" hidden>
-          <img id="proposta-immagine" alt="Anteprima del manifesto" width="1080" height="1350">
           <div class="actions">
             <a class="button button-primary" id="proposta-scarica" download="politico-digitale-proposta.png">Scarica PNG <span aria-hidden="true">↓</span></a>
             <button class="underlink dark" type="button" id="proposta-copia">Copia il testo</button>
           </div>
+          <img id="proposta-immagine" alt="Anteprima del manifesto" width="1080" height="1350">
         </div>
       </section>
       <section class="method" id="metodo" aria-labelledby="titolo-metodo">
@@ -168,7 +187,7 @@
         <div class="discussion">
           <h3>Discussione pubblica</h3>
           <p>Su Nostr puoi condividere la tua regola o segnalare un errore indicando la pagina, il passaggio e la fonte da controllare. I commenti sono pubblici.</p>
-          <a class="pd-link" href="https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat">Politico Digitale su Nostr <span aria-hidden="true">↗</span></a>
+          <a class="pd-link" href="https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"><span>Politico Digitale su Nostr</span> <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </div>

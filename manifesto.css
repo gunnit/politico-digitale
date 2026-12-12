@@ -1,6 +1,7 @@
 /* La prima pagina condivide testata, caratteri e controlli con gli altri dossier. */
 .intro { max-width: 46ch; color: var(--pd-ink); font-size: clamp(1.02rem,1.28vw,1.28rem); line-height: 1.48; }
-.play-icon { font-family: Arial, sans-serif; font-size: .8rem !important; }
+.pd-link:has(> span[aria-hidden]) { text-decoration: none; }
+.pd-link:has(> span[aria-hidden]) > span:first-child { text-decoration-line: underline; text-decoration-thickness: inherit; }
 .actions { margin-top: 21px; }
 @media (max-width: 900px) { .intro { font-size: 1rem; } }
 @media (max-width: 700px) { .actions { margin-top: 15px; } }
@@ -54,6 +55,7 @@
 .story-meta {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
   color: var(--pd-red);
   font-size: .76rem;
@@ -61,7 +63,7 @@
   letter-spacing: .095em;
   text-transform: uppercase;
 }
-.cue { letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.cue { font-size: .88rem; font-weight: 400; color: var(--pd-field-hint); letter-spacing: .01em; font-variant-numeric: tabular-nums; text-transform: none; white-space: nowrap; }
 .lead-story .story-meta { margin-block: 15px 6px; }
 .lead-story h3 { font-size: clamp(28px,2.85vw,44px); line-height: 1.04; text-wrap: balance; }
 .lead-story p { margin-top: 10px; font-size: clamp(16px,1.22vw,19px); color: var(--pd-ink); }
@@ -84,8 +86,6 @@
   width: 100%;
   padding-block: clamp(14px,1.6vw,25px);
 }
-.running-order .story-meta { justify-content: space-between; }
-.running-order .cue { font-size: .94rem; font-weight: 400; color: var(--pd-field-hint); }
 .running-order h3 { font-size: clamp(21px,2.12vw,33px); }
 
 /* I dati dei pagamenti restano testo selezionabile, separati dal costo finale. */
@@ -113,6 +113,13 @@
 .record-entry dd { font-weight: 700; }
 .record-art { grid-area: picture; }
 .record-art img { display: block; width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; }
+@media (min-width: 751px) {
+  .record-layout { grid-template-rows: auto 1fr; }
+  .record-context, .record-entry { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
+  .record-context p, .record-entry dl { padding-bottom: 10px; }
+  .record-entry dl { width: 100%; }
+  .record-context .pd-link, .record-entry .pd-link { margin-top: auto; }
+}
 
 /* Un indice di titoli, con una fonte o una proposta per ogni riga. */
 .agenda-sections { padding-block: clamp(36px,4vw,70px) clamp(28px,3vw,48px); }
@@ -130,6 +137,9 @@
   text-decoration: underline 1px var(--pd-line-dark);
   text-underline-offset: .15em;
 }
+@media (min-width: 751px) {
+  .topic-index .rubric { align-self: center; }
+}
 .topic-index .rubric { color: var(--pd-red); }
 .reference { text-align: right; font-size: .84rem; color: var(--pd-field-hint); }
 .all-topics { margin-top: 9px; }
@@ -146,9 +156,11 @@
 .scenario { margin-block: 20px; font-size: clamp(23px,2.12vw,33px); text-wrap: balance; }
 .scenario em { color: var(--pd-red); }
 #proposta-form label { margin-bottom: 8px; font-weight: bold; }
-#proposta-form label span { font-weight: normal; font-size: .9rem; }
+#proposta-form label span { margin-left: .4em; font-weight: normal; font-size: .86rem; color: var(--pd-field-hint); }
 #proposta-form #proposta-testo { min-height: 114px; }
-#proposta-form .button { margin-top: 16px; }
+#proposta-form .actions { margin-top: 16px; }
+#proposta-cancella { color: var(--pd-green); }
+#proposta-risultato .actions { margin: 0 0 16px; scroll-margin-block: 14px; }
 #proposta-form .button:disabled { opacity: 1; background: #e8e8de; color: #536159; border-color: var(--pd-line); }
 .form-help, .input-caption { color: var(--pd-ink); }
 .form-help { max-width: 65ch; }
@@ -164,7 +176,7 @@
 @media (max-width: 1000px) {
   .record-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "story ledger" "context ledger"; }
   .record-art { display: none; }
-  .topic-index a { grid-template-columns: 102px 1fr; gap: 6px 14px; }
+  .topic-index a { grid-template-columns: 116px 1fr; gap: 6px 14px; }
   .reference { grid-column: 2; text-align: left; }
   .reader { gap: 26px; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); }
   .method { padding-left: 26px; }
