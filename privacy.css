@@ -1,0 +1,29 @@
+/* Informativa e preferenze */
+.informativa {max-width: 760px; padding-block: clamp(2.5rem,6vw,5rem); overflow-wrap:anywhere}
+.informativa .rubric {color:var(--pd-red)}
+.informativa h1, .informativa h2, #consenso h2 {font:900 clamp(1.9rem,4vw,2.4rem)/1.02 var(--pd-font-display);color:var(--pd-green);text-transform:uppercase}
+.informativa h1 {font-size:clamp(3rem,8vw,5.75rem); margin-block:.65rem 1rem}
+.informativa section {border-top:1px solid var(--pd-line);margin-top:2rem;padding-top:1.75rem}
+.informativa p, .informativa li {max-width:68ch;line-height:1.65}
+.informativa section p, .informativa li, .informativa button {margin-top:1rem}
+.informativa a, #consenso a {color:var(--pd-green); text-decoration:underline; text-underline-offset:.2em}
+.informativa ul {padding-inline-start:1.25rem}
+.pd-footer .trail {flex-shrink:0;max-width:31%}
+.pd-footer .pd-nav {gap:0 1.15rem;justify-content:flex-end}
+.pd-footer [data-consenso-apri] {min-height:44px;font:700 .85rem var(--pd-font-body)}
+@media(max-width:850px) {
+  .pd-footer .pd-footer-inner {align-items:flex-start; flex-direction:column; gap:8px; padding-block:22px}
+  .pd-footer .trail {max-width:100%}
+  .pd-footer .pd-nav {justify-content:flex-start; gap:0 1rem}
+}
+#consenso {position:fixed;inset:auto 0 1.25rem;margin:auto;width:min(36rem,calc(100% - 1.5rem)); max-height:calc(100% - 2.5rem);padding:clamp(1.1rem,4vw,1.8rem);border:1px solid var(--pd-green);border-top:5px solid var(--pd-green);background:var(--pd-paper);color:var(--pd-ink);box-shadow:0 12px 48px #13291f30;font:1rem/1.48 var(--pd-font-body);overflow:auto}
+#consenso:not([open]) {display:none}
+#consenso::backdrop {background:rgb(8 35 26 / .42)}
+#consenso .rubric {color:var(--pd-red);padding-right:2.3rem}
+#consenso h2 {font-size:clamp(1.6rem,6vw,2.1rem);margin:.55rem 1.6rem .8rem 0}
+#consenso p+p {margin-top:.65rem}
+#consenso-chiudi {position:absolute;top:.25rem;right:.3rem;width:44px;height:44px;font:1.8rem/1 var(--pd-font-body);background:transparent;color:var(--pd-green);border:none}
+#consenso-stato {font-size:.875rem;font-weight:bold}
+.consenso-azioni {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+.consenso-azioni .pd-button {justify-content:center;text-align:center;padding:10px;font-family:var(--pd-font-body)}
+@media(max-width:420px) {.consenso-azioni {grid-template-columns:1fr;gap:.5rem} #consenso {font-size:.93rem;bottom:.75rem}}
