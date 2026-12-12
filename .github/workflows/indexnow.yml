@@ -1,0 +1,52 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Conserva la ricevuta prima di elaborare la versione successiva.
+concurrency:
+  group: indexnow-politicodigitale
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  pubblicazione:
+    if: github.repository == 'gunnit/politico-digitale' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Leggi la versione più recente del sito
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: sito
+          persist-credentials: false
+          # In modalità cone sono inclusi anche i file nella radice, senza scaricare i video.
+          sparse-checkout: .github
+
+      - name: Verifica il rilevamento delle modifiche senza rete
+        working-directory: sito
+        run: python3 -B -m unittest discover -s .github -v
+
+      - name: Leggi l’ultima ricevuta
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: indexnow-state
+          path: storico
+
+      - name: Attendi il sito pubblico e notifica le modifiche
+        run: python3 -B sito/.github/indexnow.py --state storico/indexnow.json --wait 600 --invia
+
+      - name: Salva la ricevuta solo dopo un invio accettato
+        working-directory: storico
+        run: |
+          if git diff --quiet -- indexnow.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- indexnow.json
+          git commit -m "Ricevuta IndexNow per $(git -C ../sito rev-parse --short HEAD)"
+          git push origin HEAD:refs/heads/indexnow-state
