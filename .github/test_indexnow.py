@@ -71,6 +71,20 @@ class TestIndexNow(unittest.TestCase):
         self.post.assert_not_called()
         self.assertEqual(self.state.read_bytes(), self.original)
 
+    def test_senza_storico_non_ripete_invii(self):
+        self.pages.clear()
+        self.ricevuta()
+        self.rifiuta()
+        self.state.unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.verifica()
+        self.post.assert_not_called()
+
+    def test_solo_menu_non_richiede_invio(self):
+        self.scrivi('index.html', '<header>Menu nuovo</header>' + self.live[BASE], BASE)
+        self.verifica()
+        self.post.assert_not_called()
+
     def test_pagina_nuova(self):
         del self.pages[TEMI]
         self.ricevuta()
@@ -142,12 +156,13 @@ class TestIndexNow(unittest.TestCase):
     def test_rimozione_solo_se_confermata(self):
         self.sitemap(BASE)
         self.rifiuta()
-        self.live[TEMI] = HTTPError(TEMI, 503, 'Non disponibile', {}, None)
-        self.rifiuta()
+        with HTTPError(TEMI, 503, 'Non disponibile', {}, None) as error:
+            self.live[TEMI] = error
+            self.rifiuta()
         for code in (404, 410):
-            with self.subTest(code=code):
+            with self.subTest(code=code), HTTPError(TEMI, code, 'Rimosso', {}, None) as error:
                 self.ricevuta()
-                self.live[TEMI] = HTTPError(TEMI, code, 'Rimosso', {}, None)
+                self.live[TEMI] = error
                 self.post.reset_mock()
                 self.verifica()
                 self.post.assert_called_once()

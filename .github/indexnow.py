@@ -18,8 +18,16 @@ BASE = f'https://{HOST}/'
 ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 
+def request(req):
+    try:
+        return urlopen(req, timeout=30)
+    except HTTPError as err:
+        err.close()
+        raise
+
+
 def fetch(url, mime):
-    with urlopen(Request(url, headers={'Cache-Control': 'no-cache'}), timeout=30) as reply:
+    with request(Request(url, headers={'Cache-Control': 'no-cache'})) as reply:
         if reply.status != 200 or reply.url != url or reply.headers.get_content_type() not in mime.split('|'):
             raise ValueError('Risposta HTTP non valida')
         if 'noindex' in reply.headers.get('X-Robots-Tag', '').lower():
@@ -129,7 +137,7 @@ def run(state, send=False, wait=0):
         return
     payload = {'host': HOST, 'key': key, 'keyLocation': BASE + key + '.txt', 'urlList': changed}
     req = Request(ENDPOINT, json.dumps(payload).encode(), {'Content-Type': 'application/json; charset=utf-8'})
-    with urlopen(req, timeout=30) as reply:
+    with request(req) as reply:
         if reply.status not in (200, 202) or reply.url != ENDPOINT:
             raise ValueError(f'Risposta IndexNow inattesa (HTTP {reply.status})')
         result = {'at': datetime.now(timezone.utc).isoformat(), 'http': reply.status,
