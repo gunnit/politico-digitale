@@ -219,3 +219,12 @@
 @media (min-width: 751px) and (max-width: 900px) {
   .agenda-hero .intro { font-size: .99rem; }
 }
+
+.petition-entry {
+  border-block: 1px solid var(--pd-line);
+  padding-block: 18px 10px;
+  margin-top: 20px;
+}
+.petition-entry h3 { font: bold 1.32rem/1.2 Georgia, serif; }
+.petition-entry p { max-width: 54ch; color: var(--pd-ink); margin: 8px 0 2px; }
+#manifesto { scroll-margin-block-start: 28px; }

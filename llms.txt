@@ -9,10 +9,11 @@
 - [Metodo e contatti](https://politicodigitale.eu/#metodo) – Come verificare una cifra e segnalare errori.
 - [Il film](https://politicodigitale.eu/video) – Trascrizione, pagamenti, provenienza delle immagini e crediti.
 - [Videoteca](https://politicodigitale.eu/videoteca) – Racconti illustrati, edizioni del notiziario, Shorts e archivio.
+- [Partecipa](https://politicodigitale.eu/partecipa) – Costituzione dell’associazione e firme per le elezioni politiche.
 
-## Dossier e fonti
+## Racconti e fonti
 
-- [I dossier](https://politicodigitale.eu/temi) – Documenti pubblici e proposte del movimento.
+- [Racconti](https://politicodigitale.eu/temi) – Racconti illustrati, documenti pubblici e proposte del movimento.
 - [Nido Cavazzoni di Bologna](https://politicodigitale.eu/nido-cavazzoni-bologna) – Il registro del 13 giugno 2026 riporta 4.043.820,44 euro di pagamenti per il CUP F35E22000310006. Video, dati CSV e metodo. Costo finale e presenze attuali da verificare.
 - [Immigrazione e asilo](https://politicodigitale.eu/temi#immigrazione) – Persone in attesa di una decisione in Italia.
 - [Scuola](https://politicodigitale.eu/temi#scuola) – Risultati INVALSI di terza media.

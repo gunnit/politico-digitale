@@ -1,4 +1,4 @@
-// Both links still lead to the episode without JavaScript or on a modified click.
+// Both links still lead to /video without JavaScript or on a modified click.
 (() => {
   const action = document.querySelector('#guarda-film');
   const cover = document.querySelector('.hero-cover');
@@ -14,9 +14,9 @@
   function sync() {
     icon.textContent = !film || film.paused ? '▶' : '⏸︎';
     if (!film) label.textContent = original;
-    else if (!message.hidden) label.textContent = 'Apri l’episodio';
-    else if (film.ended) label.textContent = 'Riguarda l’episodio';
-    else label.textContent = film.paused ? 'Riprendi l’episodio' : 'Pausa';
+    else if (!message.hidden) label.textContent = 'Apri il film';
+    else if (film.ended) label.textContent = 'Riguarda il film';
+    else label.textContent = film.paused ? 'Riprendi il film' : 'Pausa';
   }
 
   function close() {
@@ -57,7 +57,7 @@
     opener = event.currentTarget;
     const video = document.createElement('video');
     film = video;
-    video.setAttribute('aria-label', 'Cinque minuti · Racconti illustrati');
+    video.setAttribute('aria-label', 'Il film di Politico Digitale');
     video.controls = true;
     video.playsInline = true;
     video.tabIndex = 0;

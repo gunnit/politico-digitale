@@ -1,16 +1,6 @@
 /* Cinematic artwork uses the original aspect ratios throughout. */
 .pd-masthead .pd-nav [aria-current] { text-decoration: underline; text-underline-offset: .32em; }
-.prima-storia { grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); gap: clamp(24px,3.8vw,60px); }
-.prima-storia .hero-media { align-self: center; }
-.prima-storia .hero-cover { width: 100%; aspect-ratio: 16/9; align-self: center; }
-.prima-storia .hero-cover img { position: static; aspect-ratio: 16/9; }
-.prima-storia .rubric a:hover,.film-heading .rubric a:hover { text-decoration: underline; text-underline-offset: .22em; }
-.prima-storia h1 { font-size: min(6vw,98px); line-height: .91; }
-.prima-storia .question { font-size: clamp(24px,2.1vw,36px); }
-.prima-storia .actions { gap: 3px clamp(13px,1.45vw,22px); }
-.prima-storia .pd-button { min-width: 12.875rem; }
-.prima-storia .actions .pd-link { font-size: .88rem; }
-.hero-watch .hero-tools { gap: 0 12px; }
+.film-heading .rubric a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .archive-links,.back-reels,.catalog-head nav,.collection header,.matches,.short-links,.short-controls,.short-head {
   display:flex; flex-wrap:wrap; gap:0 22px; align-items:center;
 }
@@ -135,14 +125,11 @@ html:has(.short-view[open]) { overflow:hidden; }
 @media(max-width:1120px) {
   .editions a { grid-template-columns:minmax(0,1fr); gap:13px; }
   .short-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .prima-storia h1 { font-size:5.95vw; }
 }
 @media(max-width:900px) {
   .film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .short-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .short-grid:has(> :nth-child(4):last-child) .short-links { gap:0 10px; }
-  .prima-storia .pd-button { min-width:12rem; }
-  .prima-storia .actions .pd-link { font-size:.85rem; }
 }
 @media(max-width:850px) {
   .episode .film-heading h1 { font-size:clamp(44px,9vw,74px); }
@@ -152,10 +139,6 @@ html:has(.short-view[open]) { overflow:hidden; }
   .home-reels .film-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width:750px) {
-  .prima-storia { grid-template-columns:1fr; gap:18px; }
-  .prima-storia h1 { font-size:clamp(42px,13vw,81px); }
-  .prima-storia .intro { max-width:51ch; }
-  .prima-storia .pd-button { min-width:13rem; }
   .catalog-head { grid-template-columns:1fr; gap:10px; }
   .find-video { grid-area:auto; }
   .catalog-head nav { gap:0 17px; }
@@ -214,7 +197,5 @@ html:has(.short-view[open]) { overflow:hidden; }
   .episode-promo .still,.proposal-case-story .episode-promo .still { align-self:start; margin-top:3px; }
 }
 @media(max-width:359px) {
-  .hero-watch .hero-tools { gap:0 8px; font-size:.78rem; }
-  .prima-storia h1 { font-size:12.9vw; }
   .viewing .edition-head h1 { font-size:47px; }
 }
