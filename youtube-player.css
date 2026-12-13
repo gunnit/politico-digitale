@@ -1,0 +1,49 @@
+/* The static image remains the cover until an explicit play request. */
+.movie #film[data-youtube] { width:100%; min-width:0; }
+.movie #film[data-youtube] > img:not(.chapter-cover) {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  cursor:pointer;
+}
+.movie a.play { text-decoration:none; }
+.movie a.play:focus-visible { outline:3px solid white; outline-offset:4px; }
+.youtube-frame {
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:200px;
+  aspect-ratio:16/9;
+  border:0;
+  background:#101914;
+}
+.youtube-frame:focus-visible { outline:3px solid var(--pd-green); outline-offset:2px; }
+.hero-screen[data-youtube] { min-width:0; }
+.hero-watch:has([data-youtube]) .hero-tools { gap:0 clamp(9px,1vw,16px); }
+.short-screen .youtube-frame {
+  aspect-ratio:9/16;
+  max-height:calc(94dvh - 138px);
+}
+.short-view .short-controls { gap:4px; padding:3px 9px; }
+.short-view .short-controls button { padding:0 3px; }
+.short-view .short-controls button:hover { text-decoration:underline; text-underline-offset:.2em; }
+.short-view .short-controls .short-yt:only-child,
+.short-view .short-controls:has(.advance[hidden]) .short-yt { margin-inline:auto; }
+@media (max-width:440px), (max-height:730px) {
+  .short-view .short-controls { padding-inline:5px; }
+  .short-view .short-controls :is(button,a) { font-size:.78rem; }
+  .hero-watch:has([data-youtube]) .hero-tools { font-size:.8rem; }
+}
+@media (max-width:360px) {
+  .short-view .short-controls :is(button,a) { font-size:.73rem; }
+}
+@media (max-height:395px) {
+  .short-view .short-head strong { font-size:.83rem; }
+  .short-view .short-controls,.short-view .short-head { padding-block:0; }
+  .short-screen .youtube-frame { max-height:calc(94dvh - 102px); }
+}
+
+.player.archival > img { display:block; width:100%; height:auto; }
+.movie #film[data-youtube] > img[hidden] { display:none; }

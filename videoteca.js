@@ -1,4 +1,4 @@
-// The static index, MP4 links and sources work even without JavaScript.
+// The index and direct YouTube links also work without JavaScript.
 (() => {
   const search = document.querySelector('#ricerca');
   const dialog = document.querySelector('.short-view');
@@ -27,8 +27,8 @@
       }
       for (const section of collections) section.hidden = !section.querySelector('.reel:not([hidden])');
       feedback.hidden = !query;
-      feedback.querySelector('[role=status]').textContent = count === 0 ? 'Nessun video trovato.' :
-        count === 1 ? 'Un video trovato' : count + ' video trovati';
+      feedback.querySelector('[role=status]').textContent = count === 0 ? 'Nessun risultato.' :
+        count === 1 ? 'Un risultato' : count + ' risultati';
     };
     function reset() { search.value = ''; filter(); }
     search.closest('.find-video').hidden = false;
@@ -43,85 +43,63 @@
     });
     filter();
   }
-  if (!dialog || typeof dialog.showModal !== 'function') return;
-  const shorts = [...document.querySelectorAll('.open-short')];
+  const yt = window.PoliticoYouTube;
+  if (!yt || !dialog || typeof dialog.showModal !== 'function') return;
+  const shorts = [...document.querySelectorAll('.open-short[data-youtube]')]
+    .filter(link => yt.valid(link.dataset.youtube));
   const screen = dialog.querySelector('.short-screen');
-  const error = dialog.querySelector('[role=status]');
-  const cc = dialog.querySelector('.short-cc');
   const next = dialog.querySelector('.advance');
+  const previous = dialog.querySelector('.previous');
   const name = dialog.querySelector('#short-name');
   const youtube = dialog.querySelector('.short-yt');
-  let video, captions = false, current;
+  const close = dialog.querySelector('.short-head button');
+  const visible = () => shorts.filter(link => !link.closest('[hidden]'));
+  let clip, current;
   function stop() {
-    if (!video) return;
-    const previous = video;
-    video = null;
-    previous.pause();
-    previous.removeAttribute('src');
-    previous.load();
-    screen.replaceChildren();
-  }
-  function applyCaptions() {
-    if (!video) return;
-    video.textTracks[0].mode = captions ? 'showing' : 'disabled';
-    cc.setAttribute('aria-pressed',String(captions));
+    clip?.destroy();
+    clip = null;
   }
   function open(link) {
-    document.querySelector('#film')?.pause();
+    document.getElementById('film')?.dispatchEvent(new Event('pd:pause'));
     stop();
     current = link;
-    name.textContent = link.querySelector('h3').textContent;
-    const channel = link.closest('li')?.querySelector('.short-links a[href^="https://www.youtube.com/shorts/"]');
-    youtube.hidden = !channel;
-    if (channel) youtube.href = channel.href;
-    error.querySelector('a').href = link.href;
-    error.hidden = true;
-    const clip = document.createElement('video');
-    video = clip;
-    clip.controls = true;
-    clip.playsInline = true;
-    clip.poster = link.querySelector('img').src;
-    clip.setAttribute('aria-labelledby', 'short-name');
-    const track = document.createElement('track');
-    track.kind = 'captions';
-    track.srclang = 'it';
-    track.label = 'Italiano';
-    track.src = link.dataset.vtt;
-    clip.append(track);
-    clip.src = link.href;
-    clip.addEventListener('error', () => { if (video === clip) error.hidden = false; });
-    clip.textTracks.addEventListener('change', () => {
-      if (video !== clip) return;
-      captions = track.track.mode === 'showing';
-      cc.setAttribute('aria-pressed',String(captions));
-    });
-    screen.append(clip);
-    next.hidden = shorts.filter(s => !s.closest('[hidden]')).length < 2;
+    name.textContent = link.querySelector('h3')?.textContent || link.getAttribute('aria-label') || 'Short';
+    youtube.href = link.href;
+    youtube.hidden = false;
+    const single = visible().length < 2;
+    next.hidden = single;
+    if (previous) previous.hidden = single;
     if (!dialog.open) dialog.showModal();
-    applyCaptions();
-    clip.play().catch(err => {
-      if (video === clip && !['NotAllowedError','AbortError'].includes(err.name)) error.hidden = false;
-    });
+    clip = yt.mount(screen, link.dataset.youtube, name.textContent);
   }
-  shorts.forEach(link => {
+  for (const link of shorts) {
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
+      if (!yt.plainClick(event)) return;
       event.preventDefault();
       open(link);
     });
+  }
+  function step(direction) {
+    const list = visible();
+    if (list.length < 2) return;
+    open(list[(list.indexOf(current) + direction + list.length) % list.length]);
+  }
+  previous?.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      if (!event.repeat) step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
   });
-  cc.addEventListener('click', () => { captions = !captions; applyCaptions(); });
-  next.addEventListener('click', () => {
-    const visible = shorts.filter(s => !s.closest('[hidden]'));
-    open(visible[(visible.indexOf(current)+1) % visible.length]);
-  });
-  dialog.querySelector('.short-head button').addEventListener('click', () => dialog.close());
+  close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const b = dialog.getBoundingClientRect();
     if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
   });
-  dialog.addEventListener('close', stop);
+  dialog.addEventListener('close', () => { if (!dialog.open) stop(); });
   window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); stop(); });
 })();

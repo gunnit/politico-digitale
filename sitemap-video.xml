@@ -6,18 +6,8 @@
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-13/copertina.jpg</video:thumbnail_loc>
       <video:title>Il notiziario del 13 dicembre 2026</video:title>
       <video:description>Bus al posto dei treni sulla Como–Molteno, orari festivi a Palermo, vendite online e fisco, la proposta del governo per IA e sicurezza informatica.</video:description>
-      <video:content_loc>https://politicodigitale.eu/notizie/2026-12-13/notiziario.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/WtZ2D853Uhc</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://politicodigitale.eu/notizie-2026-12-11</loc>
-    <video:video>
-      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-11/copertina.jpg</video:thumbnail_loc>
-      <video:title>Il notiziario dell’11 dicembre 2026</video:title>
-      <video:description>Le accuse sui cantieri della Napoli–Bari, le Case della Comunità senza servizi obbligatori, il patto europeo sull’asilo e i diritti dei rider.</video:description>
-      <video:content_loc>https://politicodigitale.eu/notizie/2026-12-11/notiziario.mp4</video:content_loc>
-      <video:publication_date>2026-12-12T15:13:39+01:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -26,7 +16,7 @@
       <video:thumbnail_loc>https://politicodigitale.eu/racconti/cinque-minuti/copertina.webp</video:thumbnail_loc>
       <video:title>Cinque minuti</video:title>
       <video:description>L’ultimo autobus passa alle 23:35. Marta finisce il turno in ospedale alle 23:40. Per tornare a casa le restano quaranta minuti a piedi.</video:description>
-      <video:content_loc>https://politicodigitale.eu/racconti/cinque-minuti/episodio.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/MpfkgLsO2Xo</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
     </video:video>
   </url>
@@ -36,7 +26,7 @@
       <video:thumbnail_loc>https://politicodigitale.eu/racconti/l-altra-porta/copertina.webp</video:thumbnail_loc>
       <video:title>L’altra porta</video:title>
       <video:description>Leila arriva in orario per il colloquio, ma risulta assente. La lettera indica il numero civico. Per entrare bisogna passare dal cortile.</video:description>
-      <video:content_loc>https://politicodigitale.eu/racconti/l-altra-porta/episodio.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/ZUe4j5C4MdM</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
     </video:video>
   </url>
@@ -46,7 +36,7 @@
       <video:thumbnail_loc>https://politicodigitale.eu/racconti/il-dodicesimo-lampione/copertina.webp</video:thumbnail_loc>
       <video:title>Il dodicesimo lampione</video:title>
       <video:description>Sul verbale di collaudo ci sono dodici lampioni. Davanti alla scuola di sua figlia, Paolo ne conta undici e segnala al Comune quello che manca.</video:description>
-      <video:content_loc>https://politicodigitale.eu/racconti/il-dodicesimo-lampione/episodio.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/xzC59M2t3Cg</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
     </video:video>
   </url>
@@ -56,7 +46,7 @@
       <video:thumbnail_loc>https://politicodigitale.eu/racconti/il-pane-quando/copertina.webp</video:thumbnail_loc>
       <video:title>Il pane, quando?</video:title>
       <video:description>I panifici vogliono mandare farina a Gaza. Nadia e un’interprete rileggono la scheda preparata dall’IA. Manca il combustibile per accendere i forni.</video:description>
-      <video:content_loc>https://politicodigitale.eu/racconti/il-pane-quando/episodio.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/Qrg43nMzBSA</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
     </video:video>
   </url>
@@ -66,7 +56,7 @@
       <video:thumbnail_loc>https://politicodigitale.eu/racconti/l-ultima-mezz-ora/copertina.webp</video:thumbnail_loc>
       <video:title>L’ultima mezz’ora</video:title>
       <video:description>Il bar chiude alle otto. Ada finisce di pulire alle otto e mezza. Dopo venti sere, nella sua busta paga mancano dieci ore.</video:description>
-      <video:content_loc>https://politicodigitale.eu/racconti/l-ultima-mezz-ora/episodio.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/3TqzOc3PC3Y</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
     </video:video>
   </url>
@@ -76,18 +66,8 @@
       <video:thumbnail_loc>https://politicodigitale.eu/racconti/il-doppio-pagamento/copertina.webp</video:thumbnail_loc>
       <video:title>Il doppio pagamento</video:title>
       <video:description>Elena deve versare 240 euro di saldo IRPEF. Dal conto ne escono 480. E se fosse il fisco ad avvisarla del doppio pagamento?</video:description>
-      <video:content_loc>https://politicodigitale.eu/racconti/il-doppio-pagamento/episodio.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/V4Q_dcISqEs</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://politicodigitale.eu/video</loc>
-    <video:video>
-      <video:thumbnail_loc>https://politicodigitale.eu/film/poltrona.webp</video:thumbnail_loc>
-      <video:title>L’IA non ha cugini. Ma chi la programma?</video:title>
-      <video:description>Il film di Politico Digitale in 49 secondi. La proposta di un’IA al governo e i pagamenti del nido Cavazzoni di Bologna, con trascrizione e fonti.</video:description>
-      <video:content_loc>https://politicodigitale.eu/film/il-movimento.mp4</video:content_loc>
-      <video:publication_date>2026-12-12T15:13:39+01:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -96,7 +76,7 @@
       <video:thumbnail_loc>https://politicodigitale.eu/cavazzoni/copertina.jpg</video:thumbnail_loc>
       <video:title>Nido Cavazzoni di Bologna, quanto è stato pagato?</video:title>
       <video:description>Quanto è costata la ricostruzione del nido Cavazzoni di Bologna? Pagamenti registrati nel PNRR al 13 giugno 2026, CUP, dati CSV e atti del Comune.</video:description>
-      <video:content_loc>https://politicodigitale.eu/cavazzoni/cavazzoni.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/d_NxTn7cGCE</video:player_loc>
       <video:publication_date>2026-12-12T20:54:20+01:00</video:publication_date>
     </video:video>
   </url>
