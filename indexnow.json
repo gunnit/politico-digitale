@@ -1,13 +1,12 @@
 {
-  "at": "2026-12-13T13:36:16.660113+00:00",
+  "at": "2026-12-13T14:00:31.990383+00:00",
   "http": 200,
   "urls": [
     "https://politicodigitale.eu/",
     "https://politicodigitale.eu/proposta",
     "https://politicodigitale.eu/temi",
+    "https://politicodigitale.eu/partecipa",
     "https://politicodigitale.eu/videoteca",
-    "https://politicodigitale.eu/notizie-2026-12-13",
-    "https://politicodigitale.eu/notizie-2026-12-11",
     "https://politicodigitale.eu/episodio-cinque-minuti",
     "https://politicodigitale.eu/episodio-l-altra-porta",
     "https://politicodigitale.eu/episodio-il-dodicesimo-lampione",
@@ -15,23 +14,24 @@
     "https://politicodigitale.eu/episodio-l-ultima-mezz-ora",
     "https://politicodigitale.eu/episodio-il-doppio-pagamento",
     "https://politicodigitale.eu/video",
-    "https://politicodigitale.eu/nido-cavazzoni-bologna"
+    "https://politicodigitale.eu/sistema"
   ],
   "pages": {
-    "https://politicodigitale.eu/": "796962b466f06eb19108680789a893f9e00b8387c1ac28c741c677623e011996",
-    "https://politicodigitale.eu/proposta": "3e946d27a83f93d66bac4e66d0ea65e130a00b3b11496bb742baa15b9e4c8085",
-    "https://politicodigitale.eu/temi": "04228be6a53e83aa76383f589b52d205a2d2229dd3d34c16ae60aead28e95d33",
-    "https://politicodigitale.eu/videoteca": "f47fc46ac2b6fbe9ea6072030a5a585b84c6d7c3253fd725ba877f0e0b779498",
+    "https://politicodigitale.eu/": "db41818150304a54882bb9f979a6903c744453eccdc5320acc4a907b9a9e4bc0",
+    "https://politicodigitale.eu/proposta": "921840aef59a4a7320748e20dd0142e6387a8834c4561d48abf12754342876d5",
+    "https://politicodigitale.eu/temi": "029a0632c31fed91c71a9c2eac3abc55f44680e51809f2b6fa7696823499904f",
+    "https://politicodigitale.eu/partecipa": "1dac649a35febe9ce3aae57d973f7540bcd0c47fe77a603e21c155a14dfc5b31",
+    "https://politicodigitale.eu/videoteca": "e3ffbf4e4cf7c884fb25313d367f071fb3a5bc228d2925f09698d1b10704e749",
     "https://politicodigitale.eu/notizie-2026-12-13": "5aa02b327d5f3675ff670c3a370e23278d13eaa46cfad7cd83cf3552913b35b4",
     "https://politicodigitale.eu/notizie-2026-12-11": "059258e72f6eda82f0dbdaaa2a70a6f5d08ecbde0a4be16987e54ddab55e55ec",
-    "https://politicodigitale.eu/episodio-cinque-minuti": "7ea196d890bf856794d0bc3fa69f93b8450468a7b20fbe006c8c6af6d4755737",
-    "https://politicodigitale.eu/episodio-l-altra-porta": "3a6a4b52211879a6a74027cb8a74b3aad85c9f69748db2c23a736f51a04dac4c",
-    "https://politicodigitale.eu/episodio-il-dodicesimo-lampione": "59ef967171504d32ab5ca88781b692341b84854d96374023e1dd43ebb49ac6b1",
-    "https://politicodigitale.eu/episodio-il-pane-quando": "271b21ca2f8f019aa892e8de94294a10bcae285fabb24dd97d80918a4ce5aa9a",
-    "https://politicodigitale.eu/episodio-l-ultima-mezz-ora": "69f093f05540ff4777967f6daf10308e3e993deec401b8ab947a9a512ef7c9cb",
-    "https://politicodigitale.eu/episodio-il-doppio-pagamento": "4aaedabaef9e5ecd1814f02343964841c609d57064d243a77e1255dcb0cd9f4c",
-    "https://politicodigitale.eu/video": "2e3f5af62ca5ef8b5d3970e095d35c8d392df445d0d5edc635fac54459e37f2a",
+    "https://politicodigitale.eu/episodio-cinque-minuti": "b4386dadef953f14859c82af75d5b9721f3d16577442ca33bb60858567eb41a7",
+    "https://politicodigitale.eu/episodio-l-altra-porta": "f59eae1ffce4ccc8c036bb043437eee561e92ea06bb3175df9f273b1c87a4feb",
+    "https://politicodigitale.eu/episodio-il-dodicesimo-lampione": "5bf4ab6b99f41f2110c51aa1d47ca75bc806a099e1189fd88eaa4e23d49a2919",
+    "https://politicodigitale.eu/episodio-il-pane-quando": "c947183a2793096f9f6629f72b7dcf94cbdf87d42a18378b92776edac2152fe0",
+    "https://politicodigitale.eu/episodio-l-ultima-mezz-ora": "8295ceb95b014db5528886823ceb16c9264f95b228b4a340cf1ce5593c33cbee",
+    "https://politicodigitale.eu/episodio-il-doppio-pagamento": "dd0c06ebd532ac98259c00ec04eaef824ed46d47200bb129944bde725abb42e5",
+    "https://politicodigitale.eu/video": "56d608fb31a32f6941a83b4556e997a7ed75bc790a617271803eab8e80bcf3b5",
     "https://politicodigitale.eu/nido-cavazzoni-bologna": "998f786139d18ddf0e412cbdad261c4efaac8989e3254fc2848c7097db3bb27c",
-    "https://politicodigitale.eu/sistema": "e0dd5a46cd4314ac6c98683fe056229eb96550edf232c51925e82cb88fee0aec"
+    "https://politicodigitale.eu/sistema": "9c986b8db6ed800f75482e31924a06c88ab8f808ed375826f22ebcb9d11ec6f0"
   }
 }
