@@ -8,6 +8,7 @@
 - [La proposta](https://politicodigitale.eu/proposta) – Ipotesi del fondatore e norme in vigore.
 - [Metodo e contatti](https://politicodigitale.eu/#metodo) – Come verificare una cifra e segnalare errori.
 - [Il film](https://politicodigitale.eu/video) – Trascrizione, pagamenti, provenienza delle immagini e crediti.
+- [Videoteca](https://politicodigitale.eu/videoteca) – Racconti illustrati, edizioni del notiziario, Shorts e archivio.
 
 ## Dossier e fonti
 
@@ -21,4 +22,14 @@
 
 ## Notiziari con trascrizione e fonti
 
+- [Il notiziario del 13 dicembre 2026](https://politicodigitale.eu/notizie-2026-12-13) – Bus al posto dei treni sulla Como–Molteno, orari festivi a Palermo, vendite online e fisco, la proposta del governo per IA e sicurezza informatica.
 - [Il notiziario dell’11 dicembre 2026](https://politicodigitale.eu/notizie-2026-12-11) – Le accuse sui cantieri della Napoli–Bari, le Case della Comunità senza servizi obbligatori, il patto europeo sull’asilo e i diritti dei rider.
+
+## Racconti illustrati di fantasia
+
+- [Cinque minuti](https://politicodigitale.eu/episodio-cinque-minuti) – L’ultimo autobus passa alle 23:35. Marta finisce il turno in ospedale alle 23:40. Per tornare a casa le restano quaranta minuti a piedi.
+- [L’altra porta](https://politicodigitale.eu/episodio-l-altra-porta) – Leila arriva in orario per il colloquio, ma risulta assente. La lettera indica il numero civico. Per entrare bisogna passare dal cortile.
+- [Il dodicesimo lampione](https://politicodigitale.eu/episodio-il-dodicesimo-lampione) – Sul verbale di collaudo ci sono dodici lampioni. Davanti alla scuola di sua figlia, Paolo ne conta undici e segnala al Comune quello che manca.
+- [Il pane, quando?](https://politicodigitale.eu/episodio-il-pane-quando) – I panifici vogliono mandare farina a Gaza. Nadia e un’interprete rileggono la scheda preparata dall’IA. Manca il combustibile per accendere i forni.
+- [L’ultima mezz’ora](https://politicodigitale.eu/episodio-l-ultima-mezz-ora) – Il bar chiude alle otto. Ada finisce di pulire alle otto e mezza. Dopo venti sere, nella sua busta paga mancano dieci ore.
+- [Il doppio pagamento](https://politicodigitale.eu/episodio-il-doppio-pagamento) – Elena deve versare 240 euro di saldo IRPEF. Dal conto ne escono 480. E se fosse il fisco ad avvisarla del doppio pagamento?

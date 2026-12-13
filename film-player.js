@@ -5,7 +5,7 @@
   const play = document.querySelector('.play');
   if (!film || !play) return;
   const chapters = [...document.querySelectorAll('.chapters a[data-start]')];
-  const mp4 = film.querySelector('source[type="video/mp4"]');
+  const sources = [...film.querySelectorAll('source')];
   const track = film.querySelector('track');
   let cue = null, requested = false;
   const feedback = document.createElement('span');
@@ -156,17 +156,18 @@
   });
   film.addEventListener('ended', () => { play.hidden = false; });
   // Browsers try <source> elements in order before playback. A decode or
-  // network failure after playback starts needs an explicit MP4 retry.
-  mp4?.addEventListener('error', unavailable);
+  // network failure after playback starts needs an explicit retry.
+  sources.at(-1)?.addEventListener('error', unavailable);
   film.addEventListener('error', () => {
     if (!requested) return;
-    if (!mp4 || film.src === mp4.src || film.currentSrc === mp4.src) {
+    const backup = sources.find(item => item.src !== film.currentSrc);
+    if (!backup || film.src) {
       unavailable();
       return;
     }
     if (film.currentTime > 0 && cue === null) cue = film.currentTime;
     const captions = track?.track.mode;
-    film.src = mp4.src;
+    film.src = backup.src;
     if (captions === 'showing') track.track.mode = captions;
     start();
   });

@@ -13,7 +13,9 @@
   <link rel="icon" href="assets/marchio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="sistema.css?v=79b41079890b">
   <link rel="stylesheet" href="proposta.css?v=1231d13c8395">
+  <link rel="stylesheet" href="videoteca.css?v=96e8c1c31a33">
   <link rel="stylesheet" href="privacy.css?v=bf84dc038bb3">
+  <script src="videoteca.js?v=27f6bca14922" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Politico Digitale">
@@ -36,7 +38,7 @@
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
       <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-11">Notizie</a><a href="/temi">I dossier</a><a href="/proposta" aria-current="page">La proposta</a><a href="/video">Il film</a><a href="/#partecipa">Partecipa</a></nav>
+      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-13">Notizie</a><a href="/videoteca">Video</a><a href="/temi">I dossier</a><a href="/proposta" aria-current="page">La proposta</a><a href="/#partecipa">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto">
@@ -50,7 +52,7 @@
           <p class="proposal-opening-note">Oggi il Presidente della Repubblica nomina il Presidente del Consiglio. Il Governo deve avere la fiducia di entrambe le Camere. <a class="pd-link" href="#fonti-titolo">Leggi gli articoli 92 e 94</a></p>
           <div class="pd-actions proposal-actions">
             <a class="pd-button pd-button-primary" href="/#partecipa">Scrivi la tua regola <span aria-hidden="true">↗</span></a>
-            <a class="pd-link" href="/video">Guarda il film · 49 s <span aria-hidden="true">→</span></a>
+            <a class="pd-link" href="/episodio-cinque-minuti">Guarda Cinque minuti · 1:00 <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <figure class="proposal-figure">
@@ -67,6 +69,10 @@
           <p>Un Comune annuncia un asilo. Nel progetto compaiono i posti previsti, negli atti di gara il valore dei lavori. Per capire che cosa hanno ricevuto le famiglie bisogna trovare anche i documenti sull’apertura e sui pagamenti. Nel dossier seguiamo il nido Cavazzoni di Bologna.</p>
           <p>Proponiamo che un’IA affianchi chi controlla i conti. Potrebbe collegare gli atti e indicare una discrepanza. Chi verifica gli originali, chi firma la conclusione e come può l’ente correggere un errore?</p>
           <a class="pd-link" href="/temi#cavazzoni">Segui il caso di Bologna <span aria-hidden="true">→</span></a>
+          <a href="/episodio-il-doppio-pagamento" class="episode-promo"><span class="still"><img src="racconti/il-doppio-pagamento/copertina.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      <span class="still-play" aria-hidden="true"></span><span class="runtime">1:00</span></span>
+      <span><span class="rubric">Storia di fantasia</span><strong>Il doppio pagamento</strong>
+      <span class="prompt">Quanti giorni daresti al fisco per pagare?</span></span></a>
         </div>
       </section>
     </div>
@@ -75,6 +81,11 @@
         <div>
           <h2 class="pd-display proposal-heading" id="aperto-titolo">Le regole<br> ancora aperte.</h2>
           <p class="proposal-open-intro">Il vice umano dovrebbe rispondere delle scelte davanti ai cittadini. Ma se potesse bloccarle tutte, chi governerebbe davvero?</p>
+          <div class="proposal-short"><a class="open-short" href="video-proposta/chi-decide-chi-risponde.mp4"
+        data-vtt="video-proposta/sottotitoli.vtt" aria-label="Guarda «Chi decide, chi risponde?»">
+        <span class="still"><img src="video-proposta/copertina.jpg" width="540" height="960" loading="lazy" decoding="async" alt="">
+      <span class="still-play" aria-hidden="true"></span><span class="runtime">0:26</span></span>
+        <span class="short-origin">Storia di fantasia</span><h3>Chi decide, chi risponde?</h3></a></div>
         </div>
         <dl class="proposal-questions">
           <div><dt>Il potere di sospendere</dt><dd>A chi affideresti lo stop, e quali elementi dovrebbe avere in mano per intervenire?</dd></div>
@@ -100,6 +111,15 @@
         <a class="pd-button pd-button-primary" href="/#partecipa">Scrivi la tua proposta <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
+    <dialog class="short-view" aria-labelledby="short-name">
+        <div class="short-head"><strong id="short-name" aria-live="polite"></strong>
+        <button type="button" aria-label="Chiudi il video">×</button></div>
+        <div class="short-screen"></div><div class="short-controls">
+        <button type="button" class="short-cc" aria-pressed="false">CC <span class="sr-only">Sottotitoli</span></button>
+        <a class="short-yt" href="https://www.youtube.com/@TastoAllaProva/shorts">YouTube ↗</a>
+        <button type="button" class="advance">Successivo →</button></div>
+        <p role="status" hidden>Video non disponibile. <a class="short-file" href="/videoteca">Apri il file MP4</a></p>
+      </dialog>
   </main>
   <footer class="pd-footer"><div class="pd-container pd-footer-inner">
     <nav class="trail" aria-label="Percorso"><a class="pd-footer-brand" href="/">Politico Digitale</a> <span aria-hidden="true">/</span> <span aria-current="page">La proposta</span></nav>

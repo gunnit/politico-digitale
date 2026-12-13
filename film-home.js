@@ -1,4 +1,4 @@
-// Both links still lead to /video without JavaScript or on a modified click.
+// Both links still lead to the episode without JavaScript or on a modified click.
 (() => {
   const action = document.querySelector('#guarda-film');
   const cover = document.querySelector('.hero-cover');
@@ -14,9 +14,9 @@
   function sync() {
     icon.textContent = !film || film.paused ? '▶' : '⏸︎';
     if (!film) label.textContent = original;
-    else if (!message.hidden) label.textContent = 'Apri il film';
-    else if (film.ended) label.textContent = 'Riguarda il film';
-    else label.textContent = film.paused ? 'Riprendi il film' : 'Pausa';
+    else if (!message.hidden) label.textContent = 'Apri l’episodio';
+    else if (film.ended) label.textContent = 'Riguarda l’episodio';
+    else label.textContent = film.paused ? 'Riprendi l’episodio' : 'Pausa';
   }
 
   function close() {
@@ -57,18 +57,18 @@
     opener = event.currentTarget;
     const video = document.createElement('video');
     film = video;
-    video.setAttribute('aria-label', 'Il film di Politico Digitale');
+    video.setAttribute('aria-label', 'Cinque minuti · Racconti illustrati');
     video.controls = true;
     video.playsInline = true;
     video.tabIndex = 0;
     const poster = cover.querySelector('img');
     video.poster = poster.currentSrc || poster.src;
     // Create sources only after an explicit play gesture.
-    for (const format of ['webm', 'mp4']) {
+    for (const format of ['mp4', 'webm']) {
       const source = document.createElement('source');
       source.type = format === 'webm' ? 'video/webm; codecs="vp9, opus"' : 'video/mp4';
       source.src = screen.dataset[format];
-      if (format === 'mp4') source.addEventListener('error', unavailable);
+      if (format === 'webm') source.addEventListener('error', unavailable);
       video.append(source);
     }
     const captions = document.createElement('track');
@@ -83,7 +83,15 @@
         sync();
       }
     }
-    video.addEventListener('error', unavailable);
+    video.addEventListener('error', () => {
+      if (film !== video) return;
+      const backup = video.querySelector('source:last-of-type');
+      if (!backup || video.src || video.currentSrc === backup.src) return unavailable();
+      const t = video.currentTime;
+      video.src = backup.src;
+      if (t) video.currentTime = t;
+      play();
+    });
     for (const type of ['play', 'pause', 'ended']) video.addEventListener(type, sync);
     message.hidden = true;
     cover.setAttribute('inert', '');
