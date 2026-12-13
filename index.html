@@ -17,9 +17,12 @@
   <link rel="stylesheet" href="edizioni.css?v=e224e5145954">
   <link rel="stylesheet" href="videoteca.css?v=0ec38c453893">
   <link rel="stylesheet" href="privacy.css?v=bf84dc038bb3">
+  <link rel="stylesheet" href="youtube-player.css?v=750654fa205e">
+  <script src="film-player.js?v=ffa5809bf691" defer></script>
   <meta name="google-site-verification" content="wLfV4k7v3lP4SzSpL89mYnVOckN8L1XdzpfMzIE2l_Y" />
   <meta name="msvalidate.01" content="CDC518F62EDD051FE1738DD26855F058" />
   <meta name="yandex-verification" content="bdef6391900026ba" />
+  <script src="film-home.js?v=545d62f31254" defer></script>
   <script src="partecipazione.js?v=ca32f46f8995" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -54,17 +57,28 @@
         <p class="question">Ma chi la programma?</p>
         <p class="intro">Il fondatore di Politico Digitale propone un’IA alla guida dell’Italia e si offre di farle da&nbsp;vice.</p>
         <div class="actions">
-          <a class="pd-button pd-button-primary" href="/video">Il testo del film <span aria-hidden="true">→</span></a>
+          <a class="pd-button pd-button-primary" id="guarda-film" href="/video"><span class="play-icon" aria-hidden="true">▶</span><span class="film-label">Guarda il film · 0:49</span></a>
           <a class="pd-link" href="/proposta">Leggi la proposta</a>
         </div>
       </div>
       <div class="hero-media">
-        <a class="hero-cover" href="/video" aria-label="L’IA non ha cugini. Leggi il testo del film del movimento">
+        <a class="hero-cover" href="/video" aria-label="Guarda il film del movimento, L’IA non ha cugini">
           <img src="film/poltrona.webp" width="1440" height="960" fetchpriority="high"
             srcset="film/poltrona-480.webp 480w, film/poltrona-768.webp 768w, film/poltrona-1056.webp 1056w, film/poltrona.webp 1440w"
             sizes="(max-width: 750px) 90vw, (max-width: 1000px) 56vw, min(55vw, 880px)"
             alt="Una poltrona vuota collegata a una tastiera davanti a Palazzo Chigi.">
         </a>
+        <div class="hero-watch" id="film-in-pagina" hidden>
+          <div class="hero-screen" data-youtube="q70r4MNuY94"></div>
+          <p class="hero-credit">Riprese a Vicenza e in Kansas. Dati di Bologna. <a href="/video#crediti">Crediti</a></p>
+          <div class="hero-tools">
+            <a href="https://www.youtube.com/watch?v=q70r4MNuY94">YouTube ↗</a>
+            <a href="/video#trascrizione">Trascrizione</a>
+            <a href="/video#pagamenti">Fonti</a>
+            <button type="button">Chiudi il film</button>
+          </div>
+          <p role="status" hidden>Video non disponibile. <a href="/video">Apri la pagina del film</a></p>
+        </div>
       </div>
     </section>
     <section class="frame latest" aria-labelledby="titolo-edizione">

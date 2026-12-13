@@ -9,15 +9,22 @@
   const label = action.querySelector('.film-label');
   const icon = action.querySelector('.play-icon');
   const original = label.textContent;
-  let clip, opener;
+  const status = panel.querySelector('[role="status"]');
+  let clip, opener, failed = false;
+
+  function expand(value) {
+    for (const trigger of [action, cover]) trigger.setAttribute('aria-expanded', String(value));
+  }
 
   function close(restoreFocus = true) {
     if (!clip) return;
     clip.destroy();
     clip = null;
+    failed = false;
+    if (status) status.hidden = true;
     panel.hidden = true;
     cover.removeAttribute('inert');
-    action.setAttribute('aria-expanded', 'false');
+    expand(false);
     label.textContent = original;
     icon.textContent = '▶';
     if (restoreFocus) opener.focus({preventScroll:true});
@@ -27,17 +34,24 @@
     if (!yt.plainClick(event)) return;
     event.preventDefault();
     if (clip) {
-      if (!clip.toggle()) close();
+      if (failed || !clip.toggle()) close();
       return;
     }
     opener = event.currentTarget;
     cover.setAttribute('inert', '');
     panel.hidden = false;
-    action.setAttribute('aria-expanded', 'true');
+    expand(true);
     label.textContent = 'Chiudi il film';
     icon.textContent = '×';
     clip = yt.mount(screen, screen.dataset.youtube, 'L’IA non ha cugini · Politico Digitale', {
+      onError() {
+        failed = true;
+        if (status) status.hidden = false;
+        label.textContent = 'Chiudi il film';
+        icon.textContent = '×';
+      },
       onState(state) {
+        if (failed) return;
         const playing = state === 1 || state === 3;
         icon.textContent = playing ? '⏸︎' : '▶';
         label.textContent = playing ? 'Pausa' : state === 0 ? 'Riguarda il film' :
@@ -60,7 +74,7 @@
       }
     });
   }
-  action.setAttribute('aria-expanded', 'false');
+  expand(false);
   panel.querySelector('button').addEventListener('click', () => close());
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !document.fullscreenElement) close();

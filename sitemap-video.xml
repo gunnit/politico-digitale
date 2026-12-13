@@ -11,6 +11,16 @@
     </video:video>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-11</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-11/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario dell’11 dicembre 2026</video:title>
+      <video:description>Le accuse sui cantieri della Napoli–Bari, le Case della Comunità senza servizi obbligatori, il patto europeo sull’asilo e i diritti dei rider.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/O5Qs8nGc2Vk</video:player_loc>
+      <video:publication_date>2026-12-12T15:13:39+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/episodio-cinque-minuti</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/racconti/cinque-minuti/copertina.webp</video:thumbnail_loc>
@@ -68,6 +78,16 @@
       <video:description>Elena deve versare 240 euro di saldo IRPEF. Dal conto ne escono 480. E se fosse il fisco ad avvisarla del doppio pagamento?</video:description>
       <video:player_loc>https://www.youtube-nocookie.com/embed/V4Q_dcISqEs</video:player_loc>
       <video:publication_date>2026-12-13T14:27:18+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://politicodigitale.eu/video</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/film/poltrona.webp</video:thumbnail_loc>
+      <video:title>L’IA non ha cugini. Ma chi la programma?</video:title>
+      <video:description>Il film di Politico Digitale in 49 secondi. La proposta di un’IA al governo e i pagamenti del nido Cavazzoni di Bologna, con trascrizione e fonti.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/q70r4MNuY94</video:player_loc>
+      <video:publication_date>2026-12-12T15:13:39+01:00</video:publication_date>
     </video:video>
   </url>
   <url>

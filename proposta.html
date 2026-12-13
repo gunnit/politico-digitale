@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="proposta.css?v=1231d13c8395">
   <link rel="stylesheet" href="videoteca.css?v=0ec38c453893">
   <link rel="stylesheet" href="privacy.css?v=bf84dc038bb3">
-  <link rel="stylesheet" href="youtube-player.css?v=887bde51045d">
+  <link rel="stylesheet" href="youtube-player.css?v=750654fa205e">
+  <script src="film-player.js?v=ffa5809bf691" defer></script>
+  <script src="videoteca.js?v=97bcdf91373f" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Politico Digitale">
@@ -52,7 +54,7 @@
           <p class="proposal-opening-note">Oggi il Presidente della Repubblica nomina il Presidente del Consiglio. Il Governo deve avere la fiducia di entrambe le Camere. <a class="pd-link" href="#fonti-titolo">Leggi gli articoli 92 e 94</a></p>
           <div class="pd-actions proposal-actions">
             <a class="pd-button pd-button-primary" href="/#manifesto">Scrivi la tua regola <span aria-hidden="true">↗</span></a>
-            <a class="pd-link" href="/video">Il testo del film <span aria-hidden="true">→</span></a>
+            <a class="pd-link" href="/video">Guarda il film · 0:49 <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <figure class="proposal-figure">
@@ -80,12 +82,10 @@
         <div>
           <h2 class="pd-display proposal-heading" id="aperto-titolo">Le regole<br> ancora aperte.</h2>
           <p class="proposal-open-intro">Il vice umano dovrebbe rispondere delle scelte davanti ai cittadini. Ma se potesse bloccarle tutte, chi governerebbe davvero?</p>
-          <div class="proposal-short"><figure style="display:grid;grid-template-columns:min(25%,94px) minmax(0,1fr);gap:16px;align-items:start;margin-top:24px">
-        <span class="still"><img src="video-proposta/copertina.jpg" width="540" height="960" loading="lazy" decoding="async" alt=""></span>
-        <figcaption><span class="short-origin">Storia di fantasia</span>
-        <p><strong>Chi decide, chi risponde?</strong></p>
-        <p>Un contributo per l’affitto viene negato perché il sistema conta due volte lo stesso stipendio. A chi puoi chiedere un riesame?</p></figcaption>
-        </figure></div>
+          <div class="proposal-short"><a class="open-short" href="https://www.youtube.com/shorts/DFN_1UCpra4"
+            data-youtube="DFN_1UCpra4" aria-label="Guarda «Chi decide, chi risponde?» su YouTube">
+            <span class="still"><img src="video-proposta/copertina.jpg" width="540" height="960" loading="lazy" decoding="async" alt=""><span class="still-play" aria-hidden="true"></span><span class="runtime">0:26</span></span>
+            <span class="short-origin">Storia di fantasia</span><h3>Chi decide, chi risponde?</h3></a></div>
         </div>
         <dl class="proposal-questions">
           <div><dt>Il potere di sospendere</dt><dd>A chi affideresti lo stop, e quali elementi dovrebbe avere in mano per intervenire?</dd></div>
@@ -111,7 +111,14 @@
         <a class="pd-button pd-button-primary" href="/#manifesto">Scrivi la tua proposta <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-
+<dialog class="short-view" aria-labelledby="short-name">
+        <div class="short-head"><strong id="short-name" aria-live="polite"></strong>
+        <button type="button" aria-label="Chiudi il video">×</button></div>
+        <div class="short-screen"></div><div class="short-controls">
+        <button type="button" class="previous">← Precedente</button>
+        <a class="short-yt" href="https://www.youtube.com/@TastoAllaProva/shorts">YouTube ↗</a>
+        <button type="button" class="advance">Successivo →</button></div>
+      </dialog>
   </main>
   <footer class="pd-footer"><div class="pd-container pd-footer-inner">
     <nav class="trail" aria-label="Percorso"><a class="pd-footer-brand" href="/">Politico Digitale</a> <span aria-hidden="true">/</span> <span aria-current="page">La proposta</span></nav>

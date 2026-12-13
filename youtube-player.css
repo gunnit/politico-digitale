@@ -22,6 +22,7 @@
 .youtube-frame:focus-visible { outline:3px solid var(--pd-green); outline-offset:2px; }
 .hero-screen[data-youtube] { min-width:0; }
 .hero-watch:has([data-youtube]) .hero-tools { gap:0 clamp(9px,1vw,16px); }
+.hero-watch [role="status"] { color:var(--pd-red); font-size:.875rem; overflow-wrap:anywhere; }
 .short-screen .youtube-frame {
   aspect-ratio:9/16;
   max-height:calc(94dvh - 138px);
@@ -38,6 +39,9 @@
 }
 @media (max-width:360px) {
   .short-view .short-controls :is(button,a) { font-size:.73rem; }
+}
+@media (max-width:340px) {
+  .hero-watch:has([data-youtube]) .hero-tools { gap:0 7px; font-size:.765625rem; }
 }
 @media (max-height:395px) {
   .short-view .short-head strong { font-size:.83rem; }
