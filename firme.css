@@ -142,3 +142,29 @@
   .print-plan li::before { content:"□"; margin-right:.6em; }
   .print-plan p:last-child { font-size:10pt; }
 }
+.stato-proposte {
+  grid-column:1/-1;
+  padding-top:clamp(20px,2.1vw,32px);
+  border-top:1px solid var(--pd-line-dark);
+  scroll-margin-top:20px;
+}
+.stato-proposte ul {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px clamp(24px,4vw,60px);
+  margin:20px 0 0;
+  padding:0;
+  list-style:none;
+}
+.stato-proposte li { border-top:2px solid var(--pd-green); padding-top:4px; }
+.stato-proposte .pd-link { min-height:44px; font-size:1.04em; }
+.stato-proposte li p { max-width:38ch; font-size:.96em; line-height:1.5; }
+@media (max-width:750px) {
+  .stato-proposte ul { grid-template-columns:minmax(0,1fr); }
+  .stato-proposte li p { max-width:none; font-size:1rem; }
+}
+@media print {
+  .stato-proposte { display:none; }
+}
+.participate-head .signature-status {font-size:.92em;margin-top:1.1em;padding-top:.85em;border-top:1px solid var(--pd-line)}
+.signature-status a {font-weight:bold}

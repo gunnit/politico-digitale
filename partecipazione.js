@@ -16,18 +16,25 @@
   const limit = 160;
   const topics = document.getElementById("tema-regola");
   const heading = document.getElementById("domanda-regola");
-  if (!topics || !heading) return;
-  const initialTopic = new URLSearchParams(location.search).get("tema");
+  if (!topics || !heading || !clear) return;
   const choices = [...topics.options];
-  const initial = choices.find(option => option.value === initialTopic) || choices[0];
+  const drafts = new Map();
+  clear.textContent = "Cancella questa bozza";
+  const clearAll = clear.cloneNode(false);
+  clearAll.id = "proposta-cancella-tutte";
+  clear.after(clearAll);
   const channel = "politicodigitale.eu";
   let question, projectUrl, topic;
+  function topicFromUrl() {
+    const slug = new URLSearchParams(location.search).get("tema");
+    return choices.find(option => option.value === slug) || choices[0];
+  }
   function showTopic(option) {
     topics.value = topic = option.value;
     question = heading.textContent = option.dataset.question;
     projectUrl = new URL(option.dataset.source, "https://politicodigitale.eu").href;
   }
-  showTopic(initial);
+  showTopic(topicFromUrl());
   topics.closest(".rule-choice").hidden = false;
   const segmenter = typeof Intl.Segmenter === "function"
     ? new Intl.Segmenter("it", { granularity: "grapheme" })
@@ -38,6 +45,11 @@
 
   function statement() {
     return field.value.trim().replace(/\s+/gu, " ");
+  }
+
+  function rememberDraft() {
+    if (field.value.trim()) drafts.set(topic, field.value);
+    else drafts.delete(topic);
   }
 
   function characters(value) {
@@ -67,8 +79,11 @@
       const position = Math.min(caret, field.value.length);
       field.setSelectionRange(position, position);
     }
-    submit.disabled = !field.value.trim();
-    if (clear) clear.hidden = !field.value;
+    rememberDraft();
+    submit.disabled = !drafts.has(topic);
+    clear.hidden = !field.value;
+    clearAll.hidden = drafts.size === 0 || (drafts.size === 1 && drafts.has(topic));
+    clearAll.textContent = "Cancella tutte le bozze (" + drafts.size + ")";
     counter.textContent = Math.min(parts.length, limit) + " / " + limit;
     field.removeAttribute("aria-invalid");
     field.setCustomValidity("");
@@ -191,6 +206,10 @@
 
   async function create(event) {
     event?.preventDefault();
+    if (topics.value !== topic) {
+      switchTopic(topics.selectedOptions[0]);
+      return;
+    }
     const value = statement();
     const requestedTopic = topic;
     resetResult();
@@ -222,6 +241,7 @@
         status.scrollIntoView({ block: "start" });
       }
     } catch {
+      if (statement() !== value || topic !== requestedTopic) return;
       status.textContent = "Questo browser non ha creato l’immagine. La tua proposta è ancora nel campo di testo.";
     }
   }
@@ -242,54 +262,61 @@
     manualCopy.setSelectionRange(0, manualCopy.value.length);
   }
 
-  // Keep the draft with this history entry only. Never put the PNG, the
-  // clipboard text or the draft in the URL or in persistent web storage.
-  function saveDraft() {
-    if (!field.value.trim()) return;
-    const draft = { text: field.value, topic, generated: posterValue === statement() };
+  // Keep drafts in memory and use only this history entry for Back/Forward.
+  // No draft text in URLs, persistent web storage or network requests.
+  function saveDrafts() {
+    rememberDraft();
+    if (!drafts.size) return;
+    const saved = { topic, texts: Object.fromEntries(drafts), generated: Boolean(posterText) };
     try {
-      history.replaceState({ ...history.state, pdDraft: draft }, "");
+      history.replaceState({ ...history.state, pdDrafts: saved }, "");
     } catch {
       // The in-memory page still works when the browser restricts history.
     }
   }
 
-  function removeDraft() {
+  function takeDrafts() {
     try {
-      if (!history.state?.pdDraft) return;
-      const { pdDraft, ...rest } = history.state;
+      const { pdDrafts, pdDraft, ...rest } = history.state || {};
+      if (!pdDrafts && !pdDraft) return;
       history.replaceState(Object.keys(rest).length ? rest : null, "");
-      return pdDraft;
+      // Older history entries hold a single draft.
+      return pdDrafts || { ...pdDraft, texts: { [pdDraft.topic]: pdDraft.text } };
     } catch {
       return undefined;
     }
   }
 
-  function restoreDraft(event) {
-    const draft = removeDraft();
+  function restoreDrafts(event) {
+    const saved = takeDrafts();
     const returning = event.persisted ||
       performance.getEntriesByType("navigation")[0]?.type === "back_forward";
-    if (returning && draft?.topic) {
-      showTopic(choices.find(option => option.value === draft.topic) || initial);
-    } else {
-      topics.value = topic;
+    if (returning && saved?.texts) {
+      drafts.clear();
+      for (const { value } of choices) {
+        const text = saved.texts[value];
+        if (typeof text === "string" && text.trim()) drafts.set(value, text);
+      }
+      showTopic(choices.find(option => option.value === saved.topic) || topicFromUrl());
+      field.value = drafts.get(topic) || "";
     }
-    if (returning && typeof draft?.text === "string" && !field.value) {
-      field.value = draft.text;
-    }
+    topics.value = topic;
     updateField();
     // A cached page already has a working image and its download link.
-    if (returning && draft?.generated && field.value === draft.text && !posterText && statement()) {
+    if (returning && saved?.generated && saved.topic === topic && !posterText && statement()) {
       create();
     }
   }
 
-  function clearDraft() {
-    removeDraft();
+  function clearDrafts(all) {
+    if (all && !window.confirm("Cancellare le bozze di tutti i temi in questa pagina?")) return;
+    takeDrafts();
+    if (all) drafts.clear();
     field.value = "";
     resetResult();
     updateField();
-    status.textContent = "Bozza cancellata.";
+    status.textContent = all ? "Tutte le bozze di questa pagina sono state cancellate."
+      : "Bozza cancellata per il tema «" + topics.selectedOptions[0].textContent + "».";
     field.focus();
   }
 
@@ -318,28 +345,36 @@
     if (currentText === posterText) status.textContent = "Testo del manifesto copiato.";
   }
 
-  // The native maxlength fallback counts UTF-16 units. Once active, the
-  // counter treats accented letters and emoji sequences as single characters.
-  topics.addEventListener("change", () => {
-    const next = topics.selectedOptions[0];
+  function switchTopic(next) {
     if (!next || next.value === topic) return;
-    showTopic(next);
+    rememberDraft();
     resetResult();
+    showTopic(next);
+    field.value = drafts.get(topic) || "";
+    updateField();
+    status.textContent = drafts.has(topic) ? "Bozza ripristinata per questo tema."
+      : drafts.size ? "Per questo tema il campo è vuoto. Le altre bozze restano disponibili." : "";
+  }
+
+  topics.addEventListener("change", () => {
+    switchTopic(topics.selectedOptions[0]);
     const url = new URL("/", location.href);
-    if (topic === "governo") url.searchParams.delete("tema");
-    else url.searchParams.set("tema", topic);
+    if (topic !== "governo") url.searchParams.set("tema", topic);
     url.hash = "manifesto";
     try { history.replaceState(history.state, "", url); } catch { /* Il tema resta attivo. */ }
-    status.textContent = statement() ? "Tema cambiato. Controlla la bozza prima di creare il manifesto." : "";
   });
+  window.addEventListener("popstate", () => switchTopic(topicFromUrl()));
+  // The native maxlength fallback counts UTF-16 units. Once active, the
+  // counter treats accented letters and emoji sequences as single characters.
   field.removeAttribute("maxlength");
   form.noValidate = true;
   field.addEventListener("input", updateField);
   field.addEventListener("compositionend", updateField);
   form.addEventListener("submit", create);
   copy.addEventListener("click", copyText);
-  clear?.addEventListener("click", clearDraft);
+  clear.addEventListener("click", () => clearDrafts(false));
+  clearAll.addEventListener("click", () => clearDrafts(true));
   updateField();
-  window.addEventListener("pagehide", saveDraft);
-  window.addEventListener("pageshow", restoreDraft);
+  window.addEventListener("pagehide", saveDrafts);
+  window.addEventListener("pageshow", restoreDrafts);
 })();

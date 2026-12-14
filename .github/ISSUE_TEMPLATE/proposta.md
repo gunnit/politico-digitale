@@ -2,6 +2,7 @@
 name: Proponi una regola
 about: Condividi pubblicamente una proposta con Politico Digitale.
 title: "Proposta · "
+labels: "proposta"
 ---
 
 <!-- La proposta sarà pubblica insieme al tuo profilo GitHub. Evita nomi, recapiti, documenti, informazioni sanitarie e dati di terzi. Per richieste riservate non usare questa bacheca. -->

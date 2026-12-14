@@ -270,3 +270,10 @@
   .agenda-hero .actions { display:flex; gap:4px 14px; }
   .agenda-hero .actions #guarda-film { width:100%; }
 }
+.question a {color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.question a:hover {text-decoration-thickness:2px}
+.question a span {font:normal .8em/1 Georgia,serif}
+.rule-intro {max-width:62ch;margin:0 0 18px;font-size:.97rem;color:var(--pd-ink)}
+.rule-intro a,.form-help a {color:var(--pd-green);text-decoration:underline;text-underline-offset:.16em;font-weight:700}
+#proposta-cancella-tutte {color:var(--pd-green);min-height:44px}
+#proposta-conteggio {white-space:nowrap}
