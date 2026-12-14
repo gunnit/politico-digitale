@@ -1,25 +1,26 @@
 {
-  "at": "2026-12-14T10:59:23.004597+00:00",
+  "at": "2026-12-14T18:09:07.631531+00:00",
   "http": 200,
   "urls": [
     "https://politicodigitale.eu/",
     "https://politicodigitale.eu/proposta",
-    "https://politicodigitale.eu/temi",
+    "https://politicodigitale.eu/come-funzionerebbe",
     "https://politicodigitale.eu/partecipa",
-    "https://politicodigitale.eu/episodio-cinque-minuti",
-    "https://politicodigitale.eu/episodio-l-altra-porta",
-    "https://politicodigitale.eu/episodio-il-dodicesimo-lampione",
-    "https://politicodigitale.eu/episodio-il-pane-quando",
-    "https://politicodigitale.eu/episodio-l-ultima-mezz-ora",
-    "https://politicodigitale.eu/episodio-il-doppio-pagamento"
+    "https://politicodigitale.eu/contatti",
+    "https://politicodigitale.eu/videoteca",
+    "https://politicodigitale.eu/notizie-2026-12-13",
+    "https://politicodigitale.eu/video",
+    "https://politicodigitale.eu/nido-cavazzoni-bologna"
   ],
   "pages": {
-    "https://politicodigitale.eu/": "d05e2f9407e5c705921c7875f46aad6588913494419ee89b71737bb28bc5ed68",
-    "https://politicodigitale.eu/proposta": "72735d6ce2a5beeadcb141a84bee0c1ff90a693d38cdf343b6bda005d8f81e6d",
+    "https://politicodigitale.eu/": "e9ff1c6eaf49d3e65d92c60a72ce61f26c48f5ce08f28b27e183b27796a4343b",
+    "https://politicodigitale.eu/proposta": "4c1eec60d1fff46b32ac3ac78f871d27d724c49db20c509f24458aa4861b6550",
+    "https://politicodigitale.eu/come-funzionerebbe": "0cee6d3ac352a684ca1bad7ab778f88e07046ae1ebf48c459452d08ffeb3d882",
     "https://politicodigitale.eu/temi": "76d7964f608accc9ad04eeeb7864bb3889846142a37b910f8ebf14c980b50921",
-    "https://politicodigitale.eu/partecipa": "7d65aafda729b345ce16de95c1c92aa1e81720cbceaa03d5b9a11b46b57d45fd",
-    "https://politicodigitale.eu/videoteca": "9da6baa31d12d49ff5eb7ec355c5fef794dc7a6b7b4e34b39fb5f15204c76e3d",
-    "https://politicodigitale.eu/notizie-2026-12-13": "55158f999a52fa63d56dea1561843a53005234dd90f0c758087d36c76a4746b8",
+    "https://politicodigitale.eu/partecipa": "58619a6132181ae737f7ddbd0f7967267cc8510d34cedd181d6ce41a8b6274e5",
+    "https://politicodigitale.eu/contatti": "8d07b09fed61232b2c2bb04e148520cd08b0f9ac7f8f6d367ea7da828beeeaba",
+    "https://politicodigitale.eu/videoteca": "8e9f7882820c140c4420c3c0e5f92af2b4e0623ba79fd7f359fdad6f2551bb3a",
+    "https://politicodigitale.eu/notizie-2026-12-13": "cb5485aae9fbf91acd579d65d16a5661125c7054e2df8fc9749b08531ad4ac0e",
     "https://politicodigitale.eu/notizie-2026-12-11": "751a758d9f7bcc3c92325ebc9695068674f6e06f187188d270bc90f3a893ef6d",
     "https://politicodigitale.eu/episodio-cinque-minuti": "235f9d2175da4f8efa97fd13518b4570fa081df45903aa1f4b6ae99eb083e413",
     "https://politicodigitale.eu/episodio-l-altra-porta": "c4c2c161d2858f2e78571b19cfee37842a445d63aaeaad74fa0329f243de2920",
@@ -27,8 +28,8 @@
     "https://politicodigitale.eu/episodio-il-pane-quando": "f6224a15ef1dc79d34abfd7af7c891e86e3d4633747690217ee29aa214d9a4f8",
     "https://politicodigitale.eu/episodio-l-ultima-mezz-ora": "e1cced1bde64a05a8e2a1c2d52618768a934ae703242fb4f2f3a62116bf9ddfc",
     "https://politicodigitale.eu/episodio-il-doppio-pagamento": "9374580ffb978ca0c1dae286d5f8add039b0ea1ba87dc9de4c7715566aa9c0d9",
-    "https://politicodigitale.eu/video": "a79a567b3568c55d01bc2189528e707230dc316ff17320162519c4a3b4c674bb",
-    "https://politicodigitale.eu/nido-cavazzoni-bologna": "6527218e4adfd2d81faf3062d94c91145d6ba42a61dc434dca29a3ec15cb938e",
+    "https://politicodigitale.eu/video": "c2c9f76aea9d35609e390f9d1cf547b9bd193358682d52ec040765d218294dbc",
+    "https://politicodigitale.eu/nido-cavazzoni-bologna": "93fd06690f0fac333ab872d7dba90e9765a94bbc7c021a9479c1a0c916fe78dc",
     "https://politicodigitale.eu/sistema": "9c986b8db6ed800f75482e31924a06c88ab8f808ed375826f22ebcb9d11ec6f0"
   }
 }
