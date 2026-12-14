@@ -138,3 +138,6 @@
   .viewing details { font-size: .94rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-cover img, .hero-cover:hover img { transition: none; transform: none; } }
+.news-sources article { scroll-margin-block-start: 28px; }
+.news-sources article:target { outline: 2px solid var(--pd-green); outline-offset: 8px; background: var(--pd-tint); }
+@media (max-width:750px) { .news-sources article:target { outline-offset: 4px; } }

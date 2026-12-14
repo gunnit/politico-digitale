@@ -227,4 +227,46 @@
 }
 .petition-entry h3 { font: bold 1.32rem/1.2 Georgia, serif; }
 .petition-entry p { max-width: 54ch; color: var(--pd-ink); margin: 8px 0 2px; }
-#manifesto { scroll-margin-block-start: 28px; }
+#manifesto { scroll-margin-block-start: 90px; }
+#proposta-stato { scroll-margin-block-start: 24px; }
+
+/* La poltrona, il movimento e il lavoro della redazione. */
+.identity-link { display:inline-block; white-space:nowrap; color:var(--pd-green); margin-inline-start:1.05em; text-decoration:underline; text-underline-offset:.25em; }
+.agenda-hero .actions .film-text { min-height:38px; }
+.editorial-bridge {
+  display:grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  gap: 12px clamp(24px, 4vw, 64px);
+  align-items:center;
+  padding: clamp(18px, 1.8vw, 30px) 0;
+  border-top: 2px solid var(--pd-green);
+}
+.editorial-bridge strong { color:var(--pd-green); font:bold clamp(21px,2.1vw,31px)/1.14 Georgia,serif; letter-spacing:-.03em; text-wrap:balance; }
+.editorial-bridge p { color:var(--pd-ink); line-height:1.48; max-width:76ch; }
+.editorial-bridge a { font-weight:700; color:var(--pd-green); text-decoration:underline; text-underline-offset:.18em; }
+.rule-choice { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:1.3rem; }
+.rule-choice label { font-weight:700; font-size:.94rem; }
+.rule-choice select { flex:1 1 232px; width:100%; min-width:0; max-width:100%; min-height:46px; color:var(--pd-green); border:1px solid var(--pd-green); border-radius:var(--pd-control-radius); background:var(--pd-field-surface); padding:9px; }
+.rule-share { margin:0 0 20px; border-left:4px solid var(--pd-green); padding:16px 20px; background:var(--pd-tint); }
+.rule-share h3 { font:700 1.24rem/1.18 Georgia,serif; }
+.rule-share p { margin:8px 0 4px; color:var(--pd-ink); font-size:.96rem; }
+#proposta-risultato .actions, #proposta-form .actions { row-gap:6px; }
+#proposta-form .form-help { font-size:.91rem; line-height:1.44; }
+#proposta-form #proposta-cancella { min-height:42px; }
+@media (max-width:750px) {
+  .editorial-bridge { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .editorial-bridge p { font-size:1rem; }
+  .rule-choice { display:block; }
+  .rule-choice select { margin-top:6px; }
+  .agenda-hero .actions .film-text { min-height:36px; }
+  .rule-share { padding:15px; }
+}
+@media (max-width:420px) {
+  .agenda-hero .actions { display:grid; grid-template-columns:max-content auto; gap: 0 12px; }
+  .agenda-hero .actions #guarda-film { grid-row:1/3; min-width:0; }
+  .agenda-hero .actions .pd-link { min-height:35px; }
+}
+@media (max-width:350px) {
+  .agenda-hero .actions { display:flex; gap:4px 14px; }
+  .agenda-hero .actions #guarda-film { width:100%; }
+}

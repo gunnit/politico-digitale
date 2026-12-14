@@ -28,6 +28,7 @@
 .participate-head .invitation { font-size:clamp(24px,2.1vw,36px); color:var(--pd-red); }
 .participate-head .pd-lead { max-width:48ch; }
 .participate-head .actions { margin-top:1.35em; gap:5px 22px; }
+.take-part #bacheca .actions { margin-top: 18px; }
 .take-part .signature-drive { grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr); }
 .signature-drive .standfirst { font-size:1.11em; }
 .signature-drive strong { color:var(--pd-green); }
@@ -109,7 +110,7 @@
   .take-part :is(.party-steps,.answers,.sources) { grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr); }
 }
 @media (max-width:750px) {
-  .take-part :is(.participate-head,.signature-drive,.party-steps,.answers,.sources) { grid-template-columns:minmax(0,1fr); }
+  .take-part :is(.participate-head,.signature-drive,.party-steps,.answers,.sources,.public-board) { grid-template-columns:minmax(0,1fr); }
   .take-part { --separation:28px; }
   .take-part h2.display { font-size:clamp(38px,10.6vw,58px); margin-bottom:.35em; }
   .participate-head h1 { font-size:clamp(57px,15.7vw,98px); }

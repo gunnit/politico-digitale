@@ -117,6 +117,7 @@
   const share = document.querySelector('.share');
   const status = document.querySelector('.copy-status');
   const permalink = share?.href;
+  const sourceLink = document.querySelector('.news-actions a[href="#fonti"]');
   if (share && navigator.clipboard?.writeText) {
     share.textContent = 'Copia link edizione';
     share.addEventListener('click', async event => {
@@ -135,6 +136,10 @@
 
   function mark(time) {
     const current = chapters.filter(item => Number(item.dataset.start) <= time + .035).pop();
+    if (sourceLink) {
+      const hash = current ? '#fonte-' + current.dataset.key : '#fonti';
+      if (sourceLink.hash !== hash) sourceLink.hash = hash;
+    }
     if (share) {
       const url = permalink + (current ? current.hash : '');
       if (share.href !== url) {

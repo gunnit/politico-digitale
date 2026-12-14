@@ -11,6 +11,7 @@
 .proposal-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(32px, 5vw, 90px); padding: clamp(42px, 4.5vw, 76px) 0 clamp(56px, 6.3vw, 100px); align-items: start; }
 .proposal-opening { align-self: center; }
 .proposal-page .proposal-eyebrow { font-size: .75rem; line-height: 1.35; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; }
+.proposal-eyebrow a { display: inline-block; padding-block: 6px; color: inherit; text-underline-offset: .25em; }
 .proposal-page .proposal-title { font-size: clamp(76px, 7.8vw, 132px); line-height: .87; letter-spacing: -.012em; margin: .2em 0 .22em; }
 .proposal-page .proposal-title, .proposal-page .proposal-heading, .proposal-page .proposal-case-title, .proposal-page .proposal-invite-title { font-family: var(--pd-font-display); font-weight: 900; text-transform: uppercase; }
 .proposal-page .proposal-intro { max-width: 34em; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.35; letter-spacing: -.023em; }
@@ -23,6 +24,8 @@
 .proposal-figure figcaption span { color: #5b7969; }
 .proposal-case, .proposal-open-layout, .proposal-sources { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(38px, 9.5vw, 160px); }
 .proposal-case { border-top: 2px solid var(--pd-green); padding: clamp(40px, 4.8vw, 76px) 0 clamp(55px, 6.7vw, 106px); scroll-margin-top: 20px; }
+.proposal-page .proposal-symbol { max-width: 24rem; margin-top: 22px; }
+.proposal-symbol img { display: block; width: 100%; height: auto; }
 .proposal-page .proposal-case-title { margin-top: 14px; font-size: clamp(57px, 5.5vw, 89px); line-height: .9; letter-spacing: -.015em; }
 .proposal-case-story { max-width: 42em; }
 .proposal-case-story p, .proposal-questions dd, .proposal-open-intro, .proposal-invite p { font-size: clamp(17px, 1.32vw, 21px); line-height: 1.5; letter-spacing: -.015em; }

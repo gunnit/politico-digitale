@@ -14,9 +14,21 @@
   const download = document.getElementById("proposta-scarica");
   const copy = document.getElementById("proposta-copia");
   const limit = 160;
-  const question = "Chi può fermare una decisione dell’IA?";
-  const projectUrl = location.protocol === "https:" ? new URL("/proposta", document.baseURI).href : "";
-  const channel = "YouTube / @TastoAllaProva";
+  const topics = document.getElementById("tema-regola");
+  const heading = document.getElementById("domanda-regola");
+  if (!topics || !heading) return;
+  const initialTopic = new URLSearchParams(location.search).get("tema");
+  const choices = [...topics.options];
+  const initial = choices.find(option => option.value === initialTopic) || choices[0];
+  const channel = "politicodigitale.eu";
+  let question, projectUrl, topic;
+  function showTopic(option) {
+    topics.value = topic = option.value;
+    question = heading.textContent = option.dataset.question;
+    projectUrl = new URL(option.dataset.source, "https://politicodigitale.eu").href;
+  }
+  showTopic(initial);
+  topics.closest(".rule-choice").hidden = false;
   const segmenter = typeof Intl.Segmenter === "function"
     ? new Intl.Segmenter("it", { granularity: "grapheme" })
     : null;
@@ -125,9 +137,18 @@
     ctx.drawImage(mark, canvas.width - margin - 80, 29, 80, 80);
 
     ctx.fillStyle = ink;
-    type(900, 100, displayFont);
-    ctx.fillText("CHI PUÒ FERMARE", margin, 277, width);
-    ctx.fillText("UNA DECISIONE DELL’IA?", margin, 377, width);
+    const title = question.toLocaleUpperCase("it");
+    let titleSize = 100;
+    let titleLines;
+    do {
+      type(900, titleSize, displayFont);
+      titleLines = wrap(ctx, title, width);
+      if (titleLines.length * titleSize * 1.05 <= 260) break;
+      titleSize -= 2;
+    } while (titleSize > 28);
+    const step = titleSize * 1.05;
+    const first = 303 - (titleLines.length - 1) * step / 2 + titleSize * .34;
+    titleLines.forEach((line, i) => ctx.fillText(line, margin, first + i * step, width));
     ctx.fillStyle = tint;
     ctx.fillRect(0, 469, canvas.width, canvas.height - 469);
     ctx.fillStyle = red;
@@ -171,6 +192,7 @@
   async function create(event) {
     event?.preventDefault();
     const value = statement();
+    const requestedTopic = topic;
     resetResult();
     if (!value) {
       const message = "Scrivi la tua proposta prima di creare il manifesto.";
@@ -184,20 +206,20 @@
     try {
       const mark = document.querySelector("img.pd-brand-mark");
       await Promise.all([mark.decode(), document.fonts.ready]);
-      if (statement() !== value) return;
+      if (statement() !== value || topic !== requestedTopic) return;
       const png = makePoster(value, mark);
       preview.src = png;
       preview.alt = question + " Proposta personale «" + value + "». " + channel;
       download.href = png;
-      download.download = "politico-digitale-proposta.png";
+      download.download = "politico-digitale-" + topic + ".png";
       posterValue = value;
       posterText = "Politico Digitale\n" + question + "\n\nProposta personale: " + value
-        + (projectUrl ? "\n\nIl progetto: " + projectUrl : "");
+        + "\n\n" + projectUrl;
       result.hidden = false;
-      status.textContent = "Il manifesto è pronto.";
+      status.textContent = "Il manifesto è pronto. Nessun invio effettuato.";
       if (event) {
         download.focus({ preventScroll: true });
-        download.parentElement.scrollIntoView({ block: "nearest" });
+        status.scrollIntoView({ block: "start" });
       }
     } catch {
       status.textContent = "Questo browser non ha creato l’immagine. La tua proposta è ancora nel campo di testo.";
@@ -224,7 +246,7 @@
   // clipboard text or the draft in the URL or in persistent web storage.
   function saveDraft() {
     if (!field.value.trim()) return;
-    const draft = { text: field.value, generated: posterValue === statement() };
+    const draft = { text: field.value, topic, generated: posterValue === statement() };
     try {
       history.replaceState({ ...history.state, pdDraft: draft }, "");
     } catch {
@@ -247,6 +269,11 @@
     const draft = removeDraft();
     const returning = event.persisted ||
       performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+    if (returning && draft?.topic) {
+      showTopic(choices.find(option => option.value === draft.topic) || initial);
+    } else {
+      topics.value = topic;
+    }
     if (returning && typeof draft?.text === "string" && !field.value) {
       field.value = draft.text;
     }
@@ -293,6 +320,18 @@
 
   // The native maxlength fallback counts UTF-16 units. Once active, the
   // counter treats accented letters and emoji sequences as single characters.
+  topics.addEventListener("change", () => {
+    const next = topics.selectedOptions[0];
+    if (!next || next.value === topic) return;
+    showTopic(next);
+    resetResult();
+    const url = new URL("/", location.href);
+    if (topic === "governo") url.searchParams.delete("tema");
+    else url.searchParams.set("tema", topic);
+    url.hash = "manifesto";
+    try { history.replaceState(history.state, "", url); } catch { /* Il tema resta attivo. */ }
+    status.textContent = statement() ? "Tema cambiato. Controlla la bozza prima di creare il manifesto." : "";
+  });
   field.removeAttribute("maxlength");
   form.noValidate = true;
   field.addEventListener("input", updateField);

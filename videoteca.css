@@ -112,7 +112,9 @@ html:has(.short-view[open]) { overflow:hidden; }
 .episode-promo .runtime,.adjacent .runtime { display:none; }
 .episode-promo,.issue-brief .episode-promo { text-decoration:none; margin:23px 0; border-top:1px solid var(--pd-line); padding-top:20px; }
 .episode-promo .prompt { font-size:.95rem; line-height:1.35; display:block; color:var(--pd-ink); }
-@media(min-width:1001px), (max-width:590px) {
+.story-rule { min-height:44px; max-width:100%; text-wrap:pretty; }
+.issue-brief .episode-promo:has(+ .story-rule) { margin-bottom:5px; }
+@media(min-width:1001px) {
   .short-grid:has(> :nth-child(3):last-child) .short-item { display:grid; grid-template-columns: minmax(0,42%) minmax(0,1fr); column-gap:clamp(12px,1.3vw,20px); grid-template-rows:auto auto 1fr auto; }
   .short-grid:has(> :nth-child(3):last-child) .open-short { display:contents; }
   .short-grid:has(> :nth-child(3):last-child) .open-short:focus-visible .still { outline:3px solid var(--pd-red); outline-offset:3px; }
@@ -146,7 +148,8 @@ html:has(.short-view[open]) { overflow:hidden; }
   .collection { padding-block:20px 30px; }
   .collection header { gap:5px 12px; }
   .library .collection:first-of-type { margin-top:22px; }
-  .short-item p { display:none; }
+  .short-grid:has(> :nth-child(4):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .short-item p { font-size:1rem; line-height:1.5; overflow-wrap:anywhere; }
   .short-links { gap:0 10px; }
   .short-links a { font-size:.78rem; }
   .home-reels .film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -156,11 +159,14 @@ html:has(.short-view[open]) { overflow:hidden; }
 }
 @media(max-width:590px) {
   .film-grid,.editions { grid-template-columns:minmax(0,1fr); }
-  .short-grid, .short-grid:has(> :nth-child(4):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px; }
-  .short-grid:has(> :nth-child(3):last-child) { grid-template-columns:minmax(0,1fr); }
-  .short-grid:has(> :nth-child(3):last-child) .short-item { grid-template-columns:min(32%,115px) 1fr; grid-template-rows:1fr auto auto 1fr; align-items:end; }
-  .short-grid:has(> :nth-child(3):last-child) .short-links { align-self:start; }
-  .short-item .short-origin { margin-top:10px; font-size:.75rem; }
+  .short-grid, .short-grid:has(> :is(:nth-child(3),:nth-child(4)):last-child) { grid-template-columns:minmax(0,1fr); row-gap:20px; }
+  .short-item > .open-short { display:grid; grid-template-columns:clamp(88px,27%,104px) minmax(0,1fr); column-gap:14px; }
+  .short-item .still { grid-row:1/3; align-self:center; width:100%; }
+  .short-item time,.short-item .short-origin { align-self:end; margin:0 0 6px; font-size:.82rem; }
+  .short-item h3 { align-self:start; font-size:clamp(23px,6.4vw,30px); overflow-wrap:anywhere; }
+  .short-item p { margin-top:12px; }
+  .short-item .short-links { gap:0 18px; }
+  .short-item .short-links a { font-size:.9rem; }
   .editions a,.home-reels .film-grid a { display:grid; grid-template-columns:minmax(0,38%) minmax(0,1fr); gap:0 13px; align-items:center; }
   .editions p { font-size:.875rem; grid-column:1/-1; }
   .editions a { align-items:start; }
@@ -177,8 +183,6 @@ html:has(.short-view[open]) { overflow:hidden; }
   .home-reels .still { grid-row:1/3; }
   .home-reels .rubric { align-self:end; margin:0 0 5px; font-size:.65rem; }
   .home-reels h3 { font-size:24px; align-self:start; }
-  .short-item time { margin-top:10px; font-size:.75rem; }
-  .short-item h3 { font-size:22px; }
   .short-item .still-play { width:28px; font-size:.85rem; left:6px; bottom:6px; }
   .catalog-head nav { gap:0 14px; justify-content:space-between; }
   .catalog-head nav a { font-size:clamp(.78rem,3.4vw,.91rem); }
@@ -190,8 +194,6 @@ html:has(.short-view[open]) { overflow:hidden; }
 @media(max-width:359px) {
   .catalog-head nav { display:grid; grid-template-columns:auto auto; justify-content:start; column-gap:32px; }
   .catalog-head nav a { min-height:35px; font-size:.9rem; }
-  .short-links a { font-size:.74rem; }
-  .short-links { gap:0 8px; }
   .archive-links { gap:0 9px; }
   .archive-links a { font-size:.8rem; }
   .episode-promo .still,.proposal-case-story .episode-promo .still { align-self:start; margin-top:3px; }
