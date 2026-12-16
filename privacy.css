@@ -1,4 +1,5 @@
 /* Informativa e preferenze */
+[data-consenso-apri][hidden] {display:none}
 .informativa {max-width: 760px; padding-block: clamp(2.5rem,6vw,5rem); overflow-wrap:anywhere}
 .informativa .rubric {color:var(--pd-red)}
 .informativa h1, .informativa h2, #consenso h2 {font:900 clamp(1.9rem,4vw,2.4rem)/1.02 var(--pd-font-display);color:var(--pd-green);text-transform:uppercase}
@@ -20,7 +21,8 @@
 #consenso:not([open]) {display:none}
 #consenso::backdrop {background:rgb(8 35 26 / .42)}
 #consenso .rubric {color:var(--pd-red);padding-right:2.3rem}
-#consenso h2 {font-size:clamp(1.6rem,6vw,2.1rem);margin:.55rem 1.6rem .8rem 0}
+#consenso h2 {font-size:clamp(1.45rem,6vw,2.1rem);margin:.55rem 1.6rem .8rem 0}
+#consenso-chiudi:focus-visible {outline-offset:-4px}
 #consenso p+p {margin-top:.65rem}
 #consenso-chiudi {position:absolute;top:.25rem;right:.3rem;width:44px;height:44px;font:1.8rem/1 var(--pd-font-body);background:transparent;color:var(--pd-green);border:none}
 #consenso-stato {font-size:.875rem;font-weight:bold}

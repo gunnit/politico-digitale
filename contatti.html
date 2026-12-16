@@ -13,8 +13,9 @@
   <link rel="icon" href="assets/marchio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="sistema.css?v=79b41079890b">
   <link rel="stylesheet" href="contatti.css?v=333198b1a964">
-  <link rel="stylesheet" href="privacy.css?v=bf84dc038bb3">
+  <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
   <script src="contatti.js?v=e3b237f019ce" defer></script>
+  <script defer src="consenso.js?v=b0adb800a388" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Politico Digitale">
@@ -82,8 +83,19 @@
   <footer class="pd-footer"><div class="pd-container pd-footer-inner">
     <nav class="trail" aria-label="Percorso"><a class="pd-footer-brand" href="/">Politico Digitale</a> <span aria-hidden="true">/</span> <span aria-current="page">Contatti</span></nav>
     <nav class="pd-nav" aria-label="Risorse e canali">
-      <a href="/proposta#chi-siamo">Chi siamo</a><a href="/#metodo">Metodo</a><a href="/contatti" aria-current="page">Contatti</a><a href="/temi">Racconti e fonti</a><a href="/sistema">Sistema visivo</a><a href="/privacy">Privacy e cookie</a><a href="https://www.youtube.com/@TastoAllaProva">YouTube ↗</a><a href="https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat">Nostr ↗</a>
+      <a href="/proposta#chi-siamo">Chi siamo</a><a href="/#metodo">Metodo</a><a href="/contatti" aria-current="page">Contatti</a><a href="/temi">Racconti e fonti</a><a href="/sistema">Sistema visivo</a><a href="/privacy">Privacy e cookie</a><button type="button" class="pd-link" id="consenso-apri" data-consenso-apri hidden>Preferenze cookie</button><a href="https://www.youtube.com/@TastoAllaProva">YouTube ↗</a><a href="https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat">Nostr ↗</a>
     </nav></div></footer>
-
+<dialog id="consenso" aria-labelledby="consenso-titolo" aria-describedby="consenso-scopo consenso-stato">
+  <button type="button" aria-label="Chiudi e mantieni le impostazioni attuali" id="consenso-chiudi">×</button>
+  <p class="rubric">Politico Digitale</p>
+  <h2 id="consenso-titolo">Statistiche facoltative</h2>
+  <p id="consenso-scopo">Se accetti, usiamo i cookie di Google Analytics per contare le visite a questo sito politico. Google riceve l’indirizzo della pagina e dati tecnici. Il testo del manifesto resta sul dispositivo.</p>
+  <p>Puoi rifiutare o chiudere con la × e usare tutto il sito. Ricordiamo la scelta per 184 giorni. Puoi cambiarla in «Preferenze cookie» a fondo pagina. <a href="/privacy#statistiche">Privacy e cookie</a></p>
+  <p id="consenso-stato" role="status"></p>
+  <div class="consenso-azioni">
+    <button class="pd-button pd-button-dark" id="consenso-no" type="button">Rifiuta statistiche</button>
+    <button class="pd-button pd-button-dark" id="consenso-si" type="button">Accetta statistiche</button>
+  </div>
+</dialog>
 </body>
 </html>
