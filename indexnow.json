@@ -1,16 +1,8 @@
 {
-  "at": "2026-12-14T18:09:07.631531+00:00",
+  "at": "2026-12-16T04:50:20.342645+00:00",
   "http": 200,
   "urls": [
-    "https://politicodigitale.eu/",
-    "https://politicodigitale.eu/proposta",
-    "https://politicodigitale.eu/come-funzionerebbe",
-    "https://politicodigitale.eu/partecipa",
-    "https://politicodigitale.eu/contatti",
-    "https://politicodigitale.eu/videoteca",
-    "https://politicodigitale.eu/notizie-2026-12-13",
-    "https://politicodigitale.eu/video",
-    "https://politicodigitale.eu/nido-cavazzoni-bologna"
+    "https://politicodigitale.eu/videoteca"
   ],
   "pages": {
     "https://politicodigitale.eu/": "e9ff1c6eaf49d3e65d92c60a72ce61f26c48f5ce08f28b27e183b27796a4343b",
@@ -19,7 +11,7 @@
     "https://politicodigitale.eu/temi": "76d7964f608accc9ad04eeeb7864bb3889846142a37b910f8ebf14c980b50921",
     "https://politicodigitale.eu/partecipa": "58619a6132181ae737f7ddbd0f7967267cc8510d34cedd181d6ce41a8b6274e5",
     "https://politicodigitale.eu/contatti": "8d07b09fed61232b2c2bb04e148520cd08b0f9ac7f8f6d367ea7da828beeeaba",
-    "https://politicodigitale.eu/videoteca": "8e9f7882820c140c4420c3c0e5f92af2b4e0623ba79fd7f359fdad6f2551bb3a",
+    "https://politicodigitale.eu/videoteca": "f6099b4da32871b51349c38e1490b1805cefedaed2a53f82bce4c2d62e6d7b39",
     "https://politicodigitale.eu/notizie-2026-12-13": "cb5485aae9fbf91acd579d65d16a5661125c7054e2df8fc9749b08531ad4ac0e",
     "https://politicodigitale.eu/notizie-2026-12-11": "751a758d9f7bcc3c92325ebc9695068674f6e06f187188d270bc90f3a893ef6d",
     "https://politicodigitale.eu/episodio-cinque-minuti": "235f9d2175da4f8efa97fd13518b4570fa081df45903aa1f4b6ae99eb083e413",
