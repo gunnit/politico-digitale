@@ -22,6 +22,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-16</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-16/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 16 dicembre 2026</video:title>
+      <video:description>Sciopero Italo e tratte garantite, bonus patente dal 17 dicembre, nomine alla BCE in agenda a Bruxelles e nuovi dati Istat sull’IA nelle imprese.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/QXoAicb6hHY</video:player_loc>
+      <video:publication_date>2026-12-16T07:31:12+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-13</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-13/copertina.jpg</video:thumbnail_loc>
