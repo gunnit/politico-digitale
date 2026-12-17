@@ -22,6 +22,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-17</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-17/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 17 dicembre 2026</video:title>
+      <video:description>Prezzi delle case in aumento del 4%, inflazione di novembre, la nomina di Hernández de Cos alla BCE e 700 milioni per recuperare gli alloggi popolari vuoti.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/PAGzIm-RY_g</video:player_loc>
+      <video:publication_date>2026-12-17T15:32:07+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-16</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-16/copertina.jpg</video:thumbnail_loc>
