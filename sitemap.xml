@@ -22,6 +22,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-18</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-18/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 18 dicembre 2026</video:title>
+      <video:description>Stop notturni sulla Verona–Padova, rialzo dei tassi della BCE, manovra alla Camera e calo dei residenti nei piccoli Comuni.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/gsPHgBXtY5s</video:player_loc>
+      <video:publication_date>2026-12-18T09:12:05+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-17</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-17/copertina.jpg</video:thumbnail_loc>
