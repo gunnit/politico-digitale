@@ -1,19 +1,20 @@
 {
-  "at": "2026-12-18T08:15:36.854574+00:00",
+  "at": "2026-12-19T10:18:36.773465+00:00",
   "http": 200,
   "urls": [
     "https://politicodigitale.eu/",
     "https://politicodigitale.eu/videoteca",
-    "https://politicodigitale.eu/notizie-2026-12-18"
+    "https://politicodigitale.eu/notizie-2026-12-19"
   ],
   "pages": {
-    "https://politicodigitale.eu/": "7bab710e4d37cb80d4eb88d15cdb2b9579d99b2c140296fc4891715b543168c4",
+    "https://politicodigitale.eu/": "896795b05d62b63c24275dd581ebe6595d45522734c44c74a924226dabb4bcfd",
     "https://politicodigitale.eu/proposta": "4c1eec60d1fff46b32ac3ac78f871d27d724c49db20c509f24458aa4861b6550",
     "https://politicodigitale.eu/come-funzionerebbe": "0cee6d3ac352a684ca1bad7ab778f88e07046ae1ebf48c459452d08ffeb3d882",
     "https://politicodigitale.eu/temi": "76d7964f608accc9ad04eeeb7864bb3889846142a37b910f8ebf14c980b50921",
     "https://politicodigitale.eu/partecipa": "58619a6132181ae737f7ddbd0f7967267cc8510d34cedd181d6ce41a8b6274e5",
     "https://politicodigitale.eu/contatti": "8d07b09fed61232b2c2bb04e148520cd08b0f9ac7f8f6d367ea7da828beeeaba",
-    "https://politicodigitale.eu/videoteca": "76d568b6a415bf04a112e117b21715419dfeee0b24cdca406ffff02b8fcf0a46",
+    "https://politicodigitale.eu/videoteca": "3fd498181a47731df6913a6177414185e577f3177f7e94b296a183fae60f0bcd",
+    "https://politicodigitale.eu/notizie-2026-12-19": "8f22178645ef0d808e85276a3e6b84316281968996cf8fb64cb98d4497ac5e06",
     "https://politicodigitale.eu/notizie-2026-12-18": "17b91c36f346b1c1582dcba8cc3f9d38452a42c31bf24ae0dd5e2e6d4141fed1",
     "https://politicodigitale.eu/notizie-2026-12-17": "e11570f648b6b5c0e1078ea0d1a6b6f97ee0b123b9e082a0d47a9b531d00107c",
     "https://politicodigitale.eu/notizie-2026-12-16": "20c701788065a04e43db445a457ab5aba1f0fac0df873791b92ef5dc80025cc0",
