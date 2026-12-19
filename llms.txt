@@ -1,27 +1,30 @@
 # Politico Digitale
 
-> Politico Digitale è un movimento italiano. Il fondatore propone un’IA alla guida del governo e si offre di farle da vice. Restano aperti i poteri di revoca e le regole di ricorso.
+> Politico Digitale è un progetto editoriale italiano. L’IA scrive una prima proposta per l’Italia. La redazione ne verifica le fonti e i costi e i cittadini possono proporre modifiche. Ogni bozza indica lo stato della verifica.
 
 ## Proposta e metodo
 
-- [Politico Digitale](https://politicodigitale.eu/) – Movimento, notizie e partecipazione.
-- [La proposta](https://politicodigitale.eu/proposta) – Ipotesi del fondatore e norme in vigore.
+- [Politico Digitale](https://politicodigitale.eu/) – Proposte, notizie e partecipazione.
+- [Orari degli asili nido](https://politicodigitale.eu/asili-nido) – Bozza dell’IA per un anno di prova, fino a mille nidi. La spesa proposta deve ancora trovare copertura.
+- [Chi siamo e metodo](https://politicodigitale.eu/metodo) – Fonti, controlli, indipendenza e rettifiche.
+- [Bonus patente](https://politicodigitale.eu/bonus-patente) – Calcolo del rimborso e condizioni per il 2026.
+- [La proposta delle origini](https://politicodigitale.eu/proposta) – Ipotesi del fondatore e norme in vigore.
 - [Come funzionerebbe davvero](https://politicodigitale.eu/come-funzionerebbe) – Tre casi ipotetici, ricorso e controlli da discutere.
 - [Contatti](https://politicodigitale.eu/contatti) – Modulo riservato per proposte, rettifiche e richieste stampa.
-- [Metodo e contatti](https://politicodigitale.eu/#metodo) – Come verificare una cifra e segnalare errori.
+- [Metodo e contatti](https://politicodigitale.eu/metodo#verifica) – Come verificare una cifra e segnalare errori.
 - [Il film](https://politicodigitale.eu/video) – Trascrizione, pagamenti, provenienza delle immagini e crediti.
 - [Videoteca](https://politicodigitale.eu/videoteca) – Racconti illustrati, edizioni del notiziario, Shorts e archivio.
 - [Partecipa](https://politicodigitale.eu/partecipa) – Proposte dei lettori, stato della raccolta firme e simulatore per le elezioni politiche.
 
 ## Racconti e fonti
 
-- [Racconti](https://politicodigitale.eu/temi) – Racconti illustrati, documenti pubblici e proposte del movimento.
+- [Racconti](https://politicodigitale.eu/temi) – Racconti illustrati, documenti pubblici e proposte della redazione.
 - [Nido Cavazzoni di Bologna](https://politicodigitale.eu/nido-cavazzoni-bologna) – Il registro del 13 giugno 2026 riporta 4.043.820,44 euro di pagamenti per il CUP F35E22000310006. Video, dati CSV e metodo. Costo finale e presenze attuali da verificare.
 - [Immigrazione e asilo](https://politicodigitale.eu/temi#immigrazione) – Persone in attesa di una decisione in Italia.
 - [Scuola](https://politicodigitale.eu/temi#scuola) – Risultati INVALSI di terza media.
 - [Sanità](https://politicodigitale.eu/temi#sanita) – Rinuncia alle cure e liste d’attesa.
 - [IA e lavoro](https://politicodigitale.eu/temi#ia-lavoro) – Adozione nelle imprese e mansioni.
-- [Identità visiva](https://politicodigitale.eu/sistema) – Marchio e materiali del movimento. Tasto è un personaggio immaginario.
+- [Identità visiva](https://politicodigitale.eu/sistema) – Marchio e materiali delle origini. Tasto è un personaggio immaginario.
 
 ## Notiziari con trascrizione e fonti
 

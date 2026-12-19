@@ -1,6 +1,10 @@
 # Politico Digitale
 
-Politico Digitale è un movimento italiano che propone un governo guidato da un’intelligenza artificiale, affiancata da un vice umano. Qui pubblichiamo il [sito](https://politicodigitale.eu/), i dati che usiamo e il codice per controllare i nostri calcoli.
+Politico Digitale è un progetto editoriale italiano. L’intelligenza artificiale confronta le esperienze di altri Paesi e scrive proposte per l’Italia tenendo conto dei vincoli di bilancio. La redazione controlla le fonti e i costi. I lettori possono proporre modifiche.
+
+La [prima proposta nazionale](https://politicodigitale.eu/asili-nido) riguarda gli orari dei nidi. Il caso di Bologna illustra il problema. La stima di spesa è ancora da verificare e la copertura è da individuare.
+
+[Il metodo](https://politicodigitale.eu/metodo) · [Partecipa](https://politicodigitale.eu/partecipa) · [La proposta originaria del fondatore](https://politicodigitale.eu/proposta) · [Il film delle origini](https://politicodigitale.eu/video)
 
 ## Quanto è stato pagato per il nido Cavazzoni di Bologna?
 

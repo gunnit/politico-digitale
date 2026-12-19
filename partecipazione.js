@@ -358,8 +358,8 @@
 
   topics.addEventListener("change", () => {
     switchTopic(topics.selectedOptions[0]);
-    const url = new URL("/", location.href);
-    if (topic !== "governo") url.searchParams.set("tema", topic);
+    const url = new URL("/partecipa", location.href);
+    if (topic !== choices[0].value) url.searchParams.set("tema", topic);
     url.hash = "manifesto";
     try { history.replaceState(history.state, "", url); } catch { /* Il tema resta attivo. */ }
   });
