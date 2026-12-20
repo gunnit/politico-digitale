@@ -31,6 +31,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-20</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-20/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 20 dicembre 2026</video:title>
+      <video:description>L’allerta per il 21 dicembre, bollette e bilancio alla Camera, i dati sulle infezioni respiratorie e la rimonta di Borsotti in Alta Badia.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/2580fXxzeoo</video:player_loc>
+      <video:publication_date>2026-12-20T21:07:56+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-19</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-19/copertina.jpg</video:thumbnail_loc>
