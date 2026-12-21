@@ -35,6 +35,41 @@
     } catch { /* Il browser può bloccare la scrittura. */ }
   }
 
+  // Solo dopo il consenso. Invia due etichette fisse, mai il testo del link.
+  function acquisition() {
+    const platforms = [
+      ['youtube', 'video', ['youtube.com', 'youtu.be', 'youtube-nocookie.com'], ['yt']],
+      ['tiktok', 'video', ['tiktok.com']],
+      ['instagram', 'social', ['instagram.com', 'instagr.am'], ['ig']],
+      ['facebook', 'social', ['facebook.com', 'fb.com', 'fb.me', 'messenger.com'], ['fb']],
+      ['x', 'social', ['x.com', 'twitter.com', 't.co'], ['twitter']],
+      ['linkedin', 'social', ['linkedin.com', 'lnkd.in']],
+      ['threads', 'social', ['threads.net', 'threads.com']],
+      ['bluesky', 'social', ['bsky.app', 'bsky.social'], ['bsky']],
+      ['mastodon', 'social', ['mastodon.social']],
+      ['reddit', 'social', ['reddit.com', 'redd.it']],
+      ['pinterest', 'social', ['pinterest.com', 'pinterest.it', 'pin.it']],
+      ['telegram', 'social', ['telegram.org', 't.me']],
+      ['whatsapp', 'social', ['whatsapp.com', 'wa.me']],
+      ['nostr', 'social', ['primal.net', 'nostr.com', 'njump.me', 'snort.social']]
+    ];
+    const tags = new URLSearchParams(location.search).getAll('utm_source');
+    const tag = tags.length === 1 ? tags[0].trim().toLowerCase() : '';
+    // Il link della redazione funziona anche quando l'app nasconde il referrer.
+    let match = platforms.find(([source, , domains, aliases]) =>
+      tag === source || aliases?.includes(tag) || domains.includes(tag));
+    if (!match && document.referrer) {
+      try {
+        const ref = new URL(document.referrer);
+        if (ref.protocol === 'https:' || ref.protocol === 'http:') {
+          match = platforms.find(([, , domains]) => domains.some(domain =>
+            ref.hostname === domain || ref.hostname.endsWith('.' + domain)));
+        }
+      } catch { /* Una provenienza illeggibile non impedisce il conteggio. */ }
+    }
+    return match ? {campaign_source: match[0], campaign_medium: match[1]} : {};
+  }
+
   function enable() {
     if (active || !live || privacy || !read()?.yes) return;
     active = true;
@@ -50,6 +85,7 @@
     // Il contenitore può inizializzare lo stream già al comando "js".
     // Applica gli stessi limiti anche alla prima visualizzazione automatica.
     const settings = {
+      ...acquisition(),
       send_page_view: true, page_location: canonical, page_referrer: '',
       page_title: 'Politico Digitale', ignore_referrer: true,
       allow_google_signals: false, allow_ad_personalization_signals: false,
