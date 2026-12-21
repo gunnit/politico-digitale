@@ -31,6 +31,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-21</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-21/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 21 dicembre 2026</video:title>
+      <video:description>Ventimiglia–Cuneo, per il treno delle 16.20 si parte in bus alle 15.45. Il bando da 100 milioni per la moda, la vittoria di Civitanova a Monza e l’ora del solstizio d’inverno.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/r0kbvpWagTo</video:player_loc>
+      <video:publication_date>2026-12-21T08:34:07+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-20</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-20/copertina.jpg</video:thumbnail_loc>
