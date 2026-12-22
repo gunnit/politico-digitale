@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-21T07:38:38.461705+00:00",
+  "at": "2026-12-22T08:16:26.320241+00:00",
   "http": 200,
   "urls": [
     "https://politicodigitale.eu/",
     "https://politicodigitale.eu/videoteca",
-    "https://politicodigitale.eu/notizie-2026-12-21"
+    "https://politicodigitale.eu/notizie-2026-12-22"
   ],
   "pages": {
-    "https://politicodigitale.eu/": "7dfccd56f4496bc6aeb74fe5dd2b67cad00660462067c81de935f1b20748028a",
+    "https://politicodigitale.eu/": "6b791f19865ddc15d5134570dec93bfff681c3a7530b2a25383aaff22559b2b8",
     "https://politicodigitale.eu/asili-nido": "2b027691dff4533a8ee7a0d269afc17913821af8971e1aea80db106f277aae3b",
     "https://politicodigitale.eu/metodo": "b36f9c13412121bfbdd07eb8e203ddd0c7412561cfb3b5985145c6a8a4a80c85",
     "https://politicodigitale.eu/bonus-patente": "06cf1ac8d91ed48c5d459dc0c28f405bc40c595da398d14eea8679423255abee",
@@ -16,7 +16,8 @@
     "https://politicodigitale.eu/temi": "03cbb7b42e6fe1a3a6c50dd302ae75d66ebe7719ece54d7ab282ef67387593c7",
     "https://politicodigitale.eu/partecipa": "e9fa7432569ac9799f34d0fb1ab89c68a44733df675444e8c6f7c69e9d91ffd0",
     "https://politicodigitale.eu/contatti": "273df59a9964198e7d129e4f4ab0ea5be1862417fb7d98a2791196fd63eb12cd",
-    "https://politicodigitale.eu/videoteca": "66017c7056aca2a635f13e67c7cc5f002026a2ceb92a2128f378defb22a2b100",
+    "https://politicodigitale.eu/videoteca": "5d830041acb5569af14e895998db9b3144967edb70a36f3a603b24b8f52a2a2e",
+    "https://politicodigitale.eu/notizie-2026-12-22": "ca8c6a960fe4d6ac4d1513f1838b4a5e2748be8abe6c97565cc49162c8fe838d",
     "https://politicodigitale.eu/notizie-2026-12-21": "33bbed256ac2cddcf1afb8cb68bbfc820350270edaaaf9a28acc6dd867cd480d",
     "https://politicodigitale.eu/notizie-2026-12-20": "ff0e042c9b604c70145fd4a5cb2407636c9e8689d9af76ca18675f8a746078e7",
     "https://politicodigitale.eu/notizie-2026-12-19": "dcde10ac84034160bdbe82106a6ab0a5e210df9f7d03de0c68c6ed1d57ffe483",
