@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-22</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-22/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 22 dicembre 2026</video:title>
+      <video:description>L’Antitrust indaga sui limiti di Xbox e dei servizi di IA di Google. La fiducia sul bilancio, l’appello per Lampedusa e 14 reperti da toccare a Roma.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/i4DFQ8fLRtc</video:player_loc>
+      <video:publication_date>2026-12-22T09:12:36+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-21</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-21/copertina.jpg</video:thumbnail_loc>
