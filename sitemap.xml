@@ -31,6 +31,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-23</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-23/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 23 dicembre 2026</video:title>
+      <video:description>Trenitalia prevede 23 milioni di passeggeri per le feste. La manovra passa al Senato, il piano per Taranto e la Supercoppa alla Lazio.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/YqfBRv75p2o</video:player_loc>
+      <video:publication_date>2026-12-23T09:38:48+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-22</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-22/copertina.jpg</video:thumbnail_loc>
