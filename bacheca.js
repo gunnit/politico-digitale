@@ -165,9 +165,7 @@
     const head = el("div","entry-meta");
     const when = el("time","",date.format(item.created));
     when.dateTime = new Date(item.created).toISOString();
-    const label=el("strong","",title + " · n. " + item.id);
-    if (item.byline) label.append(el("span","entry-byline",item.byline));
-    head.append(label,when);
+    head.append(el("strong","",title + " · n. " + item.id),when);
     const actions = el("div","entry-actions");
     row.append(head,el("p","entry-text",item.text),actions);
     if (!item.parent) {
@@ -225,6 +223,7 @@
       refresh.disabled=more.disabled=true;
       message.textContent="Caricamento…";
       try {
+        // Keep attribution separate from the text. The board credits the opening posts once.
         const data=await request(path+(path.includes("?")?"&":"?")+"byline=1"+(append&&cursor?"&before="+cursor:""));
         if (run!==version) return;
         const current=new Map([...list.children].map(row=>[row.dataset.entry,row]));
@@ -373,6 +372,11 @@
     id("attesa-proposte").textContent="Premi Aggiorna per leggere le proposte.";
   }
   const onAnchor=()=>{
+    // Direct links can skip the board introduction. Keep the same note above the feed.
+    const note=id("apertura-bacheca");
+    const target=["#stato-proposte","#nuova-proposta"].includes(location.hash)
+      ? id("attesa-proposte") : board.querySelector(".board-intro .actions");
+    if (note && note.nextElementSibling!==target) target.before(note);
     if (["#bacheca","#nuova-proposta","#stato-proposte"].includes(location.hash)) posts.start();
     if (location.hash==="#ritira-proposta") id("ritira-proposta").open=true;
   };

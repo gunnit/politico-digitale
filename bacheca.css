@@ -1,5 +1,7 @@
 /* La bacheca condivide i colori e la tipografia del manifesto. */
 #bacheca {scroll-margin-top:0}
+#apertura-bacheca {border-left:3px solid var(--pd-red);padding-left:12px;color:var(--pd-green);font-size:1rem;line-height:1.5}
+.board-feed #apertura-bacheca {margin-bottom:18px}
 #condividi-regola .pd-button {margin-bottom:10px}
 #bacheca .board-stories {row-gap:18px}
 .board-stories>h3 {grid-column:1/-1}
@@ -45,7 +47,6 @@
 .reader-entry {border-top:1px solid var(--pd-line);padding:20px 0 10px;font-size:1rem}
 .entry-meta {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;color:var(--pd-green)}
 .entry-meta time {font-size:.875rem;color:var(--pd-field-hint)}
-.entry-byline {display:inline-block;margin-left:.7em;border-left:2px solid var(--pd-red);padding-left:.6em;font-size:.875rem;line-height:1.2}
 .entry-text {max-width:82ch;white-space:pre-wrap;overflow-wrap:anywhere;margin-block:10px 4px}
 .reader-entry .entry-actions>:only-child {font-size:.875rem}
 .reply-count {color:var(--pd-field-hint);font-size:.9rem}
@@ -73,7 +74,6 @@
   #bacheca .board-stories {row-gap:21px}
   #bacheca .board-stories>h3 {padding-top:18px}
   .entry-meta {display:block}
-  .entry-byline {display:table;margin:5px 0}
   .entry-meta time {display:block;margin-top:4px}
   .report-controls select {width:100%}
 }

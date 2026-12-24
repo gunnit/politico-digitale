@@ -15,9 +15,9 @@
   <link rel="stylesheet" href="manifesto.css?v=30a317472c28">
   <link rel="stylesheet" href="firme.css?v=b7fc5bcb4dc2">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
-  <link rel="stylesheet" href="bacheca.css?v=fa674a7ae90f">
+  <link rel="stylesheet" href="bacheca.css?v=76c88c99e8ce">
   <script src="partecipazione.js?v=becc52712c19" defer></script>
-  <script src="bacheca.js?v=808c08deb798" defer></script>
+  <script src="bacheca.js?v=4af89aec9a62" defer></script>
   <script src="firme.js?v=0f26567704b7" defer></script>
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
@@ -112,21 +112,22 @@
       <figcaption>Anteprima · PNG 1080 × 1350</figcaption>
     </figure>
   </section>
-  <section class="public-board" id="bacheca" aria-labelledby="titolo-bacheca">
+  <section class="public-board" id="bacheca" aria-labelledby="titolo-bacheca" aria-describedby="apertura-bacheca">
     <div>
       <p class="rubric">Proposte e commenti</p>
       <h2 class="display" id="titolo-bacheca">Bacheca pubblica</h2>
     </div>
     <div class="board-intro">
-      <p>Quale regola cambieresti? Scrivi qui la tua idea o rispondi alle proposte della redazione e dei lettori. I messaggi sono pubblici. Non serve un account.</p>
+      <p>Quale regola cambieresti? Scrivi la tua idea o rispondi a una proposta. I messaggi sono pubblici. Non serve un account.</p>
+      <p id="apertura-bacheca">Noi di <strong>Politico Digitale</strong> abbiamo aperto il confronto con i tre temi in primo piano, le proposte n.&nbsp;10–12 e i commenti n.&nbsp;13–18.</p>
       <div class="actions">
         <a class="pd-button pd-button-dark" href="#nuova-proposta">Scrivi una proposta</a>
         <a class="pd-link" href="#stato-proposte">Discussioni aperte</a>
         <a class="pd-link" href="/contatti">Scrivi in privato</a>
       </div>
     </div>
-    <div class="board-stories" aria-label="Proposte di Politico Digitale">
-      <h3>Dalla redazione</h3>
+    <div class="board-stories">
+      <h3>In primo piano</h3>
       <article data-thread="ed-l-altra-porta">
         <a href="/temi#immigrazione">
           <img src="racconti/l-altra-porta/copertina.webp" alt="" width="1280" height="720" loading="lazy">
@@ -168,9 +169,9 @@
         <p class="board-fallback">Per pubblicare o commentare attiva JavaScript. Puoi anche <a href="/contatti">inviare un messaggio in privato</a>.</p>
       </div>
     </div>
-    <div id="stato-proposte" class="board-feed">
+    <div id="stato-proposte" class="board-feed" role="region" aria-labelledby="titolo-discussioni" aria-describedby="apertura-bacheca">
       <div class="feed-heading">
-        <h3>Discussioni aperte</h3>
+        <h3 id="titolo-discussioni">Discussioni aperte</h3>
         <button class="underlink" id="aggiorna-proposte" type="button" hidden>Aggiorna</button>
       </div>
       <p class="board-note" id="attesa-proposte" role="status"></p>
