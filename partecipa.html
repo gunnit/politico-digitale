@@ -19,6 +19,9 @@
   <script src="partecipazione.js?v=becc52712c19" defer></script>
   <script src="bacheca.js?v=4af89aec9a62" defer></script>
   <script src="firme.js?v=0f26567704b7" defer></script>
+  <link rel="stylesheet" href="rivista.css?v=67b44342eeb7">
+  <script src="rivista.js?v=c3f96a562249" defer></script>
+  <link rel="stylesheet" href="rivista-civica.css?v=085ee8ef9373">
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -37,31 +40,34 @@
   <meta name="twitter:image:alt" content="Una mano sopra il terminale di Tasto.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://politicodigitale.eu/#movimento","name":"Politico Digitale","url":"https://politicodigitale.eu/","logo":"https://politicodigitale.eu/assets/marchio.svg","sameAs":["https://www.youtube.com/@TastoAllaProva","https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"],"description":"Progetto editoriale italiano che usa l’intelligenza artificiale per elaborare proposte politiche aperte alle verifiche e ai contributi dei cittadini."},{"@type":"WebSite","@id":"https://politicodigitale.eu/#sito","name":"Politico Digitale","url":"https://politicodigitale.eu/","publisher":{"@id":"https://politicodigitale.eu/#movimento"},"inLanguage":"it-IT"},{"@type":"WebPage","@id":"https://politicodigitale.eu/partecipa#pagina","url":"https://politicodigitale.eu/partecipa","name":"Partecipa | Proposte, manifesto e raccolta firme | Politico Digitale","description":"Invia una proposta in privato senza account, crea il tuo manifesto o partecipa alla discussione pubblica. Consulta lo stato della raccolta firme.","inLanguage":"it-IT","isPartOf":{"@id":"https://politicodigitale.eu/#sito"},"author":{"@id":"https://politicodigitale.eu/#movimento"},"publisher":{"@id":"https://politicodigitale.eu/#movimento"},"image":"https://politicodigitale.eu/assets/tasto-manifesto.webp","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Politico Digitale","item":"https://politicodigitale.eu/"},{"@type":"ListItem","position":2,"name":"Partecipa","item":"https://politicodigitale.eu/partecipa"}]}}]}</script>
 </head>
-<body>
+<body data-pagina="partecipa" class="rivista">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
-      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa" aria-current="page">Partecipa</a></nav>
+      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico Digitale</span></a>
+      <button type="button" id="menu-edizione" hidden aria-controls="sezioni" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav id="sezioni" class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa" aria-current="page">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto" class="frame take-part">
   <header class="participate-head">
-    <div>
-      <p class="rubric">Politico Digitale · Le tue idee</p>
+    <div class="public-invitation">
+      <p class="rubric">Le tue idee</p>
       <h1 class="pd-display">Partecipa</h1>
       <p class="invitation">Cosa cambieresti nella proposta?</p>
       <p class="pd-lead">Pubblica una proposta o commenta quelle degli altri, senza registrarti. Se preferisci, puoi scrivere in privato alla redazione.</p>
       <div class="actions">
-        <a class="pd-button pd-button-primary" href="#nuova-proposta">Scrivi una proposta</a>
-        <a class="pd-link" href="/contatti">Scrivi in privato</a>
-        <a class="pd-link" href="#manifesto">Crea il tuo manifesto</a>
-        <a class="pd-link" href="#bacheca">Vai alla bacheca ↓</a>
-        <a class="pd-link" href="#calcolo">Calcola le firme</a>
+        <a class="pd-button pd-button-primary" href="#nuova-proposta">Scrivi una proposta <span aria-hidden="true">↓</span></a>
+        <a class="pd-link" href="/contatti">Scrivi in privato <span aria-hidden="true">→</span></a>
       </div>
       <p class="signature-status">In discussione · <a href="/asili-nido">Mille nidi italiani, orari più flessibili</a></p>
     </div>
     <img src="assets/tasto-manifesto.webp" alt="Una mano si ferma sul tasto rosso del terminale di Tasto." width="1536" height="1024" fetchpriority="high">
+    <nav class="public-index" aria-label="In questa pagina">
+      <a href="#manifesto">Crea il tuo manifesto <span aria-hidden="true">↓</span></a>
+      <a href="#bacheca">Vai alla bacheca <span aria-hidden="true">↓</span></a>
+      <a href="#calcolo">Calcola le firme <span aria-hidden="true">↓</span></a>
+    </nav>
   </header>
   <section class="public-board" id="manifesto" aria-labelledby="partecipa-titolo">
     <div class="rule-editor">
@@ -108,7 +114,7 @@
       <noscript><p>Attiva JavaScript per modificare e scaricare il manifesto. Puoi anche <a href="/contatti">scrivere alla redazione</a> o <a href="#bacheca">leggere le proposte</a>.</p></noscript>
     </div>
     <figure id="proposta-risultato" hidden>
-      <img id="proposta-immagine" alt="Anteprima del manifesto" width="1080" height="1350">
+      <img id="proposta-immagine" src="assets/tasto-manifesto.webp" alt="Anteprima del manifesto" width="1080" height="1350">
       <figcaption>Anteprima · PNG 1080 × 1350</figcaption>
     </figure>
   </section>
@@ -139,7 +145,7 @@
       </article>
       <article data-thread="ed-asili-nido">
         <a href="/asili-nido#progetto">
-          <img src="assets/nidi-480.webp" alt="" width="480" height="347" loading="lazy">
+          <img src="assets/aula-nido.webp" alt="" width="1000" height="562" loading="lazy">
           <p class="rubric">Asili nido · Bozza aggiornata</p>
           <h3>Se stacchi alle 18, quando arrivi al nido?</h3>
         </a>

@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="contatti.css?v=333198b1a964">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
   <script src="contatti.js?v=e3b237f019ce" defer></script>
+  <link rel="stylesheet" href="rivista.css?v=67b44342eeb7">
+  <script src="rivista.js?v=c3f96a562249" defer></script>
+  <link rel="stylesheet" href="rivista-civica.css?v=085ee8ef9373">
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -33,18 +36,20 @@
   <meta name="twitter:image:alt" content="Una poltrona collegata a una tastiera davanti a Palazzo Chigi.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://politicodigitale.eu/#movimento","name":"Politico Digitale","url":"https://politicodigitale.eu/","logo":"https://politicodigitale.eu/assets/marchio.svg","sameAs":["https://www.youtube.com/@TastoAllaProva","https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"],"description":"Progetto editoriale italiano che usa l’intelligenza artificiale per elaborare proposte politiche aperte alle verifiche e ai contributi dei cittadini."},{"@type":"WebSite","@id":"https://politicodigitale.eu/#sito","name":"Politico Digitale","url":"https://politicodigitale.eu/","publisher":{"@id":"https://politicodigitale.eu/#movimento"},"inLanguage":"it-IT"},{"@type":"ContactPage","@id":"https://politicodigitale.eu/contatti#pagina","url":"https://politicodigitale.eu/contatti","name":"Scrivi alla redazione | Politico Digitale","description":"Invia una proposta, chiedi una rettifica o un commento per la stampa. Il modulo riservato è separato dalla bacheca pubblica e non richiede un account.","inLanguage":"it-IT","isPartOf":{"@id":"https://politicodigitale.eu/#sito"},"author":{"@id":"https://politicodigitale.eu/#movimento"},"publisher":{"@id":"https://politicodigitale.eu/#movimento"},"image":"https://politicodigitale.eu/film/poltrona.webp","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Politico Digitale","item":"https://politicodigitale.eu/"},{"@type":"ListItem","position":2,"name":"Contatti","item":"https://politicodigitale.eu/contatti"}]}}]}</script>
 </head>
-<body>
+<body data-pagina="contatti" class="rivista">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
-      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
+      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico Digitale</span></a>
+      <button type="button" id="menu-edizione" hidden aria-controls="sezioni" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav id="sezioni" class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto" class="frame contact-page">
   <header>
-    <p class="rubric">Politico Digitale · Contatti</p>
-    <h1 class="pd-display">Scrivi alla redazione</h1>
+    <p class="rubric">Contatti</p>
+    <div class="postal-mark" aria-hidden="true"><img src="assets/marchio.svg" alt="" width="48" height="48"><span>Politico Digitale</span></div>
+    <h1 class="pd-display">Scrivi alla <span>redazione</span></h1>
     <p class="pd-lead">Una proposta, una rettifica o una domanda per la stampa. Il messaggio resta riservato. Non serve un account.</p>
   </header>
   <div class="contact-grid">

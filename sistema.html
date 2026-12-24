@@ -12,8 +12,12 @@
   <link rel="canonical" href="https://politicodigitale.eu/sistema">
   <link rel="icon" href="assets/marchio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="sistema.css?v=79b41079890b">
-  <link rel="stylesheet" href="guida.css?v=dd940f8e06e6">
+  <link rel="stylesheet" href="guida.css?v=82bc0ef059db">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
+  <link rel="stylesheet" href="rivista.css?v=67b44342eeb7">
+  <script src="rivista.js?v=c3f96a562249" defer></script>
+  <link rel="stylesheet" href="rivista-civica.css?v=085ee8ef9373">
+  <script src="esempio-sistema.js?v=066944e572d9" defer></script>
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -32,28 +36,29 @@
   <meta name="twitter:image:alt" content="Una mano sopra il terminale del personaggio immaginario Tasto.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://politicodigitale.eu/#movimento","name":"Politico Digitale","url":"https://politicodigitale.eu/","logo":"https://politicodigitale.eu/assets/marchio.svg","sameAs":["https://www.youtube.com/@TastoAllaProva","https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"],"description":"Progetto editoriale italiano che usa l’intelligenza artificiale per elaborare proposte politiche aperte alle verifiche e ai contributi dei cittadini."},{"@type":"WebSite","@id":"https://politicodigitale.eu/#sito","name":"Politico Digitale","url":"https://politicodigitale.eu/","publisher":{"@id":"https://politicodigitale.eu/#movimento"},"inLanguage":"it-IT"},{"@type":"WebPage","@id":"https://politicodigitale.eu/sistema#pagina","url":"https://politicodigitale.eu/sistema","name":"Marchio, colori e sistema visivo | Politico Digitale","description":"Scarica il marchio di Politico Digitale in SVG e consulta il manuale di identità visiva con colori, caratteri, illustrazioni ed esempi editoriali.","inLanguage":"it-IT","isPartOf":{"@id":"https://politicodigitale.eu/#sito"},"author":{"@id":"https://politicodigitale.eu/#movimento"},"publisher":{"@id":"https://politicodigitale.eu/#movimento"},"image":"https://politicodigitale.eu/assets/tasto-manifesto.webp","citation":[{"@type":"CreativeWork","url":"https://presidenza.governo.it/ufficio_cerimoniale/cerimoniale/bandiera.html"},{"@type":"CreativeWork","url":"https://github.com/ec-europa/europa-component-library/blob/dc1448197c089416e57a245c6a6a4d7f5cb49bef/src/resources/icons-flag/src/members/italy.svg"},{"@type":"CreativeWork","url":"https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"},{"@type":"CreativeWork","url":"https://www.invalsi.it/comunicazione-stampa/comunicato-rapporto-invalsi-2026/"}],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Politico Digitale","item":"https://politicodigitale.eu/"},{"@type":"ListItem","position":2,"name":"Sistema visivo","item":"https://politicodigitale.eu/sistema"}]}}]}</script>
 </head>
-<body class="guide">
+<body data-pagina="sistema" class="rivista guide">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
-      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
+      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico Digitale</span></a>
+      <button type="button" id="menu-edizione" hidden aria-controls="sezioni" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav id="sezioni" class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto">
     <header class="guide-cover">
       <div class="pd-container cover-grid">
         <div class="cover-copy">
-          <p class="pd-eyebrow"><span class="guide-signal" aria-hidden="true"></span>Politico Digitale · Manuale di identità</p>
-          <h1 class="pd-display cover-title">Sistema<br>visivo.</h1>
-          <p class="cover-deck">Archivio della prima identità visiva. <a href="/metodo">Scopri il progetto di oggi</a>.</p>
+          <h1 class="pd-display cover-title">Sistema <br>visivo</h1>
+          <p class="cover-deck">Il marchio, i caratteri e i colori della redazione. <a href="/metodo">Scopri il nostro metodo</a>.</p>
         </div>
         <figure class="cover-specimen">
-          <div class="mark-board">
+          <div class="identity-proof">
             <span class="mark-corners" aria-hidden="true"></span>
-            <div class="guide-lockup"><img src="assets/marchio.svg" width="100" height="100" alt="Due forme angolari intrecciate attraversano le tre fasce del tricolore italiano."><span>Politico<br>Digitale</span></div>
+            <div class="guide-lockup"><img src="assets/marchio.svg" width="100" height="100" alt="Due forme angolari intrecciate attraversano le tre fasce del tricolore italiano."><span>Politico Digitale</span></div>
           </div>
-          <figcaption class="board-caption"><span>Marchio del movimento</span><span>Segno tricolore</span></figcaption>
+          <div class="cover-inks" aria-hidden="true"><i class="green"></i><i class="paper"></i><i class="ink"></i><i class="red"></i><i class="tint"></i></div>
+          <figcaption class="board-caption"><span>Testata di Politico Digitale</span><span>Segno tricolore</span></figcaption>
         </figure>
       </div>
     </header>
@@ -65,10 +70,10 @@
       <div class="guide-chapters">
         <section class="guide-chapter" id="identita" aria-labelledby="titolo-identita">
           <h2 class="chapter-title" id="titolo-identita">Identità e immagini</h2>
-          <p class="chapter-intro">Il marchio firma le pagine del movimento. Tasto appare nei racconti illustrati come personaggio immaginario.</p>
+          <p class="chapter-intro">Il marchio firma le pagine di Politico Digitale. Tasto appare nei racconti illustrati come personaggio immaginario.</p>
           <div class="identity-tools">
-            <div><h3>Marchio</h3><p>Le due forme angolari si incastrano e attraversano, da sinistra a destra, tre fasce di uguale larghezza. Un filetto scuro distingue il bianco dalla carta. Affianca il segno al nome su due righe.</p>
-              <div class="guide-downloads"><a class="pd-link" href="assets/marchio.svg" download="politico-digitale-segno.svg">Scarica il segno SVG <span aria-hidden="true">↓</span></a><a class="pd-link" href="assets/marchio-completo.svg" download="politico-digitale-marchio.svg">Scarica il marchio con il nome <span aria-hidden="true">↓</span></a><a class="pd-link" href="sistema.css" download>Scarica il foglio di stile <span aria-hidden="true">↓</span></a></div></div>
+            <div><h3>Marchio</h3><p>Le due forme angolari si incastrano e attraversano, da sinistra a destra, tre fasce di uguale larghezza. Un filetto scuro distingue il bianco dalla carta. Nella testata il nome è su una riga, a destra del segno. Per i formati stretti puoi usare il marchio su due righe.</p>
+              <div class="guide-downloads"><a class="pd-link" href="assets/marchio.svg" download="politico-digitale-segno.svg">Scarica il segno SVG <span aria-hidden="true">↓</span></a><a class="pd-link" href="assets/marchio-completo.svg" download="politico-digitale-marchio.svg">Scarica il marchio con il nome <span aria-hidden="true">↓</span></a><a class="pd-link" href="sistema.css" download>Scarica gli stili di base <span aria-hidden="true">↓</span></a><a class="pd-link" href="rivista.css" download>Scarica gli stili della rivista <span aria-hidden="true">↓</span></a></div></div>
             <div><h3>Icone</h3><div class="icon-specimen" aria-hidden="true"><span>↗</span><span>↓</span></div><p>Le frecce accompagnano l’azione. «Proponi una regola ↓» porta alla sezione di partecipazione, «Scarica il segno ↓» avvia un download e «Fonte Eurostat ↗» apre la fonte. Scrivi sempre il verbo o la destinazione.</p></div>
           </div>
           <figure class="art-specimen"><img src="assets/tasto-manifesto.webp" width="1536" height="1024" loading="lazy" alt="Una mano sospesa sopra un grande tasto rosso sul terminale immaginario di Tasto.">
@@ -86,26 +91,27 @@
           <h3>Colori delle pagine</h3>
           <p class="chapter-intro">I testi usano un verde più scuro su carta chiara. Il rosso dei pulsanti rende leggibile l’azione principale.</p>
           <ul class="palette" aria-label="Colori delle pagine">
-            <li><span class="chip green"></span><strong>Verde</strong><code>#07543E</code><span>Identità e titoli</span></li>
-            <li><span class="chip paper"></span><strong>Carta</strong><code>#FFFDF7</code><span>Fondo di lettura</span></li>
-            <li><span class="chip red"></span><strong>Rosso</strong><code>#AD2635</code><span>Azione principale su carta</span></li>
-            <li><span class="chip ink"></span><strong>Inchiostro</strong><code>#192B24</code><span>Testo dei paragrafi</span></li>
-            <li><span class="chip tint"></span><strong>Verde chiaro</strong><code>#E1ECE0</code><span>Schede e racconti</span></li>
-            <li><span class="chip line"></span><strong>Filetto</strong><code>#C0CFC0</code><span>Divisore su carta</span></li>
+            <li><span class="chip green"></span><strong>Verde</strong><code>#103E32</code><span>Identità e titoli</span></li>
+            <li><span class="chip paper"></span><strong>Carta</strong><code>#FCFCF8</code><span>Fondo di lettura</span></li>
+            <li><span class="chip red"></span><strong>Rosso</strong><code>#BE341E</code><span>Azione principale su carta</span></li>
+            <li><span class="chip ink"></span><strong>Inchiostro</strong><code>#102F29</code><span>Testo dei paragrafi</span></li>
+            <li><span class="chip tint"></span><strong>Verde chiaro</strong><code>#E4EDE3</code><span>Schede e racconti</span></li>
+            <li><span class="chip line"></span><strong>Filetto</strong><code>#B5C4B9</code><span>Divisore su carta</span></li>
           </ul>
           <h3>Coppie per il testo</h3>
           <div class="contrast-list">
-            <div class="contrast-row"><span class="contrast-tile on-green">Aa</span><span>Carta su verde</span><strong>8,80∶1</strong></div>
-            <div class="contrast-row"><span class="contrast-tile on-red">Aa</span><span>Carta su rosso</span><strong>6,65∶1</strong></div>
-            <div class="contrast-row"><span class="contrast-tile on-paper">Aa</span><span>Inchiostro su carta</span><strong>14,62∶1</strong></div>
+            <div class="contrast-row"><span class="contrast-tile on-green">Aa</span><span>Carta su verde</span><strong>11,62∶1</strong></div>
+            <div class="contrast-row"><span class="contrast-tile on-red">Aa</span><span>Carta su rosso</span><strong>5,52∶1</strong></div>
+            <div class="contrast-row"><span class="contrast-tile on-paper">Aa</span><span>Inchiostro su carta</span><strong>13,98∶1</strong></div>
           </div>
-          <p class="note">Per il testo normale la soglia WCAG AA è 4,5∶1. Il rosso accostato al verde arriva a 1,32∶1. Usa il fondo carta per separare i due colori e accompagna ogni azione con un’etichetta leggibile. <a class="inline-link" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Criterio WCAG sul contrasto ↗</a></p>
+          <p class="note">Per il testo normale la soglia WCAG AA è 4,5∶1. Il rosso accostato al verde arriva a 2,11∶1. Usa il fondo carta per separare i due colori e accompagna ogni azione con un’etichetta leggibile. <a class="inline-link" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Criterio WCAG sul contrasto ↗</a></p>
         </section>
         <section class="guide-chapter" id="tipografia" aria-labelledby="titolo-tipo">
           <h2 class="chapter-title" id="titolo-tipo">Tipografia</h2>
-          <div class="type-specimen"><div class="spec-label"><strong>Barlow Condensed</strong><span>900 · Titoli e cifre in evidenza</span></div><p class="type-display">Chi decide.<br>Chi risponde.</p></div>
-          <div class="type-specimen"><div class="spec-label"><strong>Arial</strong><span>400 · Corpo e spiegazioni</span></div><p class="type-body">Quando una decisione incide sulla vita di una persona, deve essere chiaro chi può fermarla e a chi si può chiedere una spiegazione.</p></div>
-          <div class="type-specimen"><div class="spec-label"><strong>Arial</strong><span>700 · Rubriche, etichette e azioni</span></div><p class="pd-eyebrow type-rubric">La proposta del fondatore</p><p class="type-label">Confronta le fonti</p></div>
+          <div class="type-specimen"><div class="spec-label"><strong>Newsreader</strong><span>650 · Titoli e aperture</span></div><p class="type-title">La politica si può riscrivere.</p></div>
+          <div class="type-specimen"><div class="spec-label"><strong>Barlow Condensed</strong><span>900 · Cifre in evidenza</span></div><p class="type-display">17:45</p></div>
+          <div class="type-specimen"><div class="spec-label"><strong>DM Sans</strong><span>400 · Corpo e spiegazioni</span></div><p class="type-body">Quando una decisione incide sulla vita di una persona, deve essere chiaro chi può fermarla e a chi si può chiedere una spiegazione.</p></div>
+          <div class="type-specimen"><div class="spec-label"><strong>DM Sans</strong><span>700 · Rubriche, etichette e azioni</span></div><p class="pd-eyebrow type-rubric">La proposta del fondatore</p><p class="type-label">Confronta le fonti</p></div>
           <p class="note">Nei titoli scegli poche parole e controlla gli a capo sul telefono. Nel corpo conserva le maiuscole e minuscole dell’italiano. Mantieni accenti e unità di misura anche nei numeri in evidenza.</p>
         </section>
         <section class="guide-chapter" id="componenti" aria-labelledby="titolo-componenti">
@@ -119,7 +125,7 @@
             <label class="pd-label" for="campo-regola">La tua regola</label>
             <textarea class="pd-textarea" id="campo-regola" rows="3" maxlength="160" placeholder="La decisione si ferma quando…" aria-describedby="campo-aiuto campo-conto"></textarea>
             <div class="pd-field-meta"><span class="pd-help" id="campo-aiuto">Campo di prova. Il testo resta in questa pagina.</span><span class="pd-count" id="campo-conto">0 / 160</span></div>
-            <button type="button" class="pd-button pd-button-dark" id="verifica-campo" disabled>Mostra l’anteprima</button>
+            <button type="button" class="pd-button pd-button-dark" id="verifica-campo" aria-controls="campo-stato" disabled>Mostra l’anteprima</button>
             <p class="pd-status field-status" id="campo-stato" role="status" aria-live="polite"></p>
           </div>
           <p class="note">Prova il campo con il tasto Tab. Il contorno segnala il focus, l’etichetta resta visibile durante la scrittura e il comando diventa disponibile quando c’è del testo.</p>
@@ -141,7 +147,7 @@
             <div class="layout-narrow"><i></i><b></b><span></span><span></span></div>
           </div>
           <dl class="guide-rules">
-            <div><dt>Griglia</dt><dd>Il contenitore condiviso arriva a 1480 px. I margini laterali valgono il 5% della finestra, da 20 a 88 px. Fino a 360 px diventano 16 px.</dd></div>
+            <div><dt>Griglia</dt><dd>Per la lettura usiamo una larghezza massima di 1.280 px. Le illustrazioni possono arrivare ai bordi dello schermo.</dd></div>
             <div><dt>Telefono</dt><dd>Sul telefono usa una sola colonna principale. Mantieni la sequenza titolo, spiegazione, azione. Sullo schermo ampio il titolo può affiancare il contenuto.</dd></div>
             <div><dt>Spazio</dt><dd>La scala condivisa usa 4, 8, 12, 16, 24, 32, 48 e 64 px. Raggruppa etichetta e campo con 8–12 px e lascia 24–32 px tra esempi distinti.</dd></div>
             <div><dt>Interazione</dt><dd>Lascia spazio al contorno di tastiera e a un bersaglio tattile di circa 44 px. Le azioni possono andare a capo quando cresce il testo.</dd></div>

@@ -13,11 +13,14 @@
   <link rel="icon" href="assets/marchio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="sistema.css?v=79b41079890b">
   <link rel="stylesheet" href="proposta.css?v=feac6d3c27c1">
-  <link rel="stylesheet" href="videoteca.css?v=556dfc326ba8">
+  <link rel="stylesheet" href="videoteca.css?v=2825416652e4">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
   <link rel="stylesheet" href="youtube-player.css?v=750654fa205e">
   <script src="film-player.js?v=c1fd93e29d90" defer></script>
   <script src="videoteca.js?v=141fe217c246" defer></script>
+  <link rel="stylesheet" href="rivista.css?v=67b44342eeb7">
+  <script src="rivista.js?v=c3f96a562249" defer></script>
+  <link rel="stylesheet" href="rivista-dossier.css?v=10396b81174c">
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -36,25 +39,24 @@
   <meta name="twitter:image:alt" content="Una ricevuta passa dal terminale alla mano di chi deve rispondere.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://politicodigitale.eu/#movimento","name":"Politico Digitale","url":"https://politicodigitale.eu/","logo":"https://politicodigitale.eu/assets/marchio.svg","sameAs":["https://www.youtube.com/@TastoAllaProva","https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"],"description":"Progetto editoriale italiano che usa l’intelligenza artificiale per elaborare proposte politiche aperte alle verifiche e ai contributi dei cittadini."},{"@type":"WebSite","@id":"https://politicodigitale.eu/#sito","name":"Politico Digitale","url":"https://politicodigitale.eu/","publisher":{"@id":"https://politicodigitale.eu/#movimento"},"inLanguage":"it-IT"},{"@type":"WebPage","@id":"https://politicodigitale.eu/proposta#pagina","url":"https://politicodigitale.eu/proposta","name":"IA e vice umano, chi decide? | Archivio Politico Digitale","description":"Chi potrebbe revocare il mandato a un’IA al governo? La proposta del fondatore, il ruolo del vice umano e le regole della Costituzione italiana.","inLanguage":"it-IT","isPartOf":{"@id":"https://politicodigitale.eu/#sito"},"author":{"@id":"https://politicodigitale.eu/#movimento"},"publisher":{"@id":"https://politicodigitale.eu/#movimento"},"image":"https://politicodigitale.eu/assets/proposta-verbale.webp","citation":[{"@type":"CreativeWork","url":"https://primal.net/e/note1ah3ljvktrdyrkg7tjhmehxj3sfs9ff4xq97avhemyyzj9kl4usuq67tyz9"},{"@type":"CreativeWork","url":"https://primal.net/e/note16dylt8rylxegzk8pgazw8lcrf5wamraufw8y3wgqphm8wgj2dqnsqfuuwj"},{"@type":"CreativeWork","url":"https://abitare-bene-casa-autonomia.ai-0e0a.chatgpt.site/#progetto"},{"@type":"CreativeWork","url":"https://presidenza.governo.it/Governo/Costituzione/2_titolo3.html"},{"@type":"CreativeWork","url":"https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=25G00143&art.dataPubblicazioneGazzetta=2025-09-25&art.flagTipoArticolo=0&art.idArticolo=14&art.idGruppo=2&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1"}],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Politico Digitale","item":"https://politicodigitale.eu/"},{"@type":"ListItem","position":2,"name":"La proposta","item":"https://politicodigitale.eu/proposta"}]}}]}</script>
 </head>
-<body class="proposal-page">
+<body data-pagina="proposta" class="rivista proposal-page">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
-      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
+      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico Digitale</span></a>
+      <button type="button" id="menu-edizione" hidden aria-controls="sezioni" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav id="sezioni" class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto">
     <div class="pd-container">
-      <section class="proposal-hero" aria-labelledby="titolo">
+      <section class="proposal-hero atto-copertina" aria-labelledby="titolo">
         <div class="proposal-opening">
-          <p class="pd-eyebrow proposal-eyebrow">Archivio · La proposta del fondatore <span aria-hidden="true">·</span> <a href="/metodo">Chi siamo oggi <span aria-hidden="true">→</span></a></p>
-          <h1 class="pd-display proposal-title" id="titolo">Chi può<br>licenziare<br>l’IA?</h1>
+          <div class="atto-rimando"><p>Archivio · La proposta del fondatore</p><a href="/metodo">Chi siamo oggi <span aria-hidden="true">→</span></a></div>
+          <h1 class="pd-display proposal-title" id="titolo">Chi può<br> licenziare <span>l’IA?</span></h1>
           <p class="proposal-intro">Il fondatore di Politico Digitale propone di affidare la guida politica dell’Italia a un’intelligenza artificiale e si offre di farle da vice.</p>
           <p class="proposal-byline">Politico Digitale · Versione del <time datetime="2026-12-14">14 dicembre 2026</time></p>
           <p class="proposal-opening-note">Questa era l’idea di partenza. Oggi l’IA elabora proposte che la redazione verifica e i lettori possono migliorare. <a class="pd-link" href="/asili-nido">Leggi la bozza sugli asili nido <span aria-hidden="true">→</span></a></p>
-          <p class="proposal-opening-note">Chi controllerebbe il vice? Chi potrebbe revocare il mandato all’IA? Come fare ricorso se sbaglia? <a class="pd-link" href="/come-funzionerebbe">Come funzionerebbe davvero <span aria-hidden="true">→</span></a></p>
-          <p class="proposal-opening-note">Oggi il Presidente della Repubblica nomina il Presidente del Consiglio. Il Governo deve avere la fiducia di entrambe le Camere. <a class="pd-link" href="#fonti-titolo">Leggi gli articoli 92 e 94</a></p>
           <div class="pd-actions proposal-actions">
             <a class="pd-button pd-button-primary" href="/partecipa?tema=governo#manifesto">Scrivi la tua regola <span aria-hidden="true">↗</span></a>
             <a class="pd-link" href="/video">Guarda il film · 0:49 <span aria-hidden="true">→</span></a>
@@ -65,6 +67,10 @@
           <figcaption>Politico Digitale <span aria-hidden="true">/</span> Illustrazione editoriale</figcaption>
         </figure>
       </section>
+      <div class="atto-note">
+          <p class="proposal-opening-note">Chi controllerebbe il vice? Chi potrebbe revocare il mandato all’IA? Come fare ricorso se sbaglia? <a class="pd-link" href="/come-funzionerebbe">Come funzionerebbe davvero <span aria-hidden="true">→</span></a></p>
+          <p class="proposal-opening-note">Oggi il Presidente della Repubblica nomina il Presidente del Consiglio. Il Governo deve avere la fiducia di entrambe le Camere. <a class="pd-link" href="#fonti-titolo">Leggi gli articoli 92 e 94</a></p>
+      </div>
       <section class="proposal-case proposal-about" id="chi-siamo" aria-labelledby="chi-siamo-titolo">
         <div>
           <h2 class="pd-display proposal-heading" id="chi-siamo-titolo">Le origini</h2>
@@ -97,8 +103,8 @@
       </section>
       <section class="proposal-case" id="caso" aria-labelledby="caso-titolo">
         <div class="proposal-case-lead">
-          <p class="pd-eyebrow proposal-eyebrow">Il nido Cavazzoni di Bologna</p>
-          <h2 class="pd-display proposal-case-title" id="caso-titolo">Dalla promessa<br> alla spesa.</h2>
+          <h2 class="pd-display proposal-case-title" id="caso-titolo">Dalla promessa alla spesa.</h2>
+          <p class="atto-caso">Il nido Cavazzoni di Bologna</p>
         </div>
         <div class="proposal-case-story">
           <p>Per il nido Cavazzoni abbiamo confrontato gli atti del Comune con il registro dei pagamenti. Possiamo dire quanto risulta pagato alla data del registro. Per conoscere il costo finale serve il consuntivo.</p>
@@ -114,7 +120,7 @@
     <section class="proposal-open" aria-labelledby="aperto-titolo">
       <div class="pd-container proposal-open-layout">
         <div>
-          <h2 class="pd-display proposal-heading" id="aperto-titolo">Le regole<br> ancora aperte.</h2>
+          <h2 class="pd-display proposal-heading" id="aperto-titolo">Le regole ancora aperte.</h2>
           <p class="proposal-open-intro">Il vice umano dovrebbe rispondere delle scelte davanti ai cittadini. Ma se potesse bloccarle tutte, chi governerebbe davvero?</p>
           <a class="pd-link" href="/come-funzionerebbe#ricorso">Un esempio di ricorso <span aria-hidden="true">→</span></a>
           <div class="proposal-short"><a class="open-short" href="https://www.youtube.com/shorts/DFN_1UCpra4"
@@ -131,7 +137,7 @@
     </section>
     <div class="pd-container">
       <section class="proposal-sources" aria-labelledby="fonti-titolo">
-        <h2 class="pd-display proposal-heading" id="fonti-titolo">I testi<br> di partenza.</h2>
+        <h2 class="pd-display proposal-heading" id="fonti-titolo">I testi di partenza.</h2>
         <ul class="proposal-source-list">
           <li><a href="https://abitare-bene-casa-autonomia.ai-0e0a.chatgpt.site/#progetto"><span>L’ipotesi del fondatore</span><span aria-hidden="true">↗</span></a><p>La formulazione pubblicata da Politico Digitale.</p></li>
           <li><a href="https://presidenza.governo.it/Governo/Costituzione/2_titolo3.html"><span>Costituzione, articoli 92–95</span><span aria-hidden="true">↗</span></a><p>Come si forma il Governo, il rapporto di fiducia con le Camere e la responsabilità dei ministri.</p></li>

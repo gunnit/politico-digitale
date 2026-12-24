@@ -13,6 +13,9 @@
   <link rel="icon" href="assets/marchio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="sistema.css?v=79b41079890b">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
+  <link rel="stylesheet" href="rivista.css?v=67b44342eeb7">
+  <script src="rivista.js?v=c3f96a562249" defer></script>
+  <link rel="stylesheet" href="rivista-civica.css?v=085ee8ef9373">
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -31,12 +34,13 @@
   <meta name="twitter:image:alt" content="Una poltrona collegata a una tastiera davanti a Palazzo Chigi.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://politicodigitale.eu/#movimento","name":"Politico Digitale","url":"https://politicodigitale.eu/","logo":"https://politicodigitale.eu/assets/marchio.svg","sameAs":["https://www.youtube.com/@TastoAllaProva","https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"],"description":"Progetto editoriale italiano che usa l’intelligenza artificiale per elaborare proposte politiche aperte alle verifiche e ai contributi dei cittadini."},{"@type":"WebSite","@id":"https://politicodigitale.eu/#sito","name":"Politico Digitale","url":"https://politicodigitale.eu/","publisher":{"@id":"https://politicodigitale.eu/#movimento"},"inLanguage":"it-IT"},{"@type":"WebPage","@id":"https://politicodigitale.eu/privacy#pagina","url":"https://politicodigitale.eu/privacy","name":"Privacy e cookie | Politico Digitale","description":"Come funziona il sito di Politico Digitale, quali dati servono per la navigazione e come tutelare le tue informazioni personali.","inLanguage":"it-IT","isPartOf":{"@id":"https://politicodigitale.eu/#sito"},"author":{"@id":"https://politicodigitale.eu/#movimento"},"publisher":{"@id":"https://politicodigitale.eu/#movimento"},"image":"https://politicodigitale.eu/film/poltrona.webp","citation":[{"@type":"CreativeWork","url":"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"},{"@type":"CreativeWork","url":"https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"},{"@type":"CreativeWork","url":"https://policies.google.com/technologies/partner-sites?hl=it"},{"@type":"CreativeWork","url":"https://policies.google.com/privacy/frameworks?hl=it"},{"@type":"CreativeWork","url":"https://support.google.com/analytics/answer/7667196?hl=it"},{"@type":"CreativeWork","url":"https://support.google.com/youtube/answer/171780?hl=it"},{"@type":"CreativeWork","url":"https://policies.google.com/privacy?hl=it"},{"@type":"CreativeWork","url":"https://openai.com/it-IT/policies/privacy-policy/"},{"@type":"CreativeWork","url":"https://www.cloudflare.com/privacypolicy/"},{"@type":"CreativeWork","url":"https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"},{"@type":"CreativeWork","url":"https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4535524"}],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Politico Digitale","item":"https://politicodigitale.eu/"},{"@type":"ListItem","position":2,"name":"Privacy e cookie","item":"https://politicodigitale.eu/privacy"}]}}]}</script>
 </head>
-<body>
+<body data-pagina="privacy" class="rivista">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
-      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
+      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico Digitale</span></a>
+      <button type="button" id="menu-edizione" hidden aria-controls="sezioni" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav id="sezioni" class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto" class="pd-container informativa">
@@ -44,18 +48,36 @@
     <p class="rubric">Politico Digitale · <time datetime="2026-12-24">24 dicembre 2026</time></p>
     <h1>Privacy e cookie</h1>
     <p class="pd-lead">Puoi leggere i racconti, consultare le fonti e creare un manifesto senza registrarti. Sei tu a scegliere se caricare i video di YouTube.</p>
+    <button class="pd-button pd-button-dark" type="button" data-consenso-apri hidden>Preferenze cookie</button>
   </header>
-  <section>
+  <div class="notice-grid">
+    <nav class="notice-contents" aria-label="Indice dell’informativa">
+      <p class="rubric">In questa pagina</p>
+      <ul>
+        <li><a href="#titolare">Chi tratta i dati</a></li>
+        <li><a href="#pagine">Accesso alle pagine</a></li>
+        <li><a href="#statistiche">Cookie e statistiche</a></li>
+        <li><a href="#youtube">Video di YouTube</a></li>
+        <li><a href="#firme">Raccolta firme</a></li>
+        <li><a href="#messaggi">Messaggi privati</a></li>
+        <li><a href="#bozze">Bozze e manifesti</a></li>
+        <li><a href="#bacheca">Bacheca pubblica</a></li>
+        <li><a href="#ricerca">Ricerca e collegamenti</a></li>
+        <li><a href="#diritti">I tuoi diritti</a></li>
+      </ul>
+    </nav>
+    <div class="notice-text" id="titolare">
+      <section>
     <h2>Chi tratta i dati</h2>
     <p>Il titolare del trattamento è Politico Digitale. Per le richieste sui tuoi dati usa il <a href="/contatti">modulo riservato della redazione</a> e scegli «Altra richiesta». Evita di pubblicare informazioni personali sui social.</p>
     <p>Per rispondere alle richieste di esercizio dei diritti, il titolare usa i dati di contatto e il contenuto necessario del messaggio in adempimento degli obblighi di legge (art. 6, par. 1, lett. c del GDPR). Li conserva per gestire la richiesta e per il tempo richiesto dagli eventuali obblighi di legge.</p>
   </section>
-  <section>
-    <h2>Quando apri una pagina</h2>
-    <p>Il sito è pubblicato su GitHub Pages. Per consegnare pagine, immagini e caratteri, l’infrastruttura riceve l’indirizzo IP, l’ora, l’indirizzo richiesto e dati tecnici del browser. GitHub registra l’indirizzo IP per motivi di sicurezza. Questi dati di rete sono necessari per accedere al servizio.</p>
-    <p>La base giuridica per la disponibilità e la protezione del sito è il legittimo interesse a mantenerlo accessibile e a prevenire abusi (art. 6, par. 1, lett. f del GDPR). GitHub conserva i dati secondo le esigenze del servizio, della sicurezza e degli obblighi di legge. I dati possono essere trattati anche negli Stati Uniti. Per i criteri di conservazione e le garanzie sui trasferimenti consulta <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">l’informativa di GitHub</a> e la <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">nota su GitHub Pages</a>.</p>
-  </section>
-  <section id="statistiche">
+      <section id="pagine">
+        <h2>Quando apri una pagina</h2>
+        <p>Il sito è pubblicato su GitHub Pages. Per consegnare pagine, immagini e caratteri, l’infrastruttura riceve l’indirizzo IP, l’ora, l’indirizzo richiesto e dati tecnici del browser. GitHub registra l’indirizzo IP per motivi di sicurezza. Questi dati di rete sono necessari per accedere al servizio.</p>
+        <p>La base giuridica per la disponibilità e la protezione del sito è il legittimo interesse a mantenerlo accessibile e a prevenire abusi (art. 6, par. 1, lett. f del GDPR). GitHub conserva i dati secondo le esigenze del servizio, della sicurezza e degli obblighi di legge. I dati possono essere trattati anche negli Stati Uniti. Per i criteri di conservazione e le garanzie sui trasferimenti consulta <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">l’informativa di GitHub</a> e la <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">nota su GitHub Pages</a>.</p>
+      </section>
+      <section id="statistiche">
     <h2>Cookie e statistiche facoltative</h2>
     <p>Per misurare le visite a questo sito politico usiamo Google Analytics 4 di Google Ireland Limited solo se scegli «Accetta statistiche» (art. 6, par. 1, lett. a del GDPR). Non devi accettare per accedere al sito. Non usiamo le visite per creare profili politici o mostrare pubblicità personalizzata.</p>
     <p>Se acconsenti, Google riceve l’indirizzo principale della pagina, identificatori pseudonimi, informazioni sul browser e sul dispositivo, dati di sessione e l’indirizzo IP necessario alla connessione. Escludiamo dall’indirizzo i parametri e i frammenti. Non inviamo ad Analytics il testo del manifesto o i messaggi alla redazione. Su questa pagina e su <a href="/contatti">Contatti</a> Analytics rimane spento anche se hai accettato.</p>
@@ -68,45 +90,48 @@
     <button class="pd-button pd-button-dark" type="button" data-consenso-apri hidden>Preferenze cookie</button>
     <p>I dati di dettaglio degli utenti e degli eventi sono soggetti a un periodo di conservazione di due mesi in Analytics. Una nuova visita non rinnova questo periodo. I report aggregati possono restare disponibili più a lungo. Il trattamento può avvenire anche negli Stati Uniti secondo le garanzie indicate da Google. Consulta le <a href="https://policies.google.com/technologies/partner-sites?hl=it">informazioni sui siti partner</a>, le <a href="https://policies.google.com/privacy/frameworks?hl=it">garanzie per i trasferimenti</a> e le <a href="https://support.google.com/analytics/answer/7667196?hl=it">regole di conservazione</a>.</p>
   </section>
-  <section id="youtube">
-    <h2>Quando scegli di guardare un video</h2>
-    <p>Le copertine sono sul nostro sito. Solo quando avvii un video o scegli di riprodurre un capitolo, il browser carica il lettore di YouTube in <a href="https://support.google.com/youtube/answer/171780?hl=it">modalità di privacy avanzata</a> e i comandi che permettono, per esempio, di evidenziare il capitolo in corso.</p>
-    <p>Google riceve l’indirizzo IP, il dominio del sito e l’identificativo del video. Può trattare dati sulla riproduzione e leggere o salvare dati sul dispositivo, inclusi cookie. Per saperne di più, consulta <a href="https://policies.google.com/technologies/partner-sites?hl=it">come Google usa i dati dei siti che integrano i suoi servizi</a> e <a href="https://policies.google.com/privacy?hl=it">l’informativa di Google</a>.</p>
-    <p>Puoi leggere le trascrizioni e le fonti disponibili senza avviare il lettore. Se apri direttamente YouTube, si applicano le impostazioni del servizio.</p>
-  </section>
-  <section>
-    <h2>Raccolta firme</h2>
-    <p>La pagina <a href="/partecipa">Partecipa</a> spiega come presentare una lista. Non raccogliamo firme o adesioni. Il calcolo delle firme avviene nel browser. Il sito non invia al server le scelte fatte nel calcolatore.</p>
-  </section>
-  <section id="messaggi">
-    <h2>Messaggi alla redazione</h2>
-    <p>Il <a href="/contatti">modulo riservato</a> usa Google Moduli. La pagina lo carica solo quando lo apri. Google riceve allora i dati tecnici della connessione, fra cui l’indirizzo IP, e può usare cookie. Consulta l’<a href="https://policies.google.com/privacy?hl=it">informativa di Google</a>. Puoi compilare il modulo senza un account. Abbiamo disattivato il salvataggio automatico delle bozze e la raccolta automatica dell’email.</p>
-    <p>Quando confermi l’invio, Google Moduli conserva il motivo, il testo, la conferma del consenso e l’ora di ricezione nell’archivio privato della redazione. Il recapito è facoltativo. Con il tuo consenso esplicito, la redazione usa questi dati per valutare la richiesta e, se possibile, rispondere. Il messaggio non viene aggiunto alla bacheca e non comporta iscrizioni. Evita documenti riservati, dati sanitari o informazioni su altre persone.</p>
-    <p>Per ritirare il consenso o chiedere la cancellazione, scegli «Altra richiesta» e indica giorno, orario approssimativo e oggetto del messaggio. Senza recapito potrebbe essere difficile riconoscere la tua richiesta. Il consenso riguarda solo questa comunicazione.</p>
-  </section>
-  <section>
-    <h2>Bozze, manifesti e commenti</h2>
-    <p>Nella <a href="/asili-nido">proposta sugli asili nido</a> i calcoli e la preparazione delle risposte avvengono nel browser. Provare un orario, simulare una spesa o scrivere un suggerimento non lo invia alla redazione né lo pubblica sulla bacheca.</p>
-    <p>Quando usi il <a href="/partecipa#manifesto">modulo per il manifesto</a>, il browser crea l’immagine sul dispositivo. Ogni tema ha una bozza separata. Il browser può conservare le bozze nella cronologia della scheda per ripristinarle quando ricarichi la pagina o torni indietro. Puoi cancellare quella del tema attuale o tutte le bozze della pagina prima di uscire. Nessun testo viene trasferito automaticamente al modulo riservato o alla bacheca.</p>
-    <p>Il collegamento a un tema identifica il racconto o la proposta, senza includere la tua risposta. Se copi o scarichi il manifesto, la copia resta negli appunti o fra i tuoi file. Per eliminarla puoi svuotare gli appunti o cancellare il file. Se usi «Condividi», scegli sul dispositivo a quale app inviare l’immagine o il testo.</p>
-    <p>Le opinioni politiche sono dati particolarmente delicati. Evita di pubblicare informazioni personali o sanitarie. I commenti su Nostr e YouTube possono essere pubblici e copiati da terzi. Quando segui un link esterno si applicano le regole del servizio di destinazione.</p>
-  </section>
-  <section id="bacheca">
-    <h2>Proposte e commenti pubblici</h2>
-    <p>Nella <a href="/partecipa#bacheca">bacheca</a> puoi scrivere senza registrarti. «Porta la bozza in bacheca» copia il testo del manifesto nel modulo sul dispositivo. Solo quando selezioni la casella di consenso e premi «Pubblica proposta» o «Pubblica commento», Politico Digitale riceve il testo per mostrarlo a tutti e moderare la discussione. Il consenso esplicito comprende le eventuali opinioni politiche espresse nel messaggio.</p>
-    <p>Sono pubblici il testo, il tema, la data, l’ora e il numero del messaggio. Non chiediamo nome né email. Evita di identificare te o altre persone. Conserviamo il messaggio finché lo lasci pubblicato o la redazione lo rimuove. Conserviamo anche la versione del consenso e un’impronta del codice di rimozione. Le segnalazioni indicano alla redazione la categoria del problema e il numero del messaggio.</p>
-    <p>Quando apri una discussione, visualizzi le proposte dei lettori o interagisci con la bacheca, il browser comunica con il servizio dedicato su OpenAI Sites e Cloudflare. L’infrastruttura riceve dati tecnici, tra cui l’indirizzo IP. Per limitare gli abusi il servizio usa un contatore con un identificativo che cambia ogni ora, derivato dall’indirizzo IP se disponibile. La bacheca non registra l’IP nei messaggi. I contatori scaduti vengono eliminati all’invio successivo. I fornitori possono trattare i dati anche fuori dall’Unione europea. Consulta le informative di <a href="https://openai.com/it-IT/policies/privacy-policy/">OpenAI</a> e <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
-    <p>Per ritirare il consenso, usa «Elimina» nella scheda in cui hai pubblicato o inserisci il codice privato nella <a href="/partecipa#ritira-proposta">sezione di rimozione</a>. Salva il codice prima di chiudere la scheda, che lo conserva nella memoria di sessione. Se elimini una proposta vengono eliminati anche i commenti. Possono rimanere copie di sicurezza temporanee e copie salvate da altri. Se perdi il codice, <a href="/contatti">contatta la redazione</a> indicando il numero del messaggio. Con «Segnala» puoi chiedere alla redazione di esaminare un contenuto.</p>
-  </section>
-  <section>
-    <h2>Ricerca e collegamenti</h2>
-    <p>Google Search Console e Bing Webmaster Tools mostrano alla redazione rapporti sul rendimento nei motori di ricerca. Per segnalare gli aggiornamenti con IndexNow inviamo gli indirizzi pubblici dei contenuti. Questi strumenti non inseriscono codice di misurazione nelle pagine.</p>
-    <p>Chi arriva dal precedente indirizzo su chatgpt.site viene reindirizzato qui. Sul vecchio dominio l’infrastruttura può effettuare controlli di sicurezza. Il cookie tecnico <code>__cf_bm</code> di Cloudflare protegge dai bot e scade dopo 30 minuti di inattività. <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Informazioni sui cookie di sicurezza</a>.</p>
-  </section>
-  <section>
-    <h2>I tuoi diritti</h2>
-    <p>Nei casi previsti dal GDPR puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati, opporti al trattamento fondato sul legittimo interesse e revocare il consenso senza pregiudicare i trattamenti già effettuati. Puoi presentare un <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4535524">reclamo al Garante per la protezione dei dati personali</a>.</p>
-  </section>
+      <section id="youtube">
+        <h2>Quando scegli di guardare un video</h2>
+        <p>Le copertine sono sul nostro sito. Solo quando avvii un video o scegli di riprodurre un capitolo, il browser carica il lettore di YouTube in <a href="https://support.google.com/youtube/answer/171780?hl=it">modalità di privacy avanzata</a> e i comandi che permettono, per esempio, di evidenziare il capitolo in corso.</p>
+        <p>Google riceve l’indirizzo IP, il dominio del sito e l’identificativo del video. Può trattare dati sulla riproduzione e leggere o salvare dati sul dispositivo, inclusi cookie. Per saperne di più, consulta <a href="https://policies.google.com/technologies/partner-sites?hl=it">come Google usa i dati dei siti che integrano i suoi servizi</a> e <a href="https://policies.google.com/privacy?hl=it">l’informativa di Google</a>.</p>
+        <p>Puoi leggere le trascrizioni e le fonti disponibili senza avviare il lettore. Se apri direttamente YouTube, si applicano le impostazioni del servizio.</p>
+      </section>
+      <section id="firme">
+        <h2>Raccolta firme</h2>
+        <p>La pagina <a href="/partecipa">Partecipa</a> spiega come presentare una lista. Non raccogliamo firme o adesioni. Il calcolo delle firme avviene nel browser. Il sito non invia al server le scelte fatte nel calcolatore.</p>
+      </section>
+      <section id="messaggi">
+        <h2>Messaggi alla redazione</h2>
+        <p>Il <a href="/contatti">modulo riservato</a> usa Google Moduli. La pagina lo carica solo quando lo apri. Google riceve allora i dati tecnici della connessione, fra cui l’indirizzo IP, e può usare cookie. Consulta l’<a href="https://policies.google.com/privacy?hl=it">informativa di Google</a>. Puoi compilare il modulo senza un account. Abbiamo disattivato il salvataggio automatico delle bozze e la raccolta automatica dell’email.</p>
+        <p>Quando confermi l’invio, Google Moduli conserva il motivo, il testo, la conferma del consenso e l’ora di ricezione nell’archivio privato della redazione. Il recapito è facoltativo. Con il tuo consenso esplicito, la redazione usa questi dati per valutare la richiesta e, se possibile, rispondere. Il messaggio non viene aggiunto alla bacheca e non comporta iscrizioni. Evita documenti riservati, dati sanitari o informazioni su altre persone.</p>
+        <p>Per ritirare il consenso o chiedere la cancellazione, scegli «Altra richiesta» e indica giorno, orario approssimativo e oggetto del messaggio. Senza recapito potrebbe essere difficile riconoscere la tua richiesta. Il consenso riguarda solo questa comunicazione.</p>
+      </section>
+      <section id="bozze">
+        <h2>Bozze, manifesti e commenti</h2>
+        <p>Nella <a href="/asili-nido">proposta sugli asili nido</a> i calcoli e la preparazione delle risposte avvengono nel browser. Provare un orario, simulare una spesa o scrivere un suggerimento non lo invia alla redazione né lo pubblica sulla bacheca.</p>
+        <p>Quando usi il <a href="/partecipa#manifesto">modulo per il manifesto</a>, il browser crea l’immagine sul dispositivo. Ogni tema ha una bozza separata. Il browser può conservare le bozze nella cronologia della scheda per ripristinarle quando ricarichi la pagina o torni indietro. Puoi cancellare quella del tema attuale o tutte le bozze della pagina prima di uscire. Nessun testo viene trasferito automaticamente al modulo riservato o alla bacheca.</p>
+        <p>Il collegamento a un tema identifica il racconto o la proposta, senza includere la tua risposta. Se copi o scarichi il manifesto, la copia resta negli appunti o fra i tuoi file. Per eliminarla puoi svuotare gli appunti o cancellare il file. Se usi «Condividi», scegli sul dispositivo a quale app inviare l’immagine o il testo.</p>
+        <p>Le opinioni politiche sono dati particolarmente delicati. Evita di pubblicare informazioni personali o sanitarie. I commenti su Nostr e YouTube possono essere pubblici e copiati da terzi. Quando segui un link esterno si applicano le regole del servizio di destinazione.</p>
+      </section>
+      <section id="bacheca">
+        <h2>Proposte e commenti pubblici</h2>
+        <p>Nella <a href="/partecipa#bacheca">bacheca</a> puoi scrivere senza registrarti. «Porta la bozza in bacheca» copia il testo del manifesto nel modulo sul dispositivo. Solo quando selezioni la casella di consenso e premi «Pubblica proposta» o «Pubblica commento», Politico Digitale riceve il testo per mostrarlo a tutti e moderare la discussione. Il consenso esplicito comprende le eventuali opinioni politiche espresse nel messaggio.</p>
+        <p>Sono pubblici il testo, il tema, la data, l’ora e il numero del messaggio. Non chiediamo nome né email. Evita di identificare te o altre persone. Conserviamo il messaggio finché lo lasci pubblicato o la redazione lo rimuove. Conserviamo anche la versione del consenso e un’impronta del codice di rimozione. Le segnalazioni indicano alla redazione la categoria del problema e il numero del messaggio.</p>
+        <p>Quando apri una discussione, visualizzi le proposte dei lettori o interagisci con la bacheca, il browser comunica con il servizio dedicato su OpenAI Sites e Cloudflare. L’infrastruttura riceve dati tecnici, tra cui l’indirizzo IP. Per limitare gli abusi il servizio usa un contatore con un identificativo che cambia ogni ora, derivato dall’indirizzo IP se disponibile. La bacheca non registra l’IP nei messaggi. I contatori scaduti vengono eliminati all’invio successivo. I fornitori possono trattare i dati anche fuori dall’Unione europea. Consulta le informative di <a href="https://openai.com/it-IT/policies/privacy-policy/">OpenAI</a> e <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+        <p>Per ritirare il consenso, usa «Elimina» nella scheda in cui hai pubblicato o inserisci il codice privato nella <a href="/partecipa#ritira-proposta">sezione di rimozione</a>. Salva il codice prima di chiudere la scheda, che lo conserva nella memoria di sessione. Se elimini una proposta vengono eliminati anche i commenti. Possono rimanere copie di sicurezza temporanee e copie salvate da altri. Se perdi il codice, <a href="/contatti">contatta la redazione</a> indicando il numero del messaggio. Con «Segnala» puoi chiedere alla redazione di esaminare un contenuto.</p>
+      </section>
+      <section id="ricerca">
+        <h2>Ricerca e collegamenti</h2>
+        <p>Google Search Console e Bing Webmaster Tools mostrano alla redazione rapporti sul rendimento nei motori di ricerca. Per segnalare gli aggiornamenti con IndexNow inviamo gli indirizzi pubblici dei contenuti. Questi strumenti non inseriscono codice di misurazione nelle pagine.</p>
+        <p>Chi arriva dal precedente indirizzo su chatgpt.site viene reindirizzato qui. Sul vecchio dominio l’infrastruttura può effettuare controlli di sicurezza. Il cookie tecnico <code>__cf_bm</code> di Cloudflare protegge dai bot e scade dopo 30 minuti di inattività. <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Informazioni sui cookie di sicurezza</a>.</p>
+      </section>
+      <section id="diritti">
+        <h2>I tuoi diritti</h2>
+        <p>Nei casi previsti dal GDPR puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati, opporti al trattamento fondato sul legittimo interesse e revocare il consenso senza pregiudicare i trattamenti già effettuati. Puoi presentare un <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4535524">reclamo al Garante per la protezione dei dati personali</a>.</p>
+      </section>
+      <a class="pd-link" href="#contenuto">Torna all’inizio <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
 </main>
   <footer class="pd-footer"><div class="pd-container pd-footer-inner">
     <nav class="trail" aria-label="Percorso"><a class="pd-footer-brand" href="/">Politico Digitale</a> <span aria-hidden="true">/</span> <span aria-current="page">Privacy e cookie</span></nav>

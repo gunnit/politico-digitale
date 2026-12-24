@@ -1,0 +1,572 @@
+/* Politico Digitale · Partecipa, Contatti, Informativa e Sistema visivo */
+@media screen {
+  :is(.take-part, .contact-page, .informativa, .guide-layout) {
+    --civic-gap: clamp(32px, 5.4vw, 88px);
+    --civic-rule: 1px solid var(--pd-line);
+    --civic-title: 650 clamp(38px, 4.4vw, 68px)/1.06 var(--nr);
+    font-size: clamp(1rem, 1.22vw, 1.16rem);
+    line-height: 1.55;
+    letter-spacing: -.012em;
+    overflow-wrap: anywhere;
+  }
+  :is(.take-part, .contact-page, .informativa, .guide-layout) :is(h1,h2,h3) {
+    text-wrap: balance;
+  }
+  :is(.take-part, .contact-page, .informativa) .rubric {
+    font: 790 clamp(.76rem, .94vw, .9rem)/1.4 var(--dm);
+    text-transform: uppercase;
+    letter-spacing: .11em;
+    color: var(--red);
+  }
+  :is(.take-part, .contact-page, .informativa) .pd-lead {
+    font-size: clamp(1.08rem, 1.48vw, 1.37rem);
+    line-height: 1.48;
+    font-weight: 460;
+    text-wrap: pretty;
+  }
+  :is(.take-part, .contact-page, .informativa, .guide-layout) :is(.underlink,.pd-link) {
+    min-height: 44px;
+    line-height: 1.4;
+    font-size: 1rem;
+    text-underline-offset: .2em;
+  }
+  :is(.take-part, .contact-page, .informativa, .guide-layout) :is(.pd-button,.underlink) {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+  :is(.take-part, .contact-page, .informativa) :is(.pd-link,.underlink,p a):hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Il tasto e le tre destinazioni */
+  .rivista .take-part {
+    --separation: clamp(42px, 5vw, 80px);
+    --column-gap: var(--civic-gap);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .take-part > :is(section,footer) {
+    width: var(--measure);
+    margin-inline: auto;
+    min-width: 0;
+    border-top: 2px solid var(--ink);
+    padding-block: var(--separation);
+  }
+  .take-part > :is(section,footer) > * { min-width: 0; }
+  .take-part h2.display, .take-part #manifesto h2.display {
+    font: var(--civic-title);
+    letter-spacing: -.043em;
+    text-transform: none;
+    margin: .3em 0 .32em;
+    color: var(--ink);
+  }
+  .take-part :is(h3,dt), .take-part #bacheca h4 {
+    font: 620 clamp(23px, 1.95vw, 31px)/1.15 var(--nr);
+    letter-spacing: -.029em;
+    color: var(--ink);
+  }
+  .take-part .participate-head {
+    padding: 0;
+    display: grid;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+    background: var(--forest);
+    color: var(--paper);
+  }
+  .participate-head .public-invitation {
+    padding-block: clamp(35px, 4.6vw, 70px);
+    padding-left: max(6vw, (100vw - 1280px)/2);
+    position: relative;
+    z-index: 1;
+  }
+  .public-invitation .rubric { color: #ffdf88; }
+  .take-part .participate-head h1 {
+    color: var(--paper);
+    font: 650 clamp(78px, 9.3vw, 144px)/.98 var(--nr);
+    letter-spacing: -.049em;
+    margin: .24em 0 .15em -.035em;
+    text-transform: none;
+  }
+  .take-part .public-invitation .invitation {
+    color: #ffdf88;
+    font: 570 clamp(24px, 2.32vw, 37px)/1.17 var(--nr);
+    letter-spacing: -.032em;
+  }
+  .public-invitation .pd-lead { margin-top: .58em; max-width: 44ch; }
+  .public-invitation .actions { margin-top: 1.4em; gap: .5em 1.5em; }
+  .public-invitation .pd-button {
+    color: var(--forest);
+    background: #ffdf88;
+    gap: .74em;
+  }
+  .public-invitation .pd-button:hover { background: var(--paper); color: var(--ink); }
+  .take-part .public-invitation a:not(.pd-button) { color: var(--paper); }
+  .public-invitation a:focus-visible { outline-color: #ffdf88; }
+  .public-invitation .signature-status {
+    max-width: 55ch;
+    text-wrap: balance;
+    color: #dcece1;
+    border-color: #ffffff50;
+    font-size: clamp(.93rem,1.08vw,1rem);
+    margin-top: 1.6em;
+    padding-top: 1em;
+  }
+  .participate-head > img {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    width: 100%;
+    object-fit: cover;
+    object-position: 45% center;
+    mask-image: linear-gradient(90deg, transparent, #000 15%);
+  }
+  .public-index {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffe6a3;
+    padding: .33em max(6vw, (100vw - 1280px)/2);
+    gap: .3em 1em;
+  }
+  .take-part .public-index a {
+    display: inline-flex;
+    gap: .7em;
+    align-items: center;
+    min-height: 48px;
+    padding-block: .43em;
+    color: var(--ink);
+    font-size: clamp(1rem, 1.34vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -.025em;
+  }
+  .public-index a:hover { text-decoration: underline; text-underline-offset: .23em; }
+  .public-index span { color: var(--red); font-size: 1.2em; }
+
+  /* Il laboratorio privato */
+  .take-part #manifesto {
+    border: none;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr);
+    padding-block: var(--separation);
+  }
+  .take-part #manifesto h2.display { font-size: clamp(37px,4.1vw,63px); }
+  #manifesto .rule-choice { margin: 24px 0; }
+  #manifesto .rule-choice label { font-size: 1rem; }
+  #manifesto .scenario { margin-top: 0; font: 625 clamp(24px, 2.2vw, 34px)/1.2 var(--nr); }
+  :is(#manifesto,#bacheca,#calcolo) :is(input:not([type=checkbox]),textarea,select) {
+    color: var(--ink);
+    background: white;
+    border: 1px solid #6a827a;
+    border-radius: 3px;
+    font-size: 1rem;
+  }
+  :is(#manifesto,#bacheca,#calcolo) :is(input,textarea,select):focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 2px;
+  }
+  #proposta-form #proposta-testo {
+    margin-top: 3px;
+    padding: .85em;
+    font: 480 clamp(1.07rem,1.28vw,1.24rem)/1.55 var(--dm);
+    color: var(--ink);
+    letter-spacing: -.01em;
+  }
+  #proposta-form .input-caption { font-size: .91rem; color: #40584f; margin-top: .6em; }
+  #proposta-form .actions { flex-wrap: wrap; column-gap: 1.4em; }
+  #condividi-regola { margin-top: 1.4em; padding-top: 1.4em; }
+  #condividi-regola .pd-button { margin-bottom: 1em; }
+  #manifesto #proposta-risultato {
+    padding: clamp(20px,3.5vw,55px) 5% 1.25em;
+    align-self: start;
+    background: #f6e7bd;
+    border: none;
+  }
+  #proposta-risultato #proposta-immagine {
+    width: min(90%,380px);
+    box-shadow: 0 3px 0 #192b2426;
+  }
+  #proposta-risultato figcaption { font-size: .875rem; color: var(--ink); }
+
+  /* Bacheca, discussioni aperte e modulo pubblico */
+  .take-part #bacheca { row-gap: clamp(32px,4vw,64px); }
+  #bacheca .board-intro { max-width: 66ch; }
+  #apertura-bacheca { color: #36574b; font-size: .96rem; }
+  #bacheca .board-stories {
+    grid-template-columns: minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);
+    column-gap: clamp(18px,3.5vw,52px);
+    row-gap: 1.3em;
+  }
+  #bacheca .board-stories>h3, #bacheca .feed-heading h3 {
+    font: 630 clamp(30px,3vw,46px)/1.1 var(--nr);
+    letter-spacing: -.035em;
+  }
+  #bacheca .board-stories article { min-width: 0; }
+  #bacheca .board-stories img { aspect-ratio: 1.75; margin-bottom: 1.35em; }
+  #bacheca .board-stories article h3 { margin-top: .5em; }
+  #bacheca .board-stories article > p { line-height: 1.55; text-wrap: pretty; }
+  #bacheca .entry-actions { column-gap: 1.2em; }
+  #bacheca .entry-actions .pd-link { min-height: 44px; }
+  .take-part .board-compose {
+    padding: clamp(20px,3.5vw,55px);
+    background: var(--pd-tint);
+    border: 0;
+    gap: 26px 7%;
+  }
+  .board-compose h3 { font-size: clamp(30px,3vw,47px); margin-top: .46em; }
+  .board-compose p, .board-consent span { text-wrap: pretty; }
+  .board-form .board-consent { font-size: .96rem; line-height: 1.55; }
+  .board-form .board-consent input { margin-top: .1em; }
+  .board-form .pd-button { margin-top: .45em; }
+  .take-part .board-feed { border-top: var(--civic-rule); }
+  .take-part .board-panel { background: #eef3eb; border-color: var(--ink); }
+  #bacheca .reader-entry { padding-block: 1.6em 1em; }
+  #bacheca .entry-text { font-size: 1.08rem; line-height: 1.55; max-width: 69ch; }
+  #bacheca :is(.feed-heading,.entry-meta) { flex-wrap: wrap; }
+  #bacheca .entry-meta time, #bacheca .reply-count { color: #40584f; font-size: .94rem; }
+
+  /* Scheda di calcolo e istruzioni per le firme */
+  .take-part .counter { padding: clamp(22px,3.2vw,46px); background: #f4ead0; border-top: 0; }
+  .take-part .counter::after { background-image: conic-gradient(from -45deg at 50% 100%,#f4ead0 90deg,transparent 90deg); }
+  .take-part .counter h3 { margin: .55em 0 .7em; font-size: clamp(28px,2.7vw,40px); }
+  .take-part .counter label { font-size: 1rem; }
+  .take-part .estimate { margin-top: 1.75em; border-color: var(--forest); }
+  .take-part .estimate .total {
+    font: 900 clamp(44px, 4.72vw, 72px)/1.15 var(--poster);
+    margin: .08em 0;
+    letter-spacing: -.01em;
+    color: var(--red);
+  }
+  .take-part .counter .note { font-size: .93rem; line-height: 1.5; }
+  .party-steps li::before { font-family: var(--poster); font-weight: 900; }
+  .take-part .answers summary { color: var(--ink); font-size: 1.08rem; line-height: 1.45; }
+  .take-part .answers summary::after { font-family: var(--dm); }
+  .take-part .sources { line-height: 1.62; }
+  .take-part #titolo-domande { margin-top: 0; }
+
+  /* Contatti. La testata segue le proporzioni di una busta. */
+  .rivista .contact-page {
+    --space: clamp(38px,5vw,74px);
+    --gap: var(--civic-gap);
+    width: var(--measure);
+    padding-top: clamp(12px, 1.6vw, 26px);
+    border-bottom: 2px solid;
+  }
+  .contact-page > header {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) max-content;
+    column-gap: 3%;
+    position: relative;
+    padding: clamp(30px,4vw,66px) clamp(24px,4vw,62px);
+    background: #f7e9c5;
+  }
+  .contact-page > header::before, .contact-page > header::after {
+    content: "";
+    position: absolute;
+    height: 7px;
+    inset: 0 0 auto;
+    background: var(--paper);
+    border-left: min(29.333vw,426.66px) solid var(--forest);
+    border-right: min(29.333vw,426.66px) solid var(--red);
+  }
+  .contact-page > header::after { top: auto; bottom: 0; }
+  .contact-page h1 {
+    color: var(--ink);
+    font: 650 clamp(54px,6.1vw,92px)/1.06 var(--nr);
+    letter-spacing: -.047em;
+    text-transform: none;
+    margin: .28em 0 .13em;
+  }
+  .contact-page h1 span { color: var(--red); }
+  .contact-page .pd-lead { max-width: 58ch; }
+  .contact-page .postal-mark {
+    grid-column: 2;
+    grid-row: 1/4;
+    place-self: start end;
+    display: grid;
+    justify-items: center;
+    gap: 1em;
+    background: var(--paper);
+    outline: 3px dashed var(--paper);
+    border: 1px solid var(--forest);
+    padding: 1.45em .8em .7em;
+    box-shadow: 0 0 0 4px var(--paper);
+    outline-offset: 4px;
+    color: var(--ink);
+    transform: rotate(5deg);
+    font-size: clamp(11px,1.03vw,15px);
+    font-weight: 920;
+    letter-spacing: -.05em;
+  }
+  .contact-page .postal-mark img { width: 5.1em; height: auto; }
+  .contact-page h2 {
+    font: 630 clamp(32px,3.3vw,50px)/1.1 var(--nr);
+    letter-spacing: -.04em;
+    margin-bottom: .5em;
+    color: var(--ink);
+  }
+  .contact-page .contact-grid { border-top: 0; }
+  .contact-grid > section { min-width: 0; }
+  .contact-page .contact-grid aside { border: none; background: none; padding: 0; }
+  .contact-grid aside dt { border-top: var(--civic-rule); padding-top: .85em; }
+  .contact-grid aside :is(dt,dd) { font-size: clamp(1rem,1.12vw,1.08rem); }
+  .contact-grid aside :is(a,strong) { text-decoration: underline; text-underline-offset: .17em; }
+  .contact-page .contact-result { border-color: var(--ink); }
+  .contact-page .contact-note { line-height: 1.55; }
+  .contact-page .contact-result p { max-width: 62ch; }
+  .contact-page .actions { row-gap: .6em; }
+  #apri-modulo { gap: .7em; }
+
+  /* La nota completa resta visibile e ricercabile in pagina. */
+  .rivista .informativa {
+    max-width: none;
+    width: var(--measure);
+    border-bottom: 2px solid;
+    padding-block: 0 clamp(34px, 4vw, 64px);
+  }
+  .informativa > header {
+    padding-block: clamp(40px,5.1vw,82px);
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 21px 4%;
+    align-items: center;
+    border-top: 1px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+  .informativa h1, .informativa h2 {
+    color: var(--ink);
+    text-transform: none;
+  }
+  .informativa h1 {
+    grid-column: 1/-1;
+    font: 650 clamp(53px,7.2vw,114px)/1.06 var(--nr);
+    letter-spacing: -.05em;
+    margin: .04em 0 -.15em -.02em;
+  }
+  .informativa .pd-lead { max-width: 63ch; }
+  .informativa .notice-grid {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(195px,.34fr) minmax(0,1fr);
+    gap: 28px var(--civic-gap);
+    margin-top: clamp(34px,4.2vw,70px);
+  }
+  .notice-contents ul {
+    list-style: none;
+    margin: 1em 0 0;
+    padding: 0;
+    font-size: 1rem;
+  }
+  .notice-contents li { margin: 0; }
+  .notice-contents li+li { border-top: var(--civic-rule); }
+  .notice-contents li a {
+    color: var(--ink);
+    font-weight: 570;
+    line-height: 1.42;
+    padding-block: .64em;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .notice-contents li a:hover { color: var(--red); text-decoration: underline; }
+  .notice-text { max-width: 73ch; scroll-margin-block: 24px; }
+  .notice-text section { scroll-margin-block: 24px; margin-top: 2.5em; padding-top: 2.5em; }
+  .notice-text section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .informativa h2 { font: 630 clamp(32px,3.2vw,51px)/1.11 var(--nr); letter-spacing: -.035em; }
+  .notice-text :is(section p,li) { max-width: none; line-height: 1.65; }
+  .notice-text a:not(.pd-button) { font-weight: 640; }
+  .notice-text a:hover { color: var(--red); }
+  .notice-text > .pd-link { margin-top: 2em; }
+  @media (min-width: 901px) and (min-height: 620px) {
+    .notice-contents { position: sticky; top: 24px; }
+  }
+
+  /* Sistema visivo. Il campione usa gli stessi caratteri delle pagine. */
+  .guide .guide-cover { background: #f5e6bd; color: var(--ink); }
+  .guide .cover-grid { padding-block: clamp(38px,4.8vw,76px); gap: clamp(28px,5vw,82px); }
+  .guide .guide-index .pd-eyebrow { color: var(--red); }
+  .guide .cover-title {
+    font: 650 clamp(76px,8.8vw,140px)/.94 var(--nr);
+    color: var(--ink);
+    letter-spacing: -.058em;
+    text-transform: none;
+    margin: .1em 0 .15em -.027em;
+  }
+  .guide .cover-deck { color: var(--ink); font-weight: 480; line-height: 1.5; }
+  .guide .cover-deck a { text-decoration: underline; text-underline-offset: .19em; font-weight: 700; }
+  .guide .identity-proof {
+    display: grid;
+    place-items: center;
+    padding: 22px 18px;
+    position: relative;
+    aspect-ratio: 1.88;
+    width: 100%;
+    min-width: 0;
+    background: var(--paper);
+  }
+  .guide .guide-lockup {
+    font: 950 clamp(25px,3vw,45px)/1.12 var(--dm);
+    letter-spacing: -.055em;
+    text-transform: none;
+    white-space: nowrap;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+  }
+  .guide-lockup img { width: 1em; height: auto; }
+  .cover-inks { display: grid; height: clamp(23px,3vw,42px); grid-template-columns: 2fr 1fr 1fr 1fr 2fr; }
+  .cover-inks .green { background: var(--forest); }
+  .cover-inks .paper { background: var(--paper); }
+  .cover-inks .ink { background: var(--ink); }
+  .cover-inks .red { background: var(--red); }
+  .cover-inks .tint { background: var(--pd-tint); }
+  .guide :is(.board-caption,.spec-label) { font-size: .88rem; font-weight: 540; }
+  .guide .guide-layout { gap: 28px var(--civic-gap); }
+  .guide .chapter-title {
+    color: var(--ink);
+    font: var(--civic-title);
+    text-transform: none;
+    letter-spacing: -.044em;
+  }
+  .guide .guide-index a { font-size: 1rem; font-weight: 580; min-height: 44px; }
+  .guide .guide-index { padding-top: 21px; }
+  .guide .guide-chapter { padding-top: 25px; }
+  .guide .guide-chapter h3 { font: 650 clamp(25px,2.35vw,36px)/1.12 var(--nr); letter-spacing: -.032em; }
+  .guide .chapter-intro { max-width: 62ch; }
+  .guide .note { font-size: .95rem; }
+  .guide .art-specimen figcaption { font-size: .91rem; }
+  .guide .type-title { font: 650 clamp(40px,4.5vw,70px)/1.08 var(--nr); letter-spacing: -.045em; color: var(--ink); }
+  .guide .type-display { font: 900 clamp(70px,7vw,112px)/1 var(--poster); letter-spacing: .012em; color: var(--ink); }
+  .guide .spec-label { margin-bottom: 1.3em; }
+  .guide .type-body { font-weight: 400; }
+  .guide .type-rubric { color: var(--red); }
+  .guide .field-status:not(:empty) {
+    padding-top: .75em;
+    border-top: var(--civic-rule);
+    font: 600 clamp(26px,2.28vw,38px)/1.24 var(--nr);
+    letter-spacing: -.024em;
+    color: var(--ink);
+  }
+  .guide .voice-list article p { max-width: 56ch; }
+  .guide .voice-list small { font-size: .93rem; }
+  .guide .guide-rules > div { gap: 8px 24px; }
+  .guide .guide-chapters { padding-bottom: 2.4em; }
+  .guide .guide-layout { border-bottom: 2px solid var(--ink); padding-bottom: 0; }
+
+  @media (max-width: 1000px) {
+    .take-part .participate-head { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
+    .participate-head .public-invitation { padding-left: 5vw; }
+    .public-invitation .actions { gap: .45em 1em; }
+    .take-part .participate-head h1 { font-size: 9.2vw; }
+    .take-part .participate-head .pd-button { gap: .45em; padding-inline: .9em; }
+    #bacheca .board-stories { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 3.5vw; }
+    .take-part #manifesto h2.display { font-size: clamp(34px,4.9vw,44px); }
+    .take-part .counter { padding-inline: 20px; }
+    #proposta-form .actions { column-gap: 1em; }
+    #manifesto #proposta-risultato { padding-inline: 4%; }
+    #proposta-risultato #proposta-immagine { width: min(100%,355px); }
+    .guide .guide-layout { column-gap: 4vw; }
+    .guide .identity-tools { grid-template-columns: 1fr; }
+    .guide .guide-lockup { font-size: 2.95vw; }
+  }
+  @media (max-width: 900px) {
+    .informativa .notice-grid { display: block; }
+    .notice-contents { margin-bottom: 2.5em; }
+    .notice-contents ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 5%; }
+    .notice-contents li:first-child { border-top: var(--civic-rule); }
+    .notice-contents li { display: flex; }
+    .notice-contents li a { width: 100%; }
+    .notice-text { max-width: none; }
+    .guide .guide-rules > div { grid-template-columns: 1fr; }
+    .guide .guide-index a { font-size: .94rem; }
+  }
+  @media (max-width: 750px) {
+    .take-part .participate-head { display: flex; flex-direction: column; align-items: stretch; }
+    .public-invitation .rubric { font-size: .77rem; }
+    .participate-head .public-invitation { padding: 32px 5% 13px; }
+    .take-part .participate-head h1 { font-size: clamp(60px,17.9vw,99px); margin-block: .29em .18em; }
+    .take-part .public-invitation .invitation { font-size: clamp(23px,5.65vw,31px); text-wrap: pretty; }
+    .take-part .public-invitation .pd-lead { margin-top: .62em; font-size: 1.06rem; }
+    .participate-head .actions { margin-top: 1.2em; }
+    .public-invitation .signature-status { margin-top: 1em; padding-top: .85em; }
+    .take-part .participate-head > img {
+      width: 100%;
+      height: clamp(185px,55vw,325px);
+      object-position: 50% 61%;
+      mask-image: linear-gradient(180deg,transparent,#000 12%);
+    }
+    .public-index { flex-direction: column; align-items: stretch; padding: 5px 5%; gap: 0; }
+    .take-part .public-index a { justify-content: space-between; padding: .3em 0; min-height: 46px; }
+    .public-index a+a { border-top: 1px solid #102f2952; }
+    .take-part #manifesto, .take-part #bacheca { grid-template-columns: minmax(0,1fr); }
+    .take-part #manifesto h2.display { font-size: clamp(34px,9vw,48px); }
+    .take-part #manifesto .rule-choice { margin-block: 16px; }
+    #manifesto .scenario { font-size: 1.45rem; }
+    #manifesto #proposta-risultato { padding: 23px 7% 16px; }
+    #proposta-risultato #proposta-immagine { max-width: 325px; }
+    #proposta-form .input-caption { font-size: .88rem; }
+    .take-part #bacheca { row-gap: 1.25em; }
+    .take-part #bacheca .display { margin-bottom: 0; }
+    #bacheca .board-stories { grid-template-columns: minmax(0,1fr); row-gap: 1.6em; }
+    #bacheca .board-stories img { aspect-ratio: 1.9; margin-bottom: 1.12em; }
+    #bacheca .board-stories article h3 { font-size: clamp(25px,5vw,30px); }
+    #bacheca .board-stories article+article { padding-top: 1.45em; border-top: var(--civic-rule); }
+    #bacheca .board-compose { padding: 28px 5%; margin-inline: calc(-50% / 9); }
+    #bacheca .board-intro .actions { gap: .46em 1.15em; }
+    .take-part .counter .estimate .total { font-size: clamp(38px,10vw,62px); }
+    .take-part .parliament div { grid-template-columns: 1fr; }
+    .take-part .answers h2 { margin-bottom: .2em; }
+    .take-part .sources { gap: 18px; }
+    .contact-page > header { padding: 28px 5%; margin-inline: calc(-50% / 9); }
+    .contact-page > header h1 { grid-column: 1/-1; margin-block: .3em .22em; font-size: clamp(40px,10vw,64px); text-wrap: pretty; }
+    .contact-page > header .pd-lead { grid-column: 1/-1; }
+    .contact-page > header::before, .contact-page > header::after { border-inline-width: 30vw; }
+    .contact-page > header .rubric { align-self: center; }
+    .contact-page .postal-mark { grid-row: 1; display: block; font-size: .67rem; padding: 5px; }
+    .postal-mark span { display: none; }
+    .contact-page .postal-mark img { display: block; width: 2.7em; }
+    .contact-page .actions { gap: .6em 1.3em; }
+    .informativa > header { grid-template-columns: minmax(0,1fr); gap: 14px; padding-block: 32px; }
+    .informativa > header button { justify-self: start; }
+    .informativa h1 { font-size: clamp(39px,11.1vw,67px); margin-block: .12em -.07em; }
+    .informativa .notice-grid { margin-top: 27px; }
+    .notice-contents ul { margin-top: .72em; font-size: .95rem; }
+    .notice-text section { margin-top: 2em; padding-top: 2em; }
+    .informativa h2 { font-size: clamp(29px,7.8vw,39px); }
+    .guide .cover-grid { grid-template-columns: minmax(0,1fr); gap: 26px; padding-block: 32px; }
+    .guide .cover-title { font-size: clamp(70px,16vw,90px); }
+    .guide .guide-layout { display: block; padding-top: 32px; }
+    .guide .guide-index { position: static; border: 0; padding: 0 0 31px; }
+    .guide .guide-index ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 5%; }
+    .guide .guide-index li { border: none; border-bottom: var(--civic-rule); }
+    .guide .guide-lockup { font-size: clamp(24px,6.7vw,38px); }
+    .guide .identity-proof { min-height: 145px; aspect-ratio: 2.45; }
+    .guide .chapter-title { font-size: clamp(34px,9vw,48px); }
+    .guide .component-actions { grid-template-columns: minmax(0,1fr); }
+    .guide .palette { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .guide .guide-chapters .spec-label { margin-bottom: 14px; }
+    .guide .art-specimen figcaption { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 400px) {
+    .public-invitation .actions { gap: 4px 14px; }
+    .public-invitation .actions .pd-link { font-size: .91rem; }
+    .take-part .public-invitation .actions .pd-button { padding-inline: .72em; }
+    #proposta-form .rule-label { margin-bottom: 5px; }
+    #bacheca .entry-actions { column-gap: .95em; }
+    .notice-contents ul { font-size: .91rem; }
+    .guide .flag-spec li { font-size: .78rem; }
+    .guide .contrast-row { font-size: .87rem; gap: 8px; }
+  }
+}
+@media print {
+  .take-part #manifesto, .take-part #bacheca, .take-part .participate-head,
+  .guide .guide-index, .informativa .notice-contents, .contact-page .postal-mark { display: none; }
+}

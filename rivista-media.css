@@ -1,0 +1,620 @@
+/* Redazione e videoteca. Le copertine rimangono locali fino al clic su Riproduci. */
+.rivista main.frame {
+  width: var(--measure);
+  margin-inline: auto;
+  color: var(--ink);
+  --rule: #aeb9ae;
+  --ochre: #ffdd88;
+  --muted: #435b51;
+  --section-gap: clamp(36px, 4.2vw, 72px);
+}
+.rivista main.frame :is(h1,h2,h3) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.rivista .viewing h2, .rivista .collection h2 {
+  font: 660 clamp(36px,3.6vw,55px)/1.05 var(--nr);
+  letter-spacing: -.041em;
+  color: var(--ink);
+  text-transform: none;
+}
+.rivista .collection header p { font: 500 clamp(16px,1.22vw,19px)/1.5 var(--dm); }
+.rivista .rubric, .rivista .reel .rubric {
+  font: 790 clamp(12px,.94vw,15px)/1.4 var(--dm);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.rivista .still, .rivista .runtime { border-radius: 0; }
+.rivista .still-play { background: var(--forest); }
+.rivista .movie .play {
+  background: var(--red);
+  color: white;
+  border: 0;
+  width: clamp(51px,4.8vw,74px);
+}
+.rivista .play span { border-left-width: 1.08em; border-block-width: .72em; }
+.rivista .movie .play:hover { color: var(--ink); background: var(--ochre); }
+.rivista .player figcaption { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.rivista .player figcaption > span { overflow-wrap: anywhere; }
+.rivista .viewing details { border-color: var(--rule); }
+.rivista .viewing summary { font: 720 clamp(18px,1.4vw,22px)/1.35 var(--dm); padding-block: 1.1em; }
+.rivista .viewing summary::marker { color: var(--red); }
+.rivista .viewing details :is(p,ul) { max-width: 72ch; font-size: clamp(16px,1.2vw,19px); line-height: 1.6; }
+.rivista .viewing details[open] { padding-bottom: 12px; }
+.rivista .viewing details a { text-decoration-thickness: 1px; }
+.rivista .viewing a:hover:not(.pd-button,.play), .rivista .issue-brief a:hover { color: var(--red); }
+
+/* Il notiziario. La data resta distinta dalla durata anche nelle edizioni di archivio. */
+.rivista .viewing:has(.bulletin) { padding-block: clamp(24px,2.75vw,45px) var(--section-gap); }
+.rivista .edition-head {
+  display: flex;
+  align-items: center;
+  gap: 10px 2vw;
+  border-top: 1px solid;
+  border-bottom: 3px double;
+  color: var(--ink);
+  padding-block: clamp(20px,1.6vw,30px) clamp(12px,1.1vw,20px);
+  margin-bottom: clamp(24px,2.5vw,37px);
+}
+.rivista .viewing .edition-head h1 {
+  font: 720 clamp(52px,6.4vw,96px)/1 var(--nr);
+  letter-spacing: -.056em;
+  color: inherit;
+  text-transform: none;
+}
+.rivista .viewing .edition-head .rubric {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35em;
+  color: var(--ink);
+  font: 900 clamp(30px,3.25vw,49px)/1.05 var(--poster);
+  letter-spacing: .012em;
+  padding-bottom: .19em;
+}
+.rivista .edition-head time { color: var(--red); }
+.rivista .bulletin {
+  grid-template-columns: minmax(0,1.55fr) minmax(0,1fr);
+  column-gap: clamp(30px,3.6vw,62px);
+  align-items: start;
+}
+.rivista .bulletin .play { left: 75%; }
+.rivista .chapters { align-self: start; grid-template-rows: none; padding: 0; }
+.rivista .chapters a {
+  grid-template-columns: 1fr min(25%,126px);
+  column-gap: 5%;
+  padding-block: clamp(14px,1.35vw,22px);
+  border-bottom-color: var(--rule);
+}
+.rivista .chapters a:first-child { padding-top: 0; }
+.rivista .chapters a:last-child { border: 0; padding-bottom: 0; }
+.rivista .chapters img { grid-column: 2; grid-row: 1; aspect-ratio: 1.45; }
+.rivista .chapters a > span { grid-column: 1; grid-row: 1; }
+.rivista .chapters strong {
+  font: 640 clamp(19px,1.65vw,26px)/1.3 var(--nr);
+  color: inherit;
+  text-wrap: pretty;
+  margin-top: .3em;
+}
+.rivista .chapters .rubric { color: var(--red); }
+.rivista .chapters a[aria-current] {
+  color: var(--ink);
+  background: #fff2cb;
+  box-shadow: none;
+  padding: 14px;
+}
+.rivista .news-actions {
+  margin-top: 21px;
+  padding-block: 14px;
+  gap: 0 2.8em;
+  border-block: 1px solid var(--rule);
+}
+.rivista .news-actions .share { margin-right: auto; color: var(--red); }
+.rivista .news-actions :is(.pd-link,.copy-status) { font-size: clamp(15px,1.18vw,18px); }
+.rivista .news-sources { padding-block: var(--section-gap) 0; margin: 0; border: none; }
+.rivista .news-sources-grid { display: block; counter-reset: notizia; }
+.rivista .news-sources article {
+  counter-increment: notizia;
+  display: grid;
+  grid-template-columns: 8% 29% minmax(0,1fr);
+  gap: 0 4%;
+  align-items: start;
+  padding-block: clamp(24px,2.8vw,46px);
+  border-color: var(--rule);
+}
+.rivista .news-sources article::before {
+  content: counter(notizia, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font: 900 clamp(48px,5.2vw,84px)/.96 var(--poster);
+  letter-spacing: .01em;
+  color: var(--red);
+}
+.rivista .news-sources h3 {
+  margin: 0;
+  grid-row: 1 / span 2;
+  font: 650 clamp(25px,2.14vw,35px)/1.14 var(--nr);
+}
+.rivista .news-sources article > p {
+  grid-column: 3;
+  text-wrap: pretty;
+  font-size: clamp(16px,1.22vw,19px);
+  line-height: 1.56;
+  overflow-wrap: anywhere;
+}
+.rivista .news-sources article > p.news-links { font-size: clamp(15px,1.06vw,17px); }
+.rivista .news-links a { text-decoration-thickness: 1px; }
+.rivista .archive { gap: 0 24px; border: none; margin-top: 6px; }
+.rivista .archive h2 { font-size: clamp(29px,2.5vw,36px); margin-right: auto; }
+
+/* Racconti illustrati. Il fotogramma, il titolo e il rimando al tema formano un unico campo scuro. */
+.rivista .viewing:has(.episode) { padding-top: 0; }
+.rivista .back-reels { padding: 12px 0; border: 0; margin: 0; color: var(--ink); }
+.rivista .back-reels > span { display: inline-flex; align-items: baseline; gap: .38em; font-size: .94rem; }
+.rivista .back-reels b { font-weight: 820; color: var(--red); }
+.rivista .film-layout {
+  grid-template-columns: minmax(0,37fr) minmax(0,58fr);
+  grid-template-areas: "title screen" "copy screen";
+  grid-template-rows: auto auto;
+  gap: 0 5%;
+  color: var(--ink);
+}
+.rivista .film-layout .film-heading { padding: 0; }
+.rivista .film-layout .film-heading h1 {
+  font: 670 clamp(50px,5vw,74px)/1.01 var(--nr);
+  color: inherit;
+  text-transform: none;
+  letter-spacing: -.046em;
+  margin: .31em 0 .24em;
+}
+.rivista .film-layout .question {
+  font: 680 clamp(20px,1.52vw,26px)/1.32 var(--dm);
+  text-wrap: pretty;
+  color: var(--red);
+  letter-spacing: -.028em;
+}
+.rivista .film-layout .player { align-self: center; }
+.rivista .film-layout .film-intro { margin-top: 16px; }
+.rivista .film-intro > p { font-size: clamp(17px,1.29vw,21px); line-height: 1.5; text-wrap: pretty; }
+.rivista .film-layout .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 25px; }
+.rivista .film-intro .pd-button { gap: .85em; line-height: 1.36; text-wrap: pretty; }
+.rivista .film-layout.episode {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-gap);
+  color: var(--paper);
+  background-color: var(--forest);
+  margin-bottom: 0;
+}
+.rivista .episode::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--forest);
+  box-shadow: 0 0 0 100vmax var(--forest);
+  clip-path: inset(0 -100vmax);
+}
+.rivista .episode .film-heading :is(.question,.rubric) { color: var(--ochre); }
+.rivista .episode :is(figcaption, .story-rule, .player a:not(.play)) { color: var(--paper); }
+.rivista .episode .pd-button { background: var(--ochre); color: var(--ink); }
+.rivista .episode .pd-button:hover { background: var(--paper); }
+.rivista .episode a:hover:not(.pd-button,.play) { color: var(--ochre); }
+.rivista .episode a:focus-visible { outline-color: var(--ochre); }
+.rivista .episode + details { border-top: none; }
+.rivista .adjacent { gap: 26px 7%; margin-block: 16px 4px; }
+.rivista .adjacent strong, .rivista .episode-promo strong {
+  font: 650 clamp(24px,2vw,32px)/1.14 var(--nr);
+  letter-spacing: -.029em;
+}
+
+/* Il film delle origini si legge come un’inchiesta. */
+.rivista .film-layout:not(.episode) {
+  grid-template-areas: "title title" "screen copy";
+  grid-template-columns: minmax(0,60fr) minmax(0,35fr);
+  grid-template-rows: auto auto;
+}
+.rivista .film-layout:not(.episode) .film-heading { margin: 0 0 clamp(24px,2.6vw,42px); }
+@media (min-width: 901px) {
+  .rivista .film-layout:not(.episode) .film-heading h1 { margin-inline-end: .2em; }
+}
+.rivista .film-layout:not(.episode) .film-heading h1,
+.rivista .film-layout:not(.episode) .question {
+  display: inline;
+  font: 670 clamp(42px,4.2vw,68px)/1.02 var(--nr);
+  letter-spacing: -.047em;
+}
+.rivista .film-layout:not(.episode) .rubric { margin-bottom: 20px; }
+.rivista .film-layout:not(.episode) .film-intro { margin-top: 0; }
+.rivista .film-layout:not(.episode) .film-intro > p { font: 520 clamp(22px,2vw,33px)/1.32 var(--nr); }
+.rivista .film-note { font-size: .94rem; margin-top: 12px; }
+/* I filetti si estendono oltre il margine del testo. */
+.rivista .viewing .evidence, .rivista .issue-brief + .issue-brief {
+  --sbordo: clamp(9px,1.2vw,18px);
+  margin-inline: calc(-1 * var(--sbordo));
+  padding-inline: var(--sbordo);
+  max-width: none;
+  border-top-width: 2px;
+}
+.rivista .viewing .evidence { padding-block: var(--section-gap); }
+.rivista .viewing .evidence h2 {
+  color: var(--red);
+  font: 900 clamp(43px,5.4vw,84px)/1.05 var(--poster);
+  letter-spacing: .005em;
+  margin-bottom: 12px;
+}
+.rivista .viewing .evidence .proof-label { color: var(--ink); }
+.rivista .evidence .actions { display: flex; flex-wrap: wrap; column-gap: 24px; }
+
+/* Videoteca. Il primo racconto è una locandina, gli altri formano un indice illustrato. */
+.rivista .catalog-head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(320px,38%);
+  column-gap: 4%;
+  row-gap: 20px;
+}
+.rivista .catalog-head h1, .rivista .dossiers-intro h1 {
+  font: 700 clamp(66px,8vw,128px)/1 var(--nr);
+  letter-spacing: -.056em;
+  text-transform: none;
+  color: var(--ink);
+}
+.rivista .catalog-head h1 > span { margin-inline-start: .065em; }
+.rivista .catalog-head nav {
+  gap: 0 clamp(19px,3vw,46px);
+  padding-block: 10px;
+  color: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--forest);
+  clip-path: inset(0 -100vmax);
+  background: var(--forest);
+}
+.rivista .catalog-head nav a {
+  color: var(--paper);
+  font-size: clamp(16px,1.22vw,19px);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rivista .catalog-head nav a::after { content: "↓"; color: var(--ochre); margin-left: .65em; }
+.rivista .catalog-head nav a:hover { color: var(--ochre); }
+.rivista .catalog-head nav a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.rivista .find-video input {
+  border: none;
+  border-bottom: 2px solid var(--ink);
+  padding-inline: 36px 4px;
+  font-size: clamp(16px,1.3vw,21px);
+  border-radius: 0;
+}
+.rivista .find-video::before { left: 2px; }
+.rivista .find-video::after { left: 17px; }
+.rivista #date-ricerca { margin: 8px 0 0; font-size: .91rem; line-height: 1.46; }
+.rivista .library .collection:first-of-type { border-top: 0; margin-top: 0; }
+.rivista .library .collection { padding-block: clamp(30px,3.4vw,56px) var(--section-gap); }
+.rivista .library .collection header { margin-bottom: clamp(24px,2.1vw,38px); }
+.rivista .reel h3 {
+  font: 660 clamp(26px,2.1vw,33px)/1.1 var(--nr);
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.rivista .reel p { font: 460 clamp(16px,1.14vw,18px)/1.5 var(--dm); }
+.rivista .reel .reel-release { color: var(--muted); font-size: .88rem; font-weight: 580; margin-bottom: 9px; }
+.rivista .reel .rubric { color: var(--red); }
+.rivista .still img { transform: none; }
+.rivista .library .editions { row-gap: 0; column-gap: 4.5%; }
+.rivista .editions > li { border-top: 1px solid var(--rule); padding-block: 24px; }
+.rivista .editions > li a { grid-template-columns: minmax(0,36%) minmax(0,1fr); align-items: start; }
+.rivista .editions .still, .rivista .shorts .still { box-shadow: none; }
+.rivista .editions .still-play { width: 29px; font-size: .9rem; left: 6px; bottom: 6px; }
+.rivista .editions .runtime { right: 6px; bottom: 6px; }
+.rivista .editions h3 { font-size: clamp(23px,1.75vw,29px); }
+.rivista .shorts .short-item h3 { font-size: clamp(22px,1.7vw,28px); line-height: 1.15; }
+.rivista .short-links a { font-size: .92rem; }
+.rivista .short-head button { font: 500 2rem/1 var(--dm); }
+.rivista .short-item .reel-reference { font-size: .87rem; }
+.rivista .collection .short-grid { row-gap: 36px; }
+.rivista .collection .short-item .short-links { margin-top: 10px; }
+.rivista .library .film-grid { column-gap: 3.8%; }
+@media (min-width: 1001px) {
+  .rivista .film-grid:not(:has([hidden])) {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    align-items: start;
+    gap: clamp(25px,2.5vw,38px) 3%;
+  }
+  .rivista .film-grid:not(:has([hidden])) > li { grid-column: span 2; }
+  .rivista .film-grid:not(:has([hidden])) > :first-child { grid-column: 1 / span 3; grid-row: 1 / span 2; }
+  .rivista .film-grid:not(:has([hidden])) > :first-child .rubric { margin-block: 20px 11px; }
+  .rivista .film-grid:not(:has([hidden])) > :first-child h3 {
+    font-size: clamp(46px,4.1vw,66px);
+    line-height: 1;
+  }
+  .rivista .film-grid:not(:has([hidden])) > :first-child p {
+    max-width: 52ch;
+    font-size: clamp(18px,1.35vw,22px);
+  }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) {
+    grid-column: 4 / span 3;
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+  }
+  .rivista .film-grid:not(:has([hidden])) > :nth-child(2) { padding-top: 0; border: none; }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) > a {
+    display: grid;
+    grid-template-columns: 33% minmax(0,1fr);
+    align-items: start;
+    column-gap: 4%;
+  }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) .still { grid-row: 1 / span 3; }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) .still-play {
+    left: 5px;
+    bottom: 5px;
+    width: 27px;
+    font-size: .86rem;
+  }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) .runtime { right: 5px; bottom: 5px; }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) .rubric { margin: 0 0 8px; }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) p { font-size: .96rem; }
+  .rivista .film-grid:not(:has([hidden])) > :is(:nth-child(2),:nth-child(3)) .reel-release { margin-bottom: 4px; }
+  .rivista .viewing .collection .short-item h3 { font-size: clamp(20px,1.55vw,25px); }
+  .rivista .viewing .collection .short-item p { font-size: .93rem; }
+}
+
+
+/* Racconti. Le vignette riprendono i tre luoghi del racconto, tra la scuola e la chiusura del bar. */
+.rivista .dossiers-intro {
+  display: grid;
+  grid-template-columns: minmax(0,46fr) minmax(0,49fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "rubric pictures" "title pictures" "summary pictures";
+  align-items: center;
+  gap: 0 5%;
+  padding-block: var(--section-gap);
+  border-width: 2px;
+}
+.rivista .dossiers-intro .rubric { grid-area: rubric; align-self: end; }
+.rivista .dossiers-intro h1 { grid-area: title; margin: .16em 0 .09em; }
+.rivista .dossiers-intro p:last-child {
+  grid-area: summary;
+  align-self: start;
+  font-size: clamp(17px,1.4vw,22px);
+  text-wrap: pretty;
+  line-height: 1.5;
+}
+.rivista .racconti-strip {
+  grid-area: pictures;
+  contain: size;
+  display: grid;
+  grid-template-columns: minmax(0,1.18fr) minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-rows: minmax(0,1fr);
+  align-self: stretch;
+  align-items: center;
+  gap: .5vw;
+  min-height: min(24vw,360px);
+}
+.rivista .racconti-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 67% 50%;
+}
+.rivista .racconti-strip img:nth-child(2) { object-position: 91% 50%; }
+.rivista .racconti-strip img:last-child { object-position: 84% 50%; }
+.rivista .dossiers-layout {
+  max-width: none;
+  grid-template-columns: minmax(190px,22%) minmax(0,1fr);
+  column-gap: 8%;
+  padding-block: var(--section-gap);
+}
+.rivista .side-index a {
+  display: flex;
+  align-items: baseline;
+  gap: .75em;
+  padding-block: 14px;
+  color: var(--ink);
+  font-size: clamp(15px,1.13vw,18px);
+  line-height: 1.35;
+}
+.rivista .side-index ul, .rivista .dossiers-body { counter-reset: tema; }
+.rivista .side-index li, .rivista .issue-brief { counter-increment: tema; }
+.rivista .side-index li a::before, .rivista .issue-brief > .rubric::before, .rivista .issue-brief > header > .rubric::before {
+  content: counter(tema, decimal-leading-zero);
+  color: var(--red);
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+.rivista .issue-brief > .rubric::before, .rivista .issue-brief > header > .rubric::before {
+  border-right: 1px solid;
+  padding-right: 1em;
+  margin-right: 1em;
+}
+.rivista .side-index :is(li,li:last-child) { border-color: var(--rule); }
+.rivista .side-index a:hover { color: var(--red); }
+.rivista .issue-brief { max-width: 100%; }
+.rivista .issue-brief + .issue-brief { padding-top: var(--section-gap); margin-top: var(--section-gap); }
+.rivista .issue-brief h2 {
+  margin: .23em 0 .35em;
+  font: 660 clamp(39px,4.1vw,65px)/1.05 var(--nr);
+  letter-spacing: -.043em;
+  text-transform: none;
+  color: var(--ink);
+}
+.rivista .issue-brief h3 { font: 640 clamp(27px,2.15vw,35px)/1.15 var(--nr); letter-spacing: -.03em; }
+.rivista .issue-brief :is(p:not(.rubric),li) { font-size: clamp(17px,1.32vw,20px); line-height: 1.57; max-width: 70ch; text-wrap: pretty; }
+.rivista .issue-brief :is(p,li) a { overflow-wrap: anywhere; }
+.rivista .issue-brief code { overflow-wrap: anywhere; }
+.rivista .issue-brief a.episode-promo {
+  grid-template-columns: minmax(0,45%) minmax(0,1fr);
+  padding: 0;
+  margin-block: 29px 16px;
+  gap: 5%;
+  border: none;
+  text-decoration: none;
+}
+.rivista .episode-promo .still-play { width: 40px; bottom: 10px; left: 10px; }
+.rivista .episode-promo strong { font-size: clamp(29px,2.8vw,42px); margin-block: .3em .22em; }
+.rivista .episode-promo .prompt { line-height: 1.45; font-size: clamp(16px,1.17vw,19px); }
+.rivista .issue-brief .story-rule { font-size: clamp(16px,1.2vw,20px); color: var(--red); }
+.rivista .issue-brief .story-rule:hover { color: var(--ink); }
+.rivista .worksheet { background-color: #fff1c8; padding: clamp(20px,2.4vw,38px); }
+.rivista .worksheet h3 { margin-top: 0; }
+
+/* Ridistribuzione delle copertine e dei testi per tablet e telefono. */
+@media (max-width: 1120px) {
+  .rivista .film-layout.episode { grid-template-columns: minmax(0,41fr) minmax(0,54fr); }
+  .rivista .film-layout .film-heading h1 { font-size: clamp(46px,5.3vw,62px); }
+  .rivista .film-layout .question { font-size: 19px; }
+  .rivista .film-layout .film-intro > p { font-size: 17px; }
+  .rivista .film-layout .actions { margin-top: 19px; gap: 5px 12px; }
+  .rivista .film-layout .pd-button { padding-inline: 14px; }
+  .rivista .bulletin { grid-template-columns: minmax(0,1.42fr) minmax(0,1fr); }
+  .rivista .chapters a { grid-template-columns: 1fr 24%; }
+  .rivista .chapters strong { font-size: 18px; }
+  .rivista .news-actions { column-gap: 1.3em; }
+  .rivista .library .editions { grid-template-columns: 1fr; }
+  .rivista .editions > li a { grid-template-columns: minmax(0,24%) minmax(0,1fr); }
+  .rivista .dossiers-layout { column-gap: 5%; }
+}
+@media (max-width: 1000px) {
+  .rivista .library .film-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .rivista .chapters { gap: 0; }
+  .rivista .bulletin { grid-template-columns: minmax(0,1fr); }
+  .rivista .bulletin .player { align-self: start; }
+  .rivista .chapters a {
+    grid-template-columns: 1fr min(25%,122px);
+    padding-block: 16px;
+    column-gap: 20px;
+  }
+  .rivista .chapters strong { font-size: clamp(21px,2.95vw,27px); }
+  .rivista .chapters img { aspect-ratio: 1.69; }
+  .rivista .news-sources article { grid-template-columns: 9% minmax(0,1fr); }
+  .rivista .news-sources article > p { grid-column: 2; }
+  .rivista .news-sources h3 { grid-row: auto; margin-bottom: .4em; }
+  .rivista .news-sources article::before { grid-row: 1 / span 3; font-size: 44px; }
+  .rivista .library .short-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .rivista .film-layout.episode, .rivista .film-layout:not(.episode) {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "title" "screen" "copy";
+    grid-template-rows: auto auto auto;
+    gap: 22px;
+  }
+  .rivista .film-layout .film-heading h1 { font-size: clamp(44px,7.6vw,70px); }
+  .rivista .film-layout .question { font-size: clamp(19px,3vw,25px); }
+  .rivista .film-layout .film-heading { max-width: 100%; }
+  .rivista .film-layout .film-intro { margin-top: 0; max-width: 63ch; }
+  .rivista .film-layout .actions { gap: 7px 22px; }
+  .rivista .film-layout:not(.episode) .film-heading { margin-bottom: 0; }
+  .rivista .film-layout:not(.episode) :is(.film-heading h1,.question) {
+    display: block;
+    font-size: clamp(36px,6.4vw,61px);
+    margin: 0;
+  }
+  .rivista .film-layout:not(.episode) .film-intro > p { font-size: clamp(22px,3.5vw,30px); }
+  .rivista .dossiers-layout { grid-template-columns: minmax(0,1fr); }
+  .rivista .dossiers-intro {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "rubric" "title" "summary" "pictures";
+    grid-template-rows: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .rivista .dossiers-intro h1 { margin-top: 15px; }
+  .rivista .dossiers-intro p:last-child { max-width: 100%; }
+  .rivista .racconti-strip {
+    height: 34vw;
+    margin-top: 22px;
+    gap: 5px;
+  }
+  .rivista .side-index { position: static; }
+  .rivista .side-index ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6%; }
+  .rivista .side-index li, .rivista .side-index li:last-child { border: 0; border-top: 1px solid var(--rule); }
+  .rivista .side-index a { min-height: 44px; padding-block: 11px; text-decoration: none; }
+  .rivista .issue-brief .back-index { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; margin-top: 11px; }
+  .rivista .issue-brief h2 { font-size: clamp(34px,6vw,49px); }
+}
+@media (max-width: 750px) {
+  .rivista .catalog-head { grid-template-columns: minmax(0,1fr); row-gap: 15px; }
+  .rivista .catalog-head nav { grid-row: 3; justify-content: flex-start; gap: 2px 5vw; }
+  .rivista .catalog-head nav a { min-height: 44px; font-size: .94rem; }
+  .rivista .catalog-head h1 { font-size: clamp(54px,12vw,82px); }
+  .rivista .find-video { grid-area: 2 / 1; }
+  .rivista .find-video input { padding-right: 0; }
+  .rivista #date-ricerca { margin: 9px 0; font-size: 14px; }
+  .rivista .viewing .edition-head h1 { font-size: clamp(43px,10vw,67px); }
+  .rivista .viewing .edition-head .rubric { font-size: clamp(23px,5.4vw,35px); margin-top: 0; }
+  .rivista .edition-head { gap: 5px 20px; }
+  .rivista .news-sources article { grid-template-columns: minmax(0,1fr); }
+  .rivista .news-sources article > p { grid-column: 1; }
+  .rivista .news-sources article::before {
+    grid-row: auto;
+    font-size: 34px;
+    margin-bottom: .38em;
+  }
+  .rivista .news-actions { padding-block: 9px; align-items: stretch; }
+  .rivista .news-actions :is(.pd-link,.copy-status) { min-height: 44px; }
+  .rivista .archive { gap: 3px 22px; }
+  .rivista .archive h2 { width: 100%; }
+  .rivista .archive a { min-height: 44px; }
+  .rivista .editions > li a { grid-template-columns: minmax(0,31%) minmax(0,1fr); }
+  .rivista .collection .short-grid { row-gap: 24px; }
+  .rivista .library .short-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .rivista .viewing .short-grid:has(> :nth-child(3):last-child),
+  .rivista .viewing .short-grid { grid-template-columns: minmax(0,1fr); }
+  .rivista .viewing .short-item > .open-short {
+    display: grid;
+    grid-template-columns: min(27%,103px) minmax(0,1fr);
+    column-gap: 17px;
+  }
+  .rivista .viewing .open-short .still { grid-row: 1 / span 2; }
+  .rivista .viewing .open-short .reel-release { align-self: end; }
+  .rivista .viewing .open-short h3 { align-self: start; }
+  .rivista .player figcaption { padding-top: .45rem; justify-content: flex-start; column-gap: 20px; font-size: .875rem; }
+  .rivista .player figcaption > span { flex-basis: 100%; }
+  .rivista .film-layout { gap: 22px; }
+  .rivista .viewing .evidence h2 { font-size: clamp(39px,10vw,62px); }
+  .rivista .film-intro .pd-button { text-align: left; }
+  .rivista .film-layout .pd-link { min-height: 44px; }
+  .rivista .film-layout.episode { padding-block: 29px; }
+  .rivista .back-reels { row-gap: 4px; }
+}
+@media (max-width: 590px) {
+  .rivista .library .film-grid, .rivista .library .short-grid { grid-template-columns: minmax(0,1fr); }
+  .rivista .catalog-head nav { display: grid; grid-template-columns: auto auto; gap: 0 9vw; }
+  .rivista .catalog-head nav a { font-size: clamp(14px,3.8vw,17px); }
+  .rivista .catalog-head nav a::after { margin-left: .38em; }
+  .rivista .reel h3 { font-size: 30px; }
+  .rivista .library .editions > li a { grid-template-columns: minmax(0,36%) minmax(0,1fr); }
+  .rivista .editions .still { align-self: center; }
+  .rivista .library .editions h3 { font-size: clamp(20px,5.4vw,25px); }
+  .rivista .editions .still-play { width: 23px; font-size: .77rem; left: 4px; bottom: 4px; }
+  .rivista .editions .runtime { font-size: .75rem; right: 4px; bottom: 4px; }
+  .rivista .collection .short-links { margin: 0; }
+  .rivista .short-item .reel-release { margin-top: 0; }
+  .rivista .news-actions { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7%; }
+  .rivista .news-actions .share { margin: 0; }
+  .rivista .news-actions :is(.pd-link,.copy-status) { font-size: 15px; }
+  .rivista .news-actions .copy-status { grid-column: 1 / -1; }
+  .rivista .chapters a { column-gap: .85em; }
+  .rivista .chapters img { aspect-ratio: 1.2; }
+  .rivista .chapters strong { font-size: clamp(19px,4.7vw,24px); }
+  .rivista .dossiers-intro h1 { font-size: clamp(56px,15.7vw,76px); }
+  .rivista .racconti-strip { height: 46vw; gap: 4px; }
+  .rivista .side-index ul { column-gap: 5%; }
+  .rivista .side-index a { gap: .52em; padding-block: 11px; font-size: clamp(14px,3.8vw,17px); }
+  .rivista .issue-brief a.episode-promo { grid-template-columns: minmax(0,1fr); row-gap: 15px; }
+  .rivista .episode-promo .rubric { margin-top: 0; }
+  .rivista .episode-promo strong { margin: .24em 0 .13em; }
+  .rivista .dossiers-layout { row-gap: 38px; padding-top: 25px; }
+  .rivista .back-reels > span { font-size: .83rem; }
+  .rivista .adjacent { margin-block: 0; }
+}
+@media (max-width: 375px) {
+  .rivista .back-reels { gap: 0 .5em; }
+  .rivista .back-reels > span, .rivista .back-reels .pd-link { font-size: .78rem; }
+  .rivista .catalog-head nav { column-gap: 4vw; }
+  .rivista .catalog-head nav a { font-size: 14px; }
+  .rivista .side-index ul { grid-template-columns: minmax(0,1fr); }
+  .rivista .side-index a { gap: 1em; }
+  .rivista .film-layout .film-heading h1 { font-size: 39px; }
+}

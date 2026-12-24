@@ -89,7 +89,7 @@ html:has(.short-view[open]) { overflow:hidden; }
 .proposal-short .runtime { right:6px; bottom:6px; }
 .proposal-short .short-origin { align-self:end; color:var(--pd-red); font-size:.78rem; font-weight:bold; }
 .proposal-short h3 { font:700 1.28rem/1.17 Georgia,serif; text-decoration:underline; text-underline-offset:.19em; }
-.short-head button { font:2rem/1 Arial,sans-serif; }
+.short-head button { font:2rem/1 var(--dm); }
 .short-view :focus-visible { outline:2px solid white; outline-offset:-2px; }
 .short-view .short-cc[aria-pressed=true] { background:var(--pd-paper); color:var(--pd-ink); }
 .short-screen video { display:block; margin-inline:auto; height:auto; width:100%; aspect-ratio:9/16; max-height:calc(94dvh - 130px); object-fit:contain; background:#000; }

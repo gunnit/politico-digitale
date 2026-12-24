@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="sistema.css?v=79b41079890b">
   <link rel="stylesheet" href="proposta.css?v=feac6d3c27c1">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
+  <link rel="stylesheet" href="rivista.css?v=67b44342eeb7">
+  <script src="rivista.js?v=c3f96a562249" defer></script>
+  <link rel="stylesheet" href="rivista-dossier.css?v=10396b81174c">
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -32,26 +35,27 @@
   <meta name="twitter:image:alt" content="Una poltrona collegata a una tastiera davanti a Palazzo Chigi.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://politicodigitale.eu/#movimento","name":"Politico Digitale","url":"https://politicodigitale.eu/","logo":"https://politicodigitale.eu/assets/marchio.svg","sameAs":["https://www.youtube.com/@TastoAllaProva","https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"],"description":"Progetto editoriale italiano che usa l’intelligenza artificiale per elaborare proposte politiche aperte alle verifiche e ai contributi dei cittadini."},{"@type":"WebSite","@id":"https://politicodigitale.eu/#sito","name":"Politico Digitale","url":"https://politicodigitale.eu/","publisher":{"@id":"https://politicodigitale.eu/#movimento"},"inLanguage":"it-IT"},{"@type":"WebPage","@id":"https://politicodigitale.eu/come-funzionerebbe#pagina","url":"https://politicodigitale.eu/come-funzionerebbe","name":"IA al governo, come funzionerebbe? | Archivio Politico Digitale","description":"Tre casi immaginari, un esempio di ricorso e le domande ancora aperte su chi programma l’IA, controlla il vice e può revocare il mandato.","inLanguage":"it-IT","isPartOf":{"@id":"https://politicodigitale.eu/#sito"},"author":{"@id":"https://politicodigitale.eu/#movimento"},"publisher":{"@id":"https://politicodigitale.eu/#movimento"},"image":"https://politicodigitale.eu/film/poltrona.webp","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Politico Digitale","item":"https://politicodigitale.eu/"},{"@type":"ListItem","position":2,"name":"Come funzionerebbe davvero","item":"https://politicodigitale.eu/come-funzionerebbe"}]}}]}</script>
 </head>
-<body class="proposal-page">
+<body data-pagina="come-funzionerebbe" class="rivista proposal-page">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="pd-masthead">
     <div class="pd-container pd-masthead-inner">
-      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico<br>Digitale</span></a>
-      <nav class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
+      <a class="pd-brand" href="/" aria-label="Politico Digitale, pagina iniziale"><img class="pd-brand-mark" src="assets/marchio.svg" width="40" height="40" alt=""><span>Politico Digitale</span></a>
+      <button type="button" id="menu-edizione" hidden aria-controls="sezioni" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav id="sezioni" class="pd-nav" aria-label="Navigazione principale"><a href="/notizie-2026-12-24">Notizie</a><a href="/temi">Racconti</a><a href="/asili-nido">La proposta</a><a href="/videoteca">Video</a><a href="/partecipa">Partecipa</a></nav>
     </div>
   </header>
   <main id="contenuto">
     <div class="pd-container">
       <header class="proposal-hero proposal-model">
+        <div class="atto-rimando"><a href="/proposta"><span aria-hidden="true">←</span> Archivio</a><p>IA al governo</p></div>
+        <h1 class="pd-display proposal-title">Come funzionerebbe <span>davvero</span></h1>
         <div class="proposal-opening">
-          <p class="pd-eyebrow proposal-eyebrow"><a href="/proposta"><span aria-hidden="true">←</span> Archivio</a> · IA al governo</p>
-          <h1 class="pd-display proposal-title">Come funzionerebbe davvero</h1>
           <p class="proposal-intro">Nella proposta originaria il fondatore immaginava un’IA alla guida dell’Italia, con lui come vice umano. Se l’IA decidesse di spendere di più per i nuovi asili e meno per gli orari prolungati, chi potrebbe farle cambiare idea?</p>
           <p class="proposal-opening-note">I tre casi e il percorso di ricorso che seguono sono esempi di fantasia. Per il progetto attuale, leggi <a href="/metodo">il metodo di Politico Digitale</a>.</p>
           <nav class="pd-actions proposal-actions" aria-label="In questa pagina">
-            <a class="pd-link" href="#esempi">Tre esempi</a>
-            <a class="pd-link" href="#ricorso">Se l’IA sbaglia</a>
-            <a class="pd-link" href="#controlli">Chi controlla</a>
+            <a class="pd-link" href="#esempi">Tre esempi <span aria-hidden="true">↓</span></a>
+            <a class="pd-link" href="#ricorso">Se l’IA sbaglia <span aria-hidden="true">↓</span></a>
+            <a class="pd-link" href="#controlli">Chi controlla <span aria-hidden="true">↓</span></a>
           </nav>
         </div>
         <figure class="proposal-figure">
@@ -114,7 +118,7 @@
     <div class="pd-container">
       <section class="proposal-sources" id="controlli" aria-labelledby="titolo-controlli">
         <div>
-          <h2 class="pd-display proposal-heading" id="titolo-controlli">Chi controlla<br> chi decide?</h2>
+          <h2 class="pd-display proposal-heading" id="titolo-controlli">Chi controlla chi decide?</h2>
           <p class="proposal-open-intro">Correggere una pratica può aiutare una famiglia. Cambiare la regola che ha prodotto l’errore riguarda tutte le altre. Queste sono ipotesi da discutere.</p>
           <a class="pd-link" href="/proposta#fonti-titolo">La proposta e le regole in vigore <span aria-hidden="true">→</span></a>
         </div>

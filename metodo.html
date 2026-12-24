@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="nazionale.css?v=8061dd996ae2">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
   <script src="nazionale.js?v=0efcf5081c41" defer></script>
+  <link rel="stylesheet" href="rivista.css?v=67b44342eeb7">
+  <script src="rivista.js?v=c3f96a562249" defer></script>
+  <link rel="stylesheet" href="rivista-dossier.css?v=10396b81174c">
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -32,7 +35,7 @@
   <meta name="twitter:image:alt" content="Una seggiolina rossa davanti a un orologio e ai portici di Bologna.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://politicodigitale.eu/#movimento","name":"Politico Digitale","url":"https://politicodigitale.eu/","logo":"https://politicodigitale.eu/assets/marchio.svg","sameAs":["https://www.youtube.com/@TastoAllaProva","https://primal.net/p/npub1vclml98lqpn8nue6rhnvr95d5ga47fwz52uzxzy2c097zljn8adsdxusat"],"description":"Progetto editoriale italiano che usa l’intelligenza artificiale per elaborare proposte politiche aperte alle verifiche e ai contributi dei cittadini."},{"@type":"WebSite","@id":"https://politicodigitale.eu/#sito","name":"Politico Digitale","url":"https://politicodigitale.eu/","publisher":{"@id":"https://politicodigitale.eu/#movimento"},"inLanguage":"it-IT"},{"@type":"WebPage","@id":"https://politicodigitale.eu/metodo#pagina","url":"https://politicodigitale.eu/metodo","name":"Chi siamo e come verifichiamo le proposte | Politico Digitale","description":"Come lavorano IA, redazione e lettori. Fonti, costi, revisione indipendente, segnalazioni e archivio delle prime proposte di Politico Digitale.","inLanguage":"it-IT","isPartOf":{"@id":"https://politicodigitale.eu/#sito"},"author":{"@id":"https://politicodigitale.eu/#movimento"},"publisher":{"@id":"https://politicodigitale.eu/#movimento"},"image":"https://politicodigitale.eu/assets/nidi-1474.webp","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Politico Digitale","item":"https://politicodigitale.eu/"},{"@type":"ListItem","position":2,"name":"Il metodo","item":"https://politicodigitale.eu/metodo"}]}}]}</script>
 </head>
-<body id="inizio">
+<body data-pagina="metodo" class="rivista" id="inizio">
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="top">
 <a class="brand" href="/" aria-label="Politico Digitale, prima pagina"><img src="assets/marchio.svg" width="40" height="40" alt="">Politico Digitale</a>
@@ -42,10 +45,17 @@
 </header>
 <div id="contenuto" tabindex="-1">
 <main class="longform" id="metodo">
-<header class="intro-page"><div><p class="category">Chi siamo</p>
-<h1>La politica si può <em>riscrivere.</em></h1>
-<p>Chi organizza i turni di un nido sa quanto costa tenerlo aperto mezz’ora in più. Chi corre a prendere sua figlia sa quale mezz’ora serve. Per scrivere una proposta servono entrambi.</p></div>
-<figure><img width="1474" height="1067" src="assets/nidi-850.webp" srcset="assets/nidi-480.webp 480w, assets/nidi-850.webp 850w, assets/nidi-1474.webp 1474w" sizes="(max-width:750px) 70vw, 36vw" alt="Una seggiolina rossa davanti a un orologio e ai portici di Bologna."><figcaption>Il caso di Bologna · Illustrazione con IA</figcaption></figure></header>
+<header class="intro-page met-apertura">
+<div class="met-indice">
+  <p class="category">Chi siamo</p>
+  <div><a href="#verifica">Il metodo</a><a href="#indipendenza">Indipendenza</a><a href="#origini">Le origini</a></div>
+</div>
+<h1>La politica si può <span>riscrivere.</span></h1>
+<div class="met-scena">
+<p>Chi organizza i turni di un nido sa quanto costa tenerlo aperto mezz’ora in più. Chi corre a prendere sua figlia sa quale mezz’ora serve. <strong>Per scrivere una proposta servono entrambi.</strong></p>
+<figure><img width="1474" height="1067" src="assets/nidi-850.webp" srcset="assets/nidi-480.webp 480w, assets/nidi-850.webp 850w, assets/nidi-1474.webp 1474w" sizes="(max-width:750px) 70vw, 36vw" alt="Una seggiolina rossa davanti a un orologio e ai portici di Bologna."><figcaption>Il caso di Bologna · Illustrazione con IA</figcaption></figure>
+</div>
+</header>
 <div class="columns">
   <aside><h2>Politico Digitale</h2>
     <p>È un progetto editoriale italiano. La redazione cura il notiziario, confronta le fonti e raccoglie obiezioni e proposte.</p>
@@ -57,13 +67,15 @@
     <section id="verifica">
       <p class="category">Il metodo</p>
       <h2>Chi scrive, chi verifica, chi decide?</h2>
-      <ol class="steps">
+      <ol class="steps" role="list">
         <li><h3>L’IA scrive la prima bozza</h3><p>Parte da una difficoltà concreta. Studia cosa hanno provato altri Paesi, confronta i risultati e propone una soluzione per l’Italia. Esplicita il costo, chi potrebbe finanziarlo e quali vincoli restano da verificare.</p></li>
         <li><h3>La redazione controlla le fonti e rifà i conti</h3><p>Facciamo vedere quali numeri vengono da documenti pubblici e quali sono ipotesi. Per la revisione cerchiamo due competenze distinte, una sul servizio e una sul bilancio. Indichiamo chi ha verificato cosa e rendiamo visibili eventuali pareri discordanti.</p></li>
         <li><h3>Chi vive il problema propone modifiche</h3><p>Puoi raccontare cosa manca, correggere un calcolo o segnalare una delibera. Quando una segnalazione cambia il testo, riportiamo la modifica, il motivo e la data. Le decisioni pubbliche spettano alle istituzioni competenti.</p></li>
       </ol>
+      <div class="met-stato">
       <h3>A che punto siamo?</h3>
       <p>Stiamo sperimentando questo metodo. La <a href="/asili-nido">proposta sugli orari dei nidi</a> è una bozza generata con l’IA e aperta alla discussione. La revisione umana è ancora da completare. I 25 milioni di euro sono un limite di spesa proposto e la copertura deve essere individuata.</p>
+      </div>
     </section>
     <section id="indipendenza"><h2>Indipendenza e trasparenza</h2>
       <p>La regola editoriale che proponiamo separa il lavoro della redazione dai servizi commerciali di Niuexa. Chi ha un interesse diretto nella proposta lo dichiara e si astiene dalla verifica. Un eventuale cliente non può acquistare un giudizio favorevole né accedere ai messaggi riservati dei lettori.</p>

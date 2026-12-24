@@ -1,0 +1,134 @@
+/* Testata, caratteri e colophon delle pagine interne. */
+@font-face{font-family:DM;src:url(assets/dm-pd.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:News;src:url(assets/news-pd.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:News;src:url(assets/news-corsivo-pd.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(assets/barlow-900-pd.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --dm:DM,Arial,sans-serif;
+  --nr:News,Georgia,serif;
+  --poster:"Barlow Condensed",Impact,sans-serif;
+  --paper:#fcfcf8;
+  --ink:#102f29;
+  --red:#be341e;
+  --forest:#103e32;
+  --sole:#ffdf88;
+  --pd-paper:var(--paper);
+  --pd-ink:var(--ink);
+  --pd-green:var(--forest);
+  --pd-red:var(--red);
+  --pd-tint:#e4ede3;
+  --pd-line:#b5c4b9;
+  --pd-line-dark:#638073;
+  --pd-on-green:var(--paper);
+  --pd-field-surface:#fff;
+  --pd-focus:#12569b;
+  --pd-font-display:var(--nr);
+  --pd-font-body:var(--dm);
+  --pd-leading-display:1.05;
+  --pd-tracking-display:-.04em;
+  --measure:min(88vw,1280px);
+  --edge:max(5%,(100% - 1340px)/2);
+}
+body {font-family:DM, Arial, sans-serif}
+html {background:var(--paper);color:var(--ink);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body.rivista {max-width:none;margin:0;padding:0;background:var(--paper);color:var(--ink);font:480 1rem/1.5 var(--dm);letter-spacing:-.014em}
+.rivista .pd-container, .rivista main.longform {width:var(--measure);margin-inline:auto}
+.skip:hover, .skip:focus{background:var(--ink);color:white;text-decoration:underline}
+.rivista .skip {z-index:80}
+.rivista :where(a,button,summary,input,textarea,select):focus-visible {outline:3px solid #1460ad;outline-offset:4px;box-shadow:0 0 0 4px #fff}
+.rivista img {max-width:100%}
+.rivista :is(.pd-masthead,.top){
+  position:relative;
+  z-index:15;
+  background:var(--paper);
+  color:var(--ink);
+  border:0;
+  padding:0 var(--edge);
+  height:auto;
+}
+.rivista .pd-masthead-inner, .rivista .top {
+  display:flex;
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  min-height:clamp(68px,5.7vw,92px);
+  border:0;
+  gap:16px;
+}
+.rivista .pd-masthead-inner {padding-block:8px;border-bottom:none}
+.rivista :is(.top .brand,.pd-masthead .pd-brand,.pd-masthead .pd-brand span){
+  font:950 clamp(26px,2.5vw,40px)/1 var(--dm);
+  letter-spacing:-.055em;
+  text-transform:none;
+  gap:.23em;
+  white-space:nowrap;
+}
+.rivista :is(.brand,.pd-masthead .pd-brand):hover {color:var(--red)}
+.rivista :is(.brand,.pd-masthead .pd-brand) img {width:1em;height:1em}
+.rivista :is(#nav,#sezioni) {display:flex;flex-wrap:nowrap;gap:clamp(18px,2.65vw,46px);margin:0}
+.rivista :is(#nav,#sezioni) :is(button,a) {
+  font:670 clamp(16px,1.22vw,20px)/1.4 var(--dm);min-height:44px;
+  display:inline-flex;align-items:center;letter-spacing:-.026em;
+  white-space:nowrap;
+}
+.rivista :is(#nav,#sezioni) :is(button,a):is(:hover,[aria-current]) {text-decoration:underline;text-underline-offset:.25em}
+.rivista :is(#nav,#sezioni) a:last-child{
+  font-weight:750;
+  color:var(--paper);background:var(--red);padding:.68em 1.18em;
+  border:0;border-radius:4px;justify-content:space-between;gap:.74em;
+}
+.rivista #sezioni a:last-child::after{content:"↗" / ""}
+.rivista :is(#nav,#sezioni) a:last-child:hover {background:var(--ink);text-decoration:none}
+#menu-edizione {display:none}
+.rivista > footer {
+  width:var(--measure);
+  margin:auto;
+  background:var(--paper);
+  color:var(--ink);
+  padding:26px 0 34px;
+  font-size:clamp(15px,1.16vw,18px);
+}
+.rivista footer .pd-footer-inner{display:block;width:100%;padding:0;min-height:0}
+.rivista footer .trail {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-weight:480;max-width:none}
+.rivista footer .pd-footer-brand,.rivista footer b {font:850 1.25em/1.3 var(--dm);letter-spacing:-.045em;text-transform:none;color:var(--ink)}
+.rivista .pd-footer .pd-nav {margin-top:16px;display:flex;justify-content:start;gap:3px clamp(14px,1.8vw,30px)}
+.rivista .pd-footer .pd-nav :is(a,button) {color:var(--ink);font:550 clamp(14px,1.06vw,17px)/1.4 var(--dm);min-height:38px}
+.rivista footer :is(button,a):hover {text-decoration:underline;text-underline-offset:.23em}
+.rivista footer :is(a,button) {padding-block:.32em}
+@media(min-width:751px) and (max-width:1150px) {
+  .rivista .pd-footer .pd-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:start}
+}
+@media(max-width:975px) {
+  .rivista :is(.top .brand,.pd-masthead .pd-brand,.pd-masthead .pd-brand span){font-size:24px}
+  .rivista :is(#nav,#sezioni) {gap:1.65vw}
+  .rivista :is(#nav,#sezioni) :is(button,a) {font-size:15px}
+}
+@media(max-width:800px) { :root{--measure:90%} }
+@media(max-width:750px) {
+  .rivista .pd-masthead-inner, .rivista .top {min-height:64px}
+  .rivista :is(.top .brand,.pd-masthead .pd-brand,.pd-masthead .pd-brand span){font-size:clamp(23px,7vw,31px)}
+  #menu-edizione, .rivista #menu{background:none;display:flex;align-items:center;justify-content:center;margin:0 -6px 0 0;width:44px;height:44px;color:inherit;border:0;padding:0}
+  #menu-edizione span{width:26px;height:2.5px;background:currentColor;box-shadow:0 -7px currentColor,0 7px currentColor}
+  #menu-edizione[aria-expanded="true"] span {transform:rotate(45deg);box-shadow:none}
+  #menu-edizione[aria-expanded="true"] span::before {content:"";display:block;height:100%;background:currentColor;transform:rotate(90deg)}
+  .rivista :is(#nav,#sezioni){display:none;gap:0}
+  .rivista :is(#nav,#sezioni).open {
+    position:absolute;inset:100% 0 auto;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    justify-content:stretch;
+    justify-items:stretch;
+    background:var(--paper);
+    padding:8px 5vw 16px;
+    border-block:1px solid var(--ink);
+  }
+  .rivista :is(#nav,#sezioni) :is(button,a){justify-content:flex-start;text-align:left;font-size:18px;padding:12px 0;border-bottom:1px solid var(--pd-line)}
+  .rivista :is(#nav,#sezioni) a:last-child {margin-top:12px}
+  .rivista .pd-masthead-inner:has(#menu-edizione[hidden]),.rivista .top:has(#menu[hidden]){display:block;padding:16px 0}
+  .rivista :is(#menu-edizione,#menu)[hidden]+nav {display:flex;position:static;flex-wrap:wrap;gap:2px 16px;padding:4px 0;border:none}
+  .rivista #menu-edizione[hidden]+nav a:last-child{margin:0}
+  .rivista footer .trail{display:grid;gap:4px}
+  .rivista footer .trail span[aria-hidden]{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

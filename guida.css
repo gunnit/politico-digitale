@@ -27,21 +27,6 @@
   line-height: 1.45;
   text-wrap: pretty;
 }
-.mark-board {
-  position: relative;
-  display: grid;
-  width: 100%;
-  min-width: 0;
-  min-height: 210px;
-  aspect-ratio: 1.84;
-  place-items: center;
-  overflow: hidden;
-  color: var(--pd-green);
-  background-color: var(--pd-tint);
-  background-image: linear-gradient(to right, rgb(7 84 62 / 9%) 1px, transparent 1px), linear-gradient(to bottom, rgb(7 84 62 / 9%) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: center;
-}
 .mark-corners {
   position: absolute;
   inset: 14px;
@@ -168,13 +153,9 @@
 .guide-rules > div { display: grid; grid-template-columns: minmax(90px, .28fr) 1fr; gap: 16px; }
 .guide-rules dd { margin: 0; }
 .guide-return { margin-top: 18px; }
-@media (max-width: 1000px) {
-  .mark-board { min-height: 0; }
-}
 @media (max-width: 850px) {
   .guide-layout { grid-template-columns: minmax(136px, .27fr) minmax(0, 1fr); gap: 28px; }
   .cover-grid { gap: 28px; }
-  .mark-board { min-height: 0; aspect-ratio: 1.65; }
   .guide-lockup { font-size: clamp(32px, 5vw, 43px); }
   .art-specimen figcaption { grid-template-columns: 1fr; }
 }
@@ -183,7 +164,6 @@
   .guide .cover-title { font-size: clamp(75px, 20vw, 115px); margin-top: .13em; }
   .cover-deck { max-width: 36ch; }
   .cover-specimen { max-width: 100%; }
-  .mark-board { min-height: 0; aspect-ratio: 2.45; }
   .guide-lockup { font-size: clamp(36px, 9.5vw, 56px); }
   .board-caption { font-size: .73rem; }
   .guide-layout { display: block; padding-block: 22px 50px; }
@@ -202,7 +182,7 @@
   .guide-rules > div { grid-template-columns: 1fr; gap: 6px; }
 }
 @media (forced-colors: active) {
-  .chip, .mark-board, .contrast-tile { border: 1px solid CanvasText; }
+  .chip, .identity-proof, .contrast-tile { border: 1px solid CanvasText; }
 }
 
 .guide-lockup { color: var(--pd-paper); }

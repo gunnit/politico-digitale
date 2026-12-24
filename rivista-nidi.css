@@ -1,0 +1,311 @@
+/* La proposta sui nidi. Copertina a due pagine e sommario a margine. */
+.rivista #nido {
+  --rule:var(--pd-line);
+  --quiet:#41594c;
+  --space:clamp(48px,4.9vw,80px);
+  --small:clamp(14px,1.05vw,17px);
+  --mid:clamp(16px,1.25vw,19px);
+  padding:0;
+  border:0;
+  font-size:clamp(18px,1.39vw,21px);
+  line-height:1.58;
+}
+#nido .copertina {
+  display:grid;
+  grid-template-columns:48% 52%;
+  background:var(--forest);
+  color:var(--paper);
+  isolation:isolate;
+}
+#nido .ritorno {
+  position:relative;
+  align-self:stretch;
+  margin:0;
+  width:auto;
+  min-height:37vw;
+  order:0;
+}
+.ritorno img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:58% 49%;
+}
+#nido .ritorno figcaption {
+  margin:0;
+  position:absolute;
+  left:6%;
+  bottom:4%;
+  font:550 13px/1.45 var(--dm);
+  letter-spacing:0;
+  background:#102f29;
+  color:white;
+  padding:.2em .6em;
+}
+.copertina-testo {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:0 max(5.4vw, (100vw - 1360px)/2) 0 4.5vw;
+}
+#nido .segnatura, #nido .verdetto {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 13px;
+  flex-wrap:wrap;
+  padding:1.2em 0;
+  font-size:var(--small);
+  font-weight:510;
+  line-height:1.48;
+  letter-spacing:-.01em;
+}
+.segnatura {border-bottom:1px solid #628578}
+.segnatura a {font-weight:700}
+.segnatura span {font-weight:450}
+#nido .apertura {padding:clamp(34px,3.2vw,66px) 0}
+#nido .collana {
+  font:760 clamp(12px,.97vw,16px)/1.5 var(--dm);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--sole);
+  margin-bottom:1.4em;
+}
+#nido #nome-proposta {
+  letter-spacing:-.048em;
+  font:630 clamp(42px,5.02vw,81px)/1.015 var(--nr);
+}
+#nome-proposta span{color:var(--sole);display:block}
+#testoBozza {margin:.95em 0 1.4em;font-size:clamp(17px,1.39vw,22px);font-weight:460;line-height:1.5;max-width:33em}
+#nido .cta {
+  display:inline-flex;
+  align-items:center;
+  gap:.9em;
+  border:0;
+  border-radius:4px;
+  min-height:48px;
+  background:var(--red);
+  color:white;
+  font:730 clamp(16px,1.25vw,20px)/1.32 var(--dm);
+  padding:.78em 1.2em;
+  letter-spacing:-.016em;
+  white-space:normal;
+}
+#nido .cta::after {content:none}
+#nido .cta:hover {background:var(--ink);color:white}
+#nido .apertura .cta {background:var(--sole);color:var(--ink)}
+#nido .apertura .cta:hover {background:var(--paper)}
+#nido .copertina .link {color:var(--paper);font-size:var(--mid)}
+#nido .verdetto {border-top:1px solid #628578;justify-content:flex-start;gap:4px 8px;color:#e3eee7}
+.verdetto b{color:var(--paper);font-weight:750}
+.verdetto a{margin-left:auto;text-decoration:underline;text-underline-offset:.22em}
+#nido .copertina :is(a,button):not(.cta):hover {color:var(--sole);text-decoration:underline}
+#nido .cifre {background:#f2ecd7;color:var(--ink);padding:clamp(24px,2.6vw,44px) 0}
+.cifre dl {display:grid;grid-template-columns:1.14fr 1fr .87fr;margin:0 auto;width:var(--measure)}
+.cifre dl div {display:flex;align-items:center;gap:clamp(14px,1.5vw,24px)}
+.cifre dl div + div {border-left:1px solid #abb39e;padding-left:clamp(22px,2.4vw,42px)}
+.cifre dl div:not(:last-child){padding-right:clamp(18px,2.15vw,40px)}
+.cifre dd {margin:0;order:-1;font:900 clamp(33px,3.65vw,61px)/1.05 var(--poster);white-space:nowrap;letter-spacing:-.012em}
+.cifre dd span {color:var(--red)}
+.cifre dt {font-size:var(--mid);line-height:1.38;font-weight:510;letter-spacing:-.01em}
+#nido .reading {
+  max-width:1240px;
+  width:var(--measure);
+  margin-inline:auto;
+  grid-template-columns:minmax(230px,25%) minmax(0,1fr);
+  column-gap:8%;
+}
+#nido .contents {padding:var(--space) 0}
+#nido .contents>div {position:sticky;top:32px;counter-reset:indice;max-height:calc(100vh - 65px);overflow:auto}
+#nido .contents h2 {font-size:clamp(25px,2.05vw,32px);margin:0 0 23px}
+#nido .contents a,#nido .contents button {
+  display:flex;align-items:center;text-decoration:none;gap:.78em;
+  padding:.84em .25em;min-height:45px;font-weight:600;letter-spacing:-.022em;
+}
+#nido .contents a::before {
+  counter-increment:indice;
+  content:counter(indice,decimal-leading-zero);
+  min-width:1.45em;
+  font:740 .82em/1 var(--dm);
+  color:#526961;
+}
+#nido .contents a[aria-current] {font-weight:800}
+#nido .contents a[aria-current], #nido .contents a[aria-current]::before {color:var(--red)}
+#nido .contents button {border-bottom:1px solid var(--rule);justify-content:space-between;font-weight:770}
+#nido .contents a:hover, #nido .contents button:hover {background:var(--pd-tint);text-decoration:none}
+#nido .contents :focus-visible {outline-offset:-3px;box-shadow:none}
+#nido .chapters {max-width:800px;counter-reset:capitolo}
+#nido .chapters section {scroll-margin-top:0;counter-increment:capitolo;padding:var(--space) 0}
+#nido .chapters .category {
+  display:flex;align-items:center;
+  text-transform:uppercase;gap:.85em;
+  font-size:clamp(13px,1.02vw,16px);
+  letter-spacing:.085em;
+  line-height:1.4;
+  color:var(--red);
+  margin:0 0 1.35em;
+}
+#nido .category::before {content:counter(capitolo,decimal-leading-zero);font:900 1.66em/1 var(--poster);letter-spacing:0;border-right:1px solid var(--red);padding-right:.52em}
+#nido .chapters h2 {font-size:clamp(37px,3.85vw,60px);font-weight:635;line-height:1.055;letter-spacing:-.044em;margin-bottom:.44em}
+#nido .chapters h3 {line-height:1.15;font-weight:635}
+#nido .chapters small {line-height:1.52}
+#nido .chapters small a:hover {color:var(--red)}
+#nido .chapters p {text-wrap:pretty}
+#nido #due-nidi span {color:var(--red)}
+/* 40 minuti: una tacca ogni cinque minuti. */
+#nido .tragitto {
+  --axis:#a2ae9c;
+  margin:1.5em 0 .9em;
+  position:relative;
+  height:10.9em;
+  border-block:1px solid var(--rule);
+}
+#nido .tragitto::before, #nido .tragitto::after {
+  content:"";position:absolute;top:45%;left:0;width:100%;
+}
+#nido .tragitto::before {height:3px;background:var(--axis)}
+#nido .tragitto::after {width:62.5%;height:4px;background:var(--forest)}
+#nido .tragitto p {margin:0;font-size:var(--mid);font-weight:560;line-height:1.35}
+#nido .tragitto time {font:900 clamp(26px,2.5vw,38px)/1 var(--poster);margin-right:.12em;letter-spacing:.01em}
+.tempo-viaggio,.tempo-arrivo {position:absolute;bottom:calc(55% + 1.2em);display:flex;gap:.5em;align-items:center}
+.tempo-viaggio {left:0}
+.tempo-arrivo {left:62.5%;transform:translateX(-50%)}
+.fermata {position:absolute;z-index:1;top:calc(45% + 1.35em);font-size:var(--mid)}
+.fermata strong {display:block;font-size:1.02em;margin-top:.25em}
+.fermata time {display:block}
+.pezzoli {left:25%;transform:translateX(-50%);color:var(--red);text-align:center}
+.cavazzoni {right:0;text-align:right}
+#nido .tragitto :is(.tempo-viaggio,.tempo-arrivo,.fermata)::before {
+  position:absolute;content:"";height:14px;width:14px;border:3px solid var(--paper);border-radius:50%;background:currentColor;
+  z-index:1;left:50%;transform:translateX(-50%);box-sizing:border-box;box-shadow:0 0 0 2px currentColor;
+}
+#nido .tragitto .tempo-viaggio::before,#nido .tragitto .tempo-arrivo::before {top:calc(100% + 1.2em - 5px)}
+#nido .tragitto .fermata::before {bottom:calc(100% + 1.35em - 9px)}
+#nido .tragitto .tempo-viaggio::before {left:0}
+#nido .tragitto .cavazzoni::before {left:100%}
+#nido .tragitto .tempo-arrivo::before {background:var(--sole);border-color:var(--forest)}
+#nido #bologna-esempio > .link{font-size:1em;color:var(--red);min-height:44px}
+
+#nido .chart {margin:1.45em 0 1em}
+#nido .stripes {height:30px;gap:4px}
+#nido .stripes i:last-child {background:#b9c8b9}
+#nido .chartrow {padding:.9em 0}
+#nido .chartrow b {font:900 clamp(34px,3vw,51px)/1 var(--poster);flex-basis:2.9em;letter-spacing:0}
+#nido .chartrow:last-child b {color:#40564b}
+#nido .chapters summary {padding:1.12em .2em;line-height:1.42}
+#nido .chapters summary span {color:var(--red)}
+#nido .chapters details[open] {padding-bottom:1.3em}
+#nido .chapters details p {font-size:.95em}
+#nido .steps li {padding-left:3.6em;margin:1.7em 0}
+#nido .steps li::before {font:900 2.45em/.9 var(--poster);letter-spacing:0;color:var(--red)}
+#nido .sums {margin:1.7em 0;padding:.25em 0}
+#nido .sums dd {font-variant-numeric:tabular-nums}
+#nido .model {
+  background:var(--forest);color:var(--paper);
+  padding:clamp(22px,3.15vw,50px);
+  margin:1.25em 0 1.8em;
+}
+#nido .model output {font:900 2.4em/1 var(--poster);color:var(--sole);letter-spacing:.01em}
+#nido .model select {margin-top:10px;border:0;background:var(--paper);color:var(--ink)}
+#nido .model input {accent-color:var(--sole);cursor:ew-resize}
+#nido .model .link, #nido .model .link:hover {color:var(--paper);min-height:44px}
+#nido .model .link:hover {color:var(--sole)}
+#nido .estimate {margin-top:1.4em;padding-top:1.4em;border-color:#739583}
+#nido .estimate strong {color:var(--sole);font:900 clamp(46px,5vw,76px)/1.1 var(--poster);letter-spacing:-.01em;margin:.12em 0}
+#nido .estimate small {color:#e0eee8;margin-top:1.1em}
+#nido .capienza {display:block;background:#789487;height:9px;margin:1.25em 0 .65em}
+#nido .capienza span {display:block;height:100%;background:var(--sole)}
+#nido .margine {font-weight:700;line-height:1.45;display:block}
+#nido #needs label {padding:.75em .6em}
+#nido #needs input {accent-color:var(--forest);width:20px;height:20px}
+#nido #needs label:has(:checked) {background:var(--pd-tint);font-weight:700}
+#nido textarea {background:white;min-height:155px;border-color:var(--ink)}
+#nido .footlinks {width:var(--measure);max-width:1240px;margin:auto;border-block:1.5px solid var(--ink);padding-block:1.25em}
+@media(min-width:1650px) {
+  #nido .copertina-testo {padding-right:5vw}
+  #nido .apertura, #nido .segnatura, #nido .verdetto {width:min(100%,740px)}
+  #nido .ritorno {min-height:min(37vw,860px)}
+}
+@media(max-width:1150px){
+  #nido .copertina {grid-template-columns:45% 55%}
+  #nido .copertina-testo {padding-inline:4% 7%}
+  #nido .segnatura span {display:none}
+  #nido .verdetto a {margin:0}
+  #nido .cifre dl {grid-template-columns:repeat(3,1fr)}
+  #nido .cifre dl div {flex-direction:column;align-items:flex-start;gap:.5em}
+  #nido .cifre dd {font-size:clamp(39px,4.8vw,56px)}
+  #nido .reading {column-gap:5%;width:90%;grid-template-columns:minmax(205px,25%) minmax(0,1fr)}
+  #nido .contents a, #nido .contents button {gap:.55em;font-size:15px}
+}
+@media(max-width:900px) {
+  #nido .copertina {grid-template-columns:42% 58%}
+  #nido .copertina-testo {padding-inline:6%}
+  #nido .segnatura, #nido .verdetto {font-size:14px}
+  #nido .apertura {padding-block:30px}
+  #nido .apertura .actions {gap:14px}
+  #nido .apertura .cta {gap:.5em;padding-inline:.86em}
+  #nido .reading {display:block;max-width:695px}
+  #nido .contents {padding:32px 0}
+  #nido .contents>div {position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;overflow:visible;max-height:none}
+  #nido .contents h2 {display:block;grid-column:1/-1;margin-bottom:.6em}
+  #nido .contents a, #nido .contents button {width:100%;border-top:1px solid var(--rule);border-bottom:none;text-align:left}
+  #nido .chapters section:first-child {border-top:2px solid var(--ink)}
+}
+@media(max-width:750px){
+  .rivista #nido {--space:38px}
+  #nido .copertina {display:flex;flex-direction:column;align-items:stretch}
+  #nido .ritorno {width:100%;aspect-ratio:1.8;min-height:0}
+  #nido .ritorno img {object-position:50% 60%}
+  #nido .ritorno figcaption {font-size:12px;bottom:6%;left:5%}
+  #nido .copertina-testo {display:contents}
+  #nido .segnatura {order:-1;padding:9px 5%;background:var(--paper);color:var(--ink);border:none;border-top:1px solid var(--pd-line)}
+  #nido .segnatura a {padding:5px 0}
+  #nido .copertina .segnatura a:hover {color:var(--red)}
+  #nido .apertura {padding:32px 5% 24px}
+  #nido .collana {margin-bottom:1.15em;font-size:clamp(11px,2.97vw,14px);letter-spacing:.075em}
+  #nido #nome-proposta {font-size:clamp(34px,10.45vw,64px)}
+  #nido #testoBozza {margin:.78em 0 1.1em;line-height:1.48;font-size:clamp(17px,4.2vw,21px)}
+  #nido .verdetto {margin-inline:5%;padding:14px 0 19px}
+  #nido .verdetto a {margin-left:auto}
+  #nido .cifre {padding:16px 0}
+  #nido .cifre dl {display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:clamp(16px,5vw,32px)}
+  #nido .cifre dl div {display:grid;grid-column:1/-1;grid-template-columns:clamp(125px,38vw,182px) minmax(0,1fr);grid-template-columns:subgrid;column-gap:inherit;padding:14px 0;align-items:center}
+  #nido .cifre dl div + div {border:0;border-top:1px solid #b6baa5}
+  #nido .cifre dd{font-size:clamp(29px,8.8vw,42px)}
+  #nido .cifre dt{font-size:15px}
+  #nido .actions .cta {font-size:16px}
+  #nido .chapters h2 {font-size:clamp(32px,8.6vw,44px)}
+  #nido .steps li {padding-left:2.7em}
+  #nido .steps li::before {font-size:1.85em}
+  #nido .sums div {font-size:16px;gap:12px}
+  #nido .model {padding:21px 18px}
+  #nido .estimate strong {font-size:clamp(38px,11vw,53px)}
+  #nido .footlinks {font-size:15px}
+}
+@media(max-width:520px) {
+  #nido .contents>div{column-gap:12px}
+  #nido .contents a,#nido .contents button {font-size:14px;letter-spacing:-.02em;padding:.65em 0;min-height:63px}
+  #nido .contents a::before{min-width:1.18em}
+  #nido .verdetto a {margin-left:0;flex:1 0 100%}
+  #nido .tragitto {height:218px;margin:1.4em 5px .9em}
+  #nido .tragitto p,#nido .fermata,#nido .fermata strong{font-size:14px}
+  #nido .fermata strong {display:block}
+  .tempo-viaggio,.tempo-arrivo {display:block}
+  #nido .tragitto time {display:block;font-size:29px;margin:0 0 2px}
+  .tempo-arrivo {text-align:center}
+  #nido .chartrow {gap:14px}
+  #nido .chartrow b{font-size:30px;flex-basis:2.68em}
+  #nido .chapters summary{font-size:17px;align-items:baseline}
+  #nido .chapters summary span{flex-basis:4.8em}
+  #nido .model select{font-size:16px;text-overflow:ellipsis}
+}
+@media(max-width:365px){
+  #nido .apertura .actions {align-items:start;flex-direction:column}
+  #nido .contents>div {display:block}
+  #nido .contents a, #nido .contents button{min-height:44px}
+  #nido #nome-proposta{font-size:10.25vw}
+  #nido .footlinks{flex-wrap:wrap}
+  #nido .segnatura a{font-size:13px}
+}
