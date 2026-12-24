@@ -63,14 +63,16 @@ try:
             (out/'pages.json').write_text(json.dumps(results))
             screenshot(page)
             if page=='index':
-                js("document.getElementById('turno').click();const e=document.getElementById('age');e.value='baby';e.dispatchEvent(new Event('change',{bubbles:true}));")
+                js("document.getElementById('turno').click();const e=document.getElementById('age');e.value='baby';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));")
                 time.sleep(.45)
                 print('Calculator',js('return '+probe)['fields'],js("return document.querySelector('#panel').innerText.includes('75 minuti')"))
+                print('Time',js("const t=document.querySelector('#endtime');return [t.type,t.value,document.querySelector('#margin').innerText]"))
                 screenshot('turno')
             elif page=='partecipa':
                 js("document.querySelector('#tema-regola').scrollIntoView({block:'center'})")
                 time.sleep(.7)
                 screenshot('manifesto')
+                print('Poster',js("const e=document.querySelector('#proposta-immagine'),s=document.querySelector('#proposta-scarica');return [e.tagName,e.naturalWidth,e.width,e.height,e.clientWidth,e.clientHeight,s.href.length,s.href.slice(0,22),s.hidden,document.querySelector('#proposta-stato').innerText]"))
                 print('Drafts',js("return Array.from(document.querySelector('#tema-regola').options,o=>{o.selected=true;o.parentElement.dispatchEvent(new Event('change'));const t=document.querySelector('#proposta-testo');return t.scrollHeight-t.clientHeight})"))
             elif page=='asili-nido':
                 js("document.querySelector('#model').scrollIntoView({block:'center'})")

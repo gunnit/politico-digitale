@@ -8,12 +8,18 @@
   while ((node=walk.nextNode())) {
     const e=node.parentElement;
     if (!node.data.trim() || !e || e.closest("script,style,option,textarea,svg,[hidden],.board-trap,.sr-only,.visually-hidden,[aria-hidden=true]") || !visible(e)) continue;
+    const closed=e.closest('details:not([open])');
+    if(closed && !closed.querySelector(':scope>summary')?.contains(e))continue;
     const range=document.createRange();
     range.selectNodeContents(node);
     for(const r of range.getClientRects()) {
       if(r.width<3 || r.height<5 || r.right<=0) continue;
       if(r.left < -2 || r.right > W+2) flags.push(["edge",id(e),Math.round(r.x),Math.round(r.right)]);
-      if(!e.closest('dialog')) lines.push([r,e]);
+      if(!e.closest('dialog')){
+        const box=e.getBoundingClientRect();
+        const top=Math.max(r.top,box.top), bottom=Math.min(r.bottom,box.bottom);
+        if(bottom>top)lines.push([{left:r.left,right:r.right,y:top,top,bottom,height:bottom-top},e]);
+      }
     }
   }
   lines.sort((a,b)=>a[0].top-b[0].top);

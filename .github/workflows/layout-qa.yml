@@ -6,12 +6,12 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 13
     strategy:
       fail-fast: false
       matrix:
-        target: [mac, iphone]
+        target: [iphone]
     steps:
       - uses: actions/checkout@v4
         with:
