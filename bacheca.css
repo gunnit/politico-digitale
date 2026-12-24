@@ -47,6 +47,11 @@
 .entry-meta time {font-size:.875rem;color:var(--pd-field-hint)}
 .entry-text {max-width:82ch;white-space:pre-wrap;overflow-wrap:anywhere;margin-block:10px 4px}
 .reader-entry .entry-actions>:only-child {font-size:.875rem}
+.reply-count {color:var(--pd-field-hint);font-size:.9rem}
+.reply-count:empty {display:none}
+.board-panel .feed-heading h4 {margin-right:auto}
+.board-panel .thread-list {margin-bottom:12px}
+.board-panel .board-status:not(:empty) {margin-bottom:12px}
 .board-panel {margin-block:10px;background:#f1f4eb;border-left:4px solid var(--pd-green);padding:clamp(14px,2.1vw,30px)}
 .board-panel .board-form {max-width:760px;margin-bottom:20px}
 .board-panel input {min-width:0}

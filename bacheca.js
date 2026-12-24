@@ -153,6 +153,11 @@
     return toggle;
   }
 
+  function replyCount(row, count) {
+    const counter = row.querySelector(".reply-count");
+    if (counter) counter.textContent = count === 1 ? "1 commento" : count > 1 ? count + " commenti" : "";
+  }
+
   function entry(item, changed) {
     const row = el("article","reader-entry");
     row.dataset.entry = String(item.id);
@@ -172,13 +177,14 @@
         toggle.textContent = panel.hidden ? label : "Chiudi discussione";
         toggle.setAttribute("aria-expanded", String(!panel.hidden));
         if (!panel.hidden) {
-          if (!panel.firstChild) discussion(panel, String(item.id), "Rispondi alla proposta n. "+item.id);
+          if (!panel.firstChild) discussion(panel, String(item.id), "Proposta n. "+item.id, n=>replyCount(row,n));
           panel.scrollIntoView({block:"nearest"});
-          panel.querySelector("textarea").focus({preventScroll:true});
+          panel.querySelector("h4").focus({preventScroll:true});
         }
       });
       toggle.setAttribute("aria-expanded","false");
-      actions.append(toggle);
+      actions.append(toggle,el("span","reply-count"));
+      replyCount(row,item.replies);
       row.append(panel);
     }
     const code = receipt(item.id);
@@ -199,9 +205,12 @@
     } else actions.append(reportButton(item,row));
     return row;
   }
-  function feed(path, list, message, more, refresh, empty) {
+  function feed(path, list, message, more, refresh, empty, total) {
     let cursor=null, version=0, started=false;
-    const emptyNote=()=>{message.textContent=list.childElementCount ? "" : empty;};
+    const emptyNote=()=>{
+      message.textContent=list.childElementCount ? "" : empty;
+      if (total && !cursor) total(list.childElementCount);
+    };
     function invalidate() {
       version++;
       refresh.disabled=more.disabled=false;
@@ -217,7 +226,12 @@
         const data=await request(path+(append&&cursor?(path.includes("?")?"&":"?")+"before="+cursor:""));
         if (run!==version) return;
         const current=new Map([...list.children].map(row=>[row.dataset.entry,row]));
-        const nodes=data.items.map(item=>current.get(String(item.id)) || render(item));
+        const nodes=data.items.map(item=>{
+          const row=current.get(String(item.id));
+          if (!row) return render(item);
+          if (!item.parent) replyCount(row,item.replies);
+          return row;
+        });
         if (!append) {
           const writing=[...current.values()].some(row=>!nodes.includes(row) &&
             [...row.querySelectorAll("textarea")].some(field=>field.readOnly || field.value.trim()));
@@ -250,23 +264,25 @@
     };
   }
 
-  function discussion(panel, parent, title) {
+  function discussion(panel, parent, title, total) {
     const message=note();
     const list=el("div","thread-list");
     const head=el("div","feed-heading");
     const refresh=el("button","underlink","Aggiorna");
     const more=el("button","underlink","Altri commenti");
     more.hidden=true;
-    head.append(el("h4","",title),refresh);
+    const heading=el("h4","",title);
+    heading.tabIndex=-1;
     const stream=feed("comments?parent="+encodeURIComponent(parent),list,message,more,refresh,
-      "Ancora nessun commento.");
-    const {form}=composer(parent,stream.posted);
-    panel.append(head,form,message,list,more);
+      "Ancora nessun commento.",total);
+    const {form,field}=composer(parent,stream.posted);
+    head.append(heading,button("Rispondi",()=>field.focus()),refresh);
+    panel.append(head,message,list,more,form);
     stream.start();
   }
 
   const posts=feed("posts",id("elenco-proposte"),id("attesa-proposte"),id("altre-proposte"),
-    id("aggiorna-proposte"),"Non ci sono ancora proposte dei lettori. Puoi aprire la prima discussione qui sopra.");
+    id("aggiorna-proposte"),"Non ci sono ancora proposte. Puoi aprire la prima discussione qui sopra.");
   const main=composer(null,posts.posted);
   id("scrivi-proposta").replaceChildren(main.form);
   const manifesto=id("proposta-bacheca");
@@ -306,7 +322,7 @@
       open.setAttribute("aria-expanded","true");
       open.textContent="Chiudi discussione";
       threads.scrollIntoView({block:"start"});
-      panel.querySelector("textarea").focus({preventScroll:true});
+      panel.querySelector("h4").focus({preventScroll:true});
     });
     open.setAttribute("aria-expanded","false");
     open.setAttribute("aria-controls",panel.id);
