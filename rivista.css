@@ -78,7 +78,7 @@ body.rivista {max-width:none;margin:0;padding:0;background:var(--paper);color:va
   color:var(--paper);background:var(--red);padding:.68em 1.18em;
   border:0;border-radius:4px;justify-content:space-between;gap:.74em;
 }
-.rivista #sezioni a:last-child::after{content:"↗" / ""}
+.rivista #sezioni a:last-child::after{content:"↗︎" / ""}
 .rivista :is(#nav,#sezioni) a:last-child:hover {background:var(--ink);text-decoration:none}
 #menu-edizione {display:none}
 .rivista > footer {

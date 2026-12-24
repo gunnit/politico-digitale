@@ -10,7 +10,7 @@
     const externalOnly = narrow.matches && !area.firstElementChild;
     open.hidden = externalOnly;
     link.className = externalOnly ? "pd-button pd-button-primary" : "pd-link";
-    link.textContent = externalOnly ? "Apri il modulo riservato ↗" : "Apri in una nuova scheda ↗";
+    link.textContent = externalOnly ? "Apri il modulo riservato ↗︎" : "Apri in una nuova scheda ↗︎";
   }
   layout();
   narrow.addEventListener?.("change", layout);

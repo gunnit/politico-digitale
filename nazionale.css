@@ -136,6 +136,9 @@ footer{padding:16px 0 21px;gap:1.1em;font-size:15px}
   #panel .pair label:has(select){grid-column:1/-1}
 }
 .entry{appearance:auto;display:block;margin-top:6px;width:100%;min-width:0;max-width:100%;height:46px;padding:7px 10px;background:#fffefb;border:1px solid #72776f;border-radius:4px;color:var(--ink);font:600 17px/1 var(--dm)}
+/* Su iOS il controllo nativo dell'ora aggiunge il padding alla larghezza della colonna. */
+input.entry[type=time]{-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;display:flex;align-items:center}
+input.entry[type=time]::-webkit-date-and-time-value{margin:0;text-align:left}
 .entry:focus-visible{outline:3px solid #126bb8;outline-offset:2px}
 .result{border-block:1.5px solid var(--ink);padding:17px 0 15px;margin:22px 0 13px;font-weight:660;line-height:1.26;font-variant-numeric:tabular-nums}
 #panel .result strong{display:block;font:700 clamp(29px,3.3vw,42px)/1.03 var(--nr);letter-spacing:-.032em;color:var(--forest);margin-top:6px}
