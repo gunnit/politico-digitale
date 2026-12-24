@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-24</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-24/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 24 dicembre 2026</video:title>
+      <video:description>Roma, metro e bus diurni fino alle 21. Le previsioni per la Vigilia, 30 milioni per la ricerca e gli orari delle celebrazioni a San Pietro.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/Fo4owFEm-zI</video:player_loc>
+      <video:publication_date>2026-12-24T08:20:08+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-23</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-23/copertina.jpg</video:thumbnail_loc>
