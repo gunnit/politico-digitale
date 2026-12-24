@@ -7,8 +7,7 @@
   const topics = new Map(Array.from(id("tema-regola").options, opt => [opt.value, opt.textContent]));
   topics.set("altro", "Altro tema");
   topics.set("rettifica", "Rettifica");
-  const date = new Intl.DateTimeFormat("it-IT", {day:"numeric", month:"long", year:"numeric",
-    hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+  const date = new Intl.DateTimeFormat("it-IT", {day:"numeric", month:"long", year:"numeric", timeZone:"Europe/Rome"});
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
