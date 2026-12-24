@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-24T11:17:16.596702+00:00",
+  "at": "2026-12-24T13:04:38.042504+00:00",
   "http": 200,
   "urls": [
-    "https://politicodigitale.eu/partecipa"
+    "https://politicodigitale.eu/"
   ],
   "pages": {
-    "https://politicodigitale.eu/": "99007b66d922843553b116e21319ddf57b4f631649c2560a996ee66766394b1b",
+    "https://politicodigitale.eu/": "5b3d6c0edca118b9325329cb7bbdbf2fd8019397398361d8c83d434d30293613",
     "https://politicodigitale.eu/asili-nido": "adb750d7bbc4961d77561a678da8215f2742d91981d829c6e0537bdada4b2211",
     "https://politicodigitale.eu/metodo": "b36f9c13412121bfbdd07eb8e203ddd0c7412561cfb3b5985145c6a8a4a80c85",
     "https://politicodigitale.eu/bonus-patente": "06cf1ac8d91ed48c5d459dc0c28f405bc40c595da398d14eea8679423255abee",
