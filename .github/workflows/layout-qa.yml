@@ -1,0 +1,31 @@
+name: Safari layout checks
+on:
+  push:
+    branches: [qa/browser-layout-20261224]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [mac, iphone]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public URLs
+        run: |
+          xcodebuild -version
+          safaridriver --version
+          sudo safaridriver --enable
+          python3 -u .github/qa/safari.py ${{ matrix.target }}
+      - name: Save layout evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-${{ matrix.target }}
+          path: proof
+          retention-days: 1
