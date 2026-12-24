@@ -1,55 +1,43 @@
 (() => {
   "use strict";
 
-  const form = document.getElementById("proposta-form");
+  const byId = id => document.getElementById(id);
+  const form = byId("proposta-form");
   if (!form) return;
 
-  const field = document.getElementById("proposta-testo");
-  const clear = document.getElementById("proposta-cancella");
-  const counter = document.getElementById("proposta-conteggio");
-  const status = document.getElementById("proposta-stato");
-  const submit = form.querySelector('button[type="submit"]');
-  const result = document.getElementById("proposta-risultato");
-  const preview = document.getElementById("proposta-immagine");
-  const download = document.getElementById("proposta-scarica");
-  const copy = document.getElementById("proposta-copia");
-  const limit = 160;
-  const topics = document.getElementById("tema-regola");
-  const heading = document.getElementById("domanda-regola");
-  if (!topics || !heading || !clear) return;
+  const field = byId("proposta-testo");
+  const clear = byId("proposta-cancella");
+  const clearAll = byId("proposta-cancella-tutte");
+  const useDraft = byId("proposta-ripristina");
+  const counter = byId("proposta-conteggio");
+  const status = byId("proposta-stato");
+  const result = byId("proposta-risultato");
+  const preview = byId("proposta-immagine");
+  const download = byId("proposta-scarica");
+  const copy = byId("proposta-copia");
+  const share = byId("proposta-condividi");
+  const topics = byId("tema-regola");
+  const heading = byId("domanda-regola");
+  const source = byId("fonte-regola");
+  const label = byId("proposta-etichetta");
+  const mark = document.querySelector("img.pd-brand-mark");
   const choices = [...topics.options];
+  const limit = field.maxLength;
   const drafts = new Map();
-  clear.textContent = "Cancella questa bozza";
-  const clearAll = clear.cloneNode(false);
-  clearAll.id = "proposta-cancella-tutte";
-  clear.after(clearAll);
   const channel = "politicodigitale.eu";
-  let question, projectUrl, topic;
+  const segmenter = typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter("it", { granularity: "grapheme" })
+    : null;
+  let topic, question, attribution, posterText, manualCopy, timer, saveTimer;
+  const recentWrites = [];
+
   function topicFromUrl() {
     const slug = new URLSearchParams(location.search).get("tema");
     return choices.find(option => option.value === slug) || choices[0];
   }
-  function showTopic(option) {
-    topics.value = topic = option.value;
-    question = heading.textContent = option.dataset.question;
-    projectUrl = new URL(option.dataset.source, "https://politicodigitale.eu").href;
-  }
-  showTopic(topicFromUrl());
-  topics.closest(".rule-choice").hidden = false;
-  const segmenter = typeof Intl.Segmenter === "function"
-    ? new Intl.Segmenter("it", { granularity: "grapheme" })
-    : null;
-  let posterText = "";
-  let posterValue = "";
-  let manualCopy;
 
   function statement() {
     return field.value.trim().replace(/\s+/gu, " ");
-  }
-
-  function rememberDraft() {
-    if (field.value.trim()) drafts.set(topic, field.value);
-    else drafts.delete(topic);
   }
 
   function characters(value) {
@@ -58,44 +46,85 @@
       : Array.from(value);
   }
 
-  function resetResult() {
-    result.hidden = true;
-    preview.removeAttribute("src");
-    preview.alt = "Anteprima del manifesto";
-    download.removeAttribute("href");
-    manualCopy?.remove();
-    manualCopy = undefined;
-    posterText = "";
-    posterValue = "";
+  function showTopic(option) {
+    topics.value = topic = option.value;
+    question = heading.textContent = option.dataset.question;
+    source.href = option.dataset.source;
+    source.textContent = option.dataset.source.startsWith("/episodio-")
+      ? "Guarda il racconto →" : "Leggi la proposta →";
+    // An intentionally empty field stays empty when revisiting this topic.
+    field.value = drafts.get(topic) ?? option.dataset.draft;
+    updateField();
+  }
+
+  function renderPoster() {
+    clearTimeout(timer);
+    if (!posterText) return;
+    try {
+      const png = makePoster(statement());
+      preview.src = png;
+      preview.alt = question + " " + attribution + " «" + statement() + "». " + channel;
+      download.href = png;
+      download.download = "politico-digitale-" + topic + ".png";
+      result.hidden = download.hidden = false;
+    } catch {
+      result.hidden = download.hidden = true;
+      download.removeAttribute("href");
+      status.textContent = "Immagine non disponibile. Puoi comunque copiare il testo.";
+    }
   }
 
   function updateField(event) {
     if (event?.isComposing) return;
     const parts = characters(field.value);
-    const tooLong = parts.length > limit;
-    if (tooLong) {
+    if (parts.length > limit) {
       const caret = field.selectionStart;
       field.value = parts.slice(0, limit).join("");
       const position = Math.min(caret, field.value.length);
       field.setSelectionRange(position, position);
     }
-    rememberDraft();
-    submit.disabled = !drafts.has(topic);
-    clear.hidden = !field.value;
-    clearAll.hidden = drafts.size === 0 || (drafts.size === 1 && drafts.has(topic));
-    clearAll.textContent = "Cancella tutte le bozze (" + drafts.size + ")";
-    counter.textContent = Math.min(parts.length, limit) + " / " + limit;
-    field.removeAttribute("aria-invalid");
-    field.setCustomValidity("");
-    if (posterText && posterValue === statement() && !tooLong) return;
-    const hadPoster = Boolean(posterText);
-    if (hadPoster) resetResult();
-    if (tooLong) {
-      status.textContent = "Puoi usare fino a 160 caratteri.";
-    } else if (hadPoster) {
-      status.textContent = "Hai modificato la proposta. Crea di nuovo il manifesto per aggiornarlo.";
+    const option = topics.selectedOptions[0];
+    const value = statement();
+    const editorial = value === option.dataset.draft;
+    if (editorial) drafts.delete(topic);
+    else drafts.set(topic, field.value);
+    const personalCount = [...drafts.values()].filter(text => text.trim()).length;
+    const now = performance.now();
+    while (recentWrites.length && now - recentWrites[0] > 30000) recentWrites.shift();
+    if (event && value && event.data?.length === 1 && recentWrites.length >= 50) {
+      // Leave room for topic changes and erasure under Safari's history rate limit.
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDrafts, 320);
     } else {
-      status.textContent = "";
+      saveDrafts();
+    }
+    attribution = editorial ? "Bozza dell’IA" : "Proposta personale";
+    label.textContent = editorial ? "Bozza dell’IA · puoi modificarla" : "La tua regola";
+    clear.textContent = editorial ? "Scrivi da zero" : "Cancella questa bozza";
+    clear.hidden = !field.value;
+    useDraft.hidden = Boolean(field.value);
+    clearAll.hidden = personalCount <= (value && !editorial ? 1 : 0);
+    clearAll.textContent = "Cancella tutte le bozze (" + personalCount + ")";
+    counter.textContent = Math.min(parts.length, limit) + " / " + limit;
+    status.textContent = parts.length > limit ? "Puoi usare fino a 160 caratteri." : "";
+    manualCopy?.remove();
+    manualCopy = undefined;
+    posterText = value ? "Politico Digitale\n" + question + "\n\n" + attribution + ": " + value
+      + "\n\n" + new URL(option.dataset.source, "https://" + channel).href : "";
+    copy.hidden = !value;
+    share.hidden = !value || typeof navigator.share !== "function";
+    byId("condividi-regola").hidden = !value;
+    clearTimeout(timer);
+    if (!value) {
+      result.hidden = download.hidden = true;
+      preview.removeAttribute("src");
+      preview.alt = "Anteprima del manifesto";
+      download.removeAttribute("href");
+    } else if (event && !result.hidden) {
+      // Avoid encoding a new PNG on every keystroke. Flush before a download.
+      timer = setTimeout(renderPoster, 135);
+    } else {
+      renderPoster();
     }
   }
 
@@ -122,7 +151,7 @@
     return lines;
   }
 
-  function makePoster(statement, mark) {
+  function makePoster(statement) {
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = 1350;
@@ -149,7 +178,7 @@
     type(900, 52, displayFont);
     ctx.fillText("POLITICO DIGITALE", margin, 84, width - 190);
 
-    ctx.drawImage(mark, canvas.width - margin - 80, 29, 80, 80);
+    if (mark?.complete && mark.naturalWidth) ctx.drawImage(mark, canvas.width - margin - 80, 29, 80, 80);
 
     ctx.fillStyle = ink;
     const title = question.toLocaleUpperCase("it");
@@ -170,7 +199,7 @@
     ctx.fillRect(margin, 531, 75, 8);
     ctx.fillStyle = ink;
     type(650, 37);
-    ctx.fillText("Proposta personale", margin, 601);
+    ctx.fillText(attribution, margin, 601);
 
     const top = 650;
     const footerTop = 1230;
@@ -204,177 +233,152 @@
     return canvas.toDataURL("image/png");
   }
 
-  async function create(event) {
-    event?.preventDefault();
-    if (topics.value !== topic) {
-      switchTopic(topics.selectedOptions[0]);
-      return;
-    }
-    const value = statement();
-    const requestedTopic = topic;
-    resetResult();
-    if (!value) {
-      const message = "Scrivi la tua proposta prima di creare il manifesto.";
-      status.textContent = message;
-      field.setAttribute("aria-invalid", "true");
-      field.setCustomValidity(message);
-      field.reportValidity();
-      field.focus();
-      return;
-    }
-    try {
-      const mark = document.querySelector("img.pd-brand-mark");
-      await Promise.all([mark.decode(), document.fonts.ready]);
-      if (statement() !== value || topic !== requestedTopic) return;
-      const png = makePoster(value, mark);
-      preview.src = png;
-      preview.alt = question + " Proposta personale «" + value + "». " + channel;
-      download.href = png;
-      download.download = "politico-digitale-" + topic + ".png";
-      posterValue = value;
-      posterText = "Politico Digitale\n" + question + "\n\nProposta personale: " + value
-        + "\n\n" + projectUrl;
-      result.hidden = false;
-      status.textContent = "Il manifesto è pronto. Nessun invio effettuato.";
-      if (event) {
-        download.focus({ preventScroll: true });
-        status.scrollIntoView({ block: "start" });
-      }
-    } catch {
-      if (statement() !== value || topic !== requestedTopic) return;
-      status.textContent = "Questo browser non ha creato l’immagine. La tua proposta è ancora nel campo di testo.";
-    }
-  }
-
-  function selectForCopy() {
-    if (!manualCopy) {
-      manualCopy = document.createElement("textarea");
-      manualCopy.readOnly = true;
-      manualCopy.rows = 4;
-      manualCopy.style.width = "100%";
-      manualCopy.style.boxSizing = "border-box";
-      manualCopy.setAttribute("aria-label", "Testo del manifesto da copiare");
-      preview.before(manualCopy);
-    }
-    manualCopy.value = posterText;
-    manualCopy.focus();
-    manualCopy.select();
-    manualCopy.setSelectionRange(0, manualCopy.value.length);
-  }
-
-  // Keep drafts in memory and use only this history entry for Back/Forward.
-  // No draft text in URLs, persistent web storage or network requests.
+  // Keep text local to this history entry. Never put it in a query or form URL.
   function saveDrafts() {
-    rememberDraft();
-    if (!drafts.size) return;
-    const saved = { topic, texts: Object.fromEntries(drafts), generated: Boolean(posterText) };
+    clearTimeout(saveTimer);
     try {
-      history.replaceState({ ...history.state, pdDrafts: saved }, "");
-    } catch {
-      // The in-memory page still works when the browser restricts history.
-    }
+      const { pdDrafts, pdDraft, ...state } = history.state || {};
+      if (drafts.size) state.pdDrafts = { topic, texts: Object.fromEntries(drafts) };
+      else if (!pdDrafts && !pdDraft) return;
+      if (!pdDraft && JSON.stringify(pdDrafts) === JSON.stringify(state.pdDrafts)) return;
+      history.replaceState(state, "");
+      recentWrites.push(performance.now());
+    } catch { /* The current page still works with history disabled. */ }
   }
 
-  function takeDrafts() {
+  function restoreDrafts() {
     try {
-      const { pdDrafts, pdDraft, ...rest } = history.state || {};
+      const { pdDrafts, pdDraft } = history.state || {};
       if (!pdDrafts && !pdDraft) return;
-      history.replaceState(Object.keys(rest).length ? rest : null, "");
-      // Older history entries hold a single draft.
-      return pdDrafts || { ...pdDraft, texts: { [pdDraft.topic]: pdDraft.text } };
-    } catch {
-      return undefined;
-    }
-  }
-
-  function restoreDrafts(event) {
-    const saved = takeDrafts();
-    const returning = event.persisted ||
-      performance.getEntriesByType("navigation")[0]?.type === "back_forward";
-    if (returning && saved?.texts) {
-      drafts.clear();
+      const saved = pdDrafts || { topic: pdDraft.topic, texts: { [pdDraft.topic]: pdDraft.text } };
       for (const { value } of choices) {
         const text = saved.texts[value];
-        if (typeof text === "string" && text.trim()) drafts.set(value, text);
+        if (typeof text === "string") drafts.set(value, text);
       }
-      showTopic(choices.find(option => option.value === saved.topic) || topicFromUrl());
-      field.value = drafts.get(topic) || "";
-    }
-    topics.value = topic;
-    updateField();
-    // A cached page already has a working image and its download link.
-    if (returning && saved?.generated && saved.topic === topic && !posterText && statement()) {
-      create();
-    }
+    } catch { /* Browser history may be unavailable. */ }
   }
 
   function clearDrafts(all) {
-    if (all && !window.confirm("Cancellare le bozze di tutti i temi in questa pagina?")) return;
-    takeDrafts();
+    if (all && !window.confirm("Cancellare tutte le tue bozze in questa scheda?")) return;
     if (all) drafts.clear();
     field.value = "";
-    resetResult();
     updateField();
-    status.textContent = all ? "Tutte le bozze di questa pagina sono state cancellate."
-      : "Bozza cancellata per il tema «" + topics.selectedOptions[0].textContent + "».";
+    status.textContent = all ? "Tutte le tue bozze sono state cancellate." : "";
     field.focus();
   }
 
   async function copyText() {
-    const currentText = posterText;
-    if (!currentText) return;
+    const text = posterText;
+    if (!text) return;
     try {
-      await navigator.clipboard.writeText(currentText);
+      await navigator.clipboard.writeText(text);
     } catch {
-      if (currentText !== posterText) return;
-      selectForCopy();
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        // Leave the selected text available for the browser's Copy command.
+      if (text !== posterText) return;
+      if (!manualCopy) {
+        manualCopy = document.createElement("textarea");
+        manualCopy.readOnly = true;
+        manualCopy.rows = 5;
+        manualCopy.className = "pd-textarea";
+        manualCopy.setAttribute("aria-label", "Testo del manifesto da copiare");
+        status.after(manualCopy);
       }
+      manualCopy.value = text;
+      manualCopy.focus();
+      manualCopy.select();
+      manualCopy.setSelectionRange(0, text.length);
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch { /* Use manual selection. */ }
       if (!copied) {
-        status.textContent = "Il testo è selezionato. Usa il comando Copia del dispositivo.";
+        status.textContent = "Testo selezionato. Usa il comando Copia del dispositivo.";
         return;
       }
       manualCopy.remove();
       manualCopy = undefined;
       copy.focus();
     }
-    if (currentText === posterText) status.textContent = "Testo del manifesto copiato.";
+    if (text === posterText) status.textContent = "Testo copiato. Ora puoi incollarlo nel modulo o su GitHub.";
   }
 
-  function switchTopic(next) {
-    if (!next || next.value === topic) return;
-    rememberDraft();
-    resetResult();
-    showTopic(next);
-    field.value = drafts.get(topic) || "";
-    updateField();
-    status.textContent = drafts.has(topic) ? "Bozza ripristinata per questo tema."
-      : drafts.size ? "Per questo tema il campo è vuoto. Le altre bozze restano disponibili." : "";
+  async function sharePoster() {
+    const text = posterText;
+    if (!text) return;
+    renderPoster();
+    let data = { text };
+    if (!result.hidden && navigator.canShare) {
+      try {
+        const bytes = Uint8Array.from(atob(download.href.split(",")[1]), c => c.charCodeAt(0));
+        const files = [new File([bytes], download.download, { type: "image/png" })];
+        if (navigator.canShare({ files })) data = { files };
+      } catch { /* Share the text when file sharing isn't supported. */ }
+    }
+    try {
+      await navigator.share(data);
+    } catch (error) {
+      if (error.name !== "AbortError" && text === posterText) {
+        status.textContent = "Condivisione non disponibile. Puoi copiare il testo o scaricare il PNG.";
+      }
+    }
   }
 
-  topics.addEventListener("change", () => {
-    switchTopic(topics.selectedOptions[0]);
+  function selectTopic(option) {
+    if (option.value !== topic) showTopic(option);
     const url = new URL("/partecipa", location.href);
     if (topic !== choices[0].value) url.searchParams.set("tema", topic);
     url.hash = "manifesto";
-    try { history.replaceState(history.state, "", url); } catch { /* Il tema resta attivo. */ }
+    try { history.replaceState(history.state, "", url); } catch { /* The editor still works. */ }
+  }
+
+  topics.addEventListener("change", () => selectTopic(topics.selectedOptions[0]));
+  document.querySelectorAll(".board-stories a[href^='/partecipa?tema=']").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const slug = new URL(link.href).searchParams.get("tema");
+      const option = choices.find(item => item.value === slug);
+      if (!option) return;
+      event.preventDefault();
+      try {
+        // Back returns to the board without leaving a second copy of draft text.
+        const { pdDrafts, pdDraft, ...state } = history.state || {};
+        history.replaceState(state, "");
+        history.pushState(state, "", link.href);
+      } catch { /* Keep the in-page navigation available. */ }
+      selectTopic(option);
+      saveDrafts();
+      byId("manifesto").scrollIntoView({ block: "start" });
+      field.focus({ preventScroll: true });
+    });
   });
-  window.addEventListener("popstate", () => switchTopic(topicFromUrl()));
-  // The native maxlength fallback counts UTF-16 units. Once active, the
-  // counter treats accented letters and emoji sequences as single characters.
+  window.addEventListener("popstate", () => {
+    const option = topicFromUrl();
+    if (option.value !== topic) showTopic(option);
+    else saveDrafts();
+  });
+  // Native maxlength counts UTF-16 units, not visible letters or emoji.
   field.removeAttribute("maxlength");
-  form.noValidate = true;
   field.addEventListener("input", updateField);
   field.addEventListener("compositionend", updateField);
-  form.addEventListener("submit", create);
-  copy.addEventListener("click", copyText);
+  field.addEventListener("blur", saveDrafts);
+  form.addEventListener("submit", event => event.preventDefault());
   clear.addEventListener("click", () => clearDrafts(false));
   clearAll.addEventListener("click", () => clearDrafts(true));
-  updateField();
+  useDraft.addEventListener("click", () => {
+    field.value = topics.selectedOptions[0].dataset.draft;
+    updateField();
+    field.focus();
+  });
+  copy.addEventListener("click", copyText);
+  share.addEventListener("click", sharePoster);
+  download.addEventListener("click", event => {
+    renderPoster();
+    if (download.hidden) event.preventDefault();
+  });
+  form.hidden = false;
+  topics.closest(".rule-choice").hidden = false;
+  heading.hidden = source.hidden = false;
+  restoreDrafts();
+  showTopic(topicFromUrl());
+  // Fonts and branding enhance the preview but must not block it.
+  document.fonts?.ready.then(renderPoster);
+  mark?.addEventListener("load", renderPoster, { once: true });
   window.addEventListener("pagehide", saveDrafts);
-  window.addEventListener("pageshow", restoreDrafts);
 })();

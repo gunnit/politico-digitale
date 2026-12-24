@@ -124,7 +124,7 @@
 }
 @media print {
   @page { margin:16mm; size:A4 portrait; }
-  .pd-footer,.skip,.pd-masthead nav,.take-part :is(.participate-head,.party-steps,.answers,.sources,#selettori,#stampa-piano,.pd-link,.parliament,.counter-heading,.standfirst),
+  .pd-footer,.skip,.pd-masthead nav,.take-part :is(.participate-head,.public-board,.party-steps,.answers,.sources,#selettori,#stampa-piano,.pd-link,.parliament,.counter-heading,.standfirst),
   .counter::after { display:none; }
   .pd-masthead { border:none; }
   .pd-masthead-inner { min-height:0; padding:0 0 12pt; align-items:start; border:none; }
@@ -168,3 +168,69 @@
 }
 .participate-head .signature-status {font-size:.92em;margin-top:1.1em;padding-top:.85em;border-top:1px solid var(--pd-line)}
 .signature-status a {font-weight:bold}
+
+/* Laboratorio del manifesto */
+.take-part #manifesto {
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  scroll-margin-block-start:0;
+  padding-block:clamp(25px,3vw,46px);
+}
+#manifesto h2.display {font-size:clamp(42px,4.75vw,75px)}
+#manifesto .scenario {margin:20px 0 0;max-width:35ch}
+#fonte-regola {margin-bottom:10px}
+#manifesto .rule-choice {margin-top:18px}
+#manifesto .rule-choice select {flex-basis:275px}
+.rule-label {display:flex;width:100%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px}
+#proposta-form .rule-label label {font-size:1rem;color:var(--pd-green);margin:0}
+#proposta-form .underlink {color:var(--pd-green);min-height:42px}
+#proposta-form .rule-label .underlink {font-size:.86rem}
+#proposta-form #proposta-testo {font:1.12rem/1.47 Georgia,serif;min-height:134px;padding:12px 15px}
+#proposta-form #proposta-testo:focus {background:white}
+#proposta-form .input-caption {font-size:.86rem;color:var(--pd-field-hint)}
+#proposta-form .actions:not(:has(> :not([hidden]))) {display:none}
+#proposta-stato:not(:empty) {margin-top:12px;font-size:.95rem;color:var(--pd-green)}
+#condividi-regola {padding-top:15px;margin-top:18px;border-top:1px solid var(--pd-line);font-size:.94rem}
+#condividi-regola p+p {margin-top:5px;color:var(--pd-field-hint);font-size:.88rem}
+#condividi-regola a {font-weight:bold}
+#manifesto #proposta-risultato {
+  background:#edf0e6;
+  padding:clamp(20px,2.5vw,40px) 18px 18px;
+  border-block:1px solid var(--pd-line);
+  align-self:center;
+}
+#proposta-risultato #proposta-immagine {width:min(88%,390px);margin:auto;box-shadow:0 4px 16px #12392b26}
+#proposta-risultato figcaption {text-align:center;margin-top:18px;color:var(--pd-field-hint);font-size:.83rem}
+.board-intro {align-self:center;max-width:65ch}
+.board-stories {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(20px,2.5vw,40px);
+}
+.board-stories article {display:flex;flex-direction:column;align-items:flex-start}
+.board-stories article>a:first-child {display:block;width:100%}
+.board-stories img {display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover;margin-bottom:16px}
+.board-stories h3 {margin-top:7px;font-size:clamp(22px,1.83vw,30px)}
+.board-stories a:is(:hover,:focus-visible) h3 {text-decoration:underline;text-underline-offset:.13em}
+.board-stories article>p {font-size:1rem;margin-bottom:7px}
+.board-stories .pd-link {margin-top:auto}
+@media(max-width:950px) {
+  #manifesto .rule-choice {display:block}
+  #manifesto .rule-choice select {margin-top:5px}
+  #proposta-form #proposta-testo {font-size:1.05rem}
+  #proposta-risultato #proposta-immagine {width:100%}
+}
+@media(max-width:750px) {
+  .take-part #manifesto, .board-stories {grid-template-columns:minmax(0,1fr)}
+  #manifesto h2.display {font-size:clamp(30px,9.15vw,50px)}
+  #manifesto .scenario {margin-top:13px;font-size:1.28rem}
+  #manifesto .rule-choice {margin-top:12px}
+  #fonte-regola {margin-bottom:2px}
+  #proposta-form #proposta-testo {padding:11px;min-height:151px}
+  #proposta-form .input-caption {font-size:.8rem}
+  #proposta-form .rule-label label {font-size:.94rem}
+  #proposta-form .actions {margin-top:12px;gap:2px 18px}
+  #manifesto #proposta-risultato {padding:20px 20px 14px}
+  #proposta-risultato #proposta-immagine {width:min(100%,350px)}
+  .board-stories img {margin-bottom:12px}
+}

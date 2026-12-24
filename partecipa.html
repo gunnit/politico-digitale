@@ -13,9 +13,9 @@
   <link rel="icon" href="assets/marchio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="sistema.css?v=79b41079890b">
   <link rel="stylesheet" href="manifesto.css?v=30a317472c28">
-  <link rel="stylesheet" href="firme.css?v=1dd5a2b44224">
+  <link rel="stylesheet" href="firme.css?v=b7fc5bcb4dc2">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
-  <script src="partecipazione.js?v=13092353da2a" defer></script>
+  <script src="partecipazione.js?v=f778b5457e14" defer></script>
   <script src="firme.js?v=0f26567704b7" defer></script>
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
@@ -53,83 +53,107 @@
       <div class="actions">
         <a class="pd-button pd-button-primary" href="/contatti">Scrivi alla redazione <span aria-hidden="true">→</span></a>
         <a class="pd-link" href="#manifesto">Crea il tuo manifesto</a>
-        <a class="pd-link" href="#bacheca">Condividi in pubblico ↓</a>
+        <a class="pd-link" href="#bacheca">Vai alla bacheca ↓</a>
+        <a class="pd-link" href="#calcolo">Calcola le firme</a>
       </div>
       <p class="signature-status">In discussione · <a href="/asili-nido">Mille nidi italiani, orari più flessibili</a></p>
     </div>
     <img src="assets/tasto-manifesto.webp" alt="Una mano si ferma sul tasto rosso del terminale di Tasto." width="1536" height="1024" fetchpriority="high">
   </header>
   <section class="public-board" id="manifesto" aria-labelledby="partecipa-titolo">
-    <div>
+    <div class="rule-editor">
       <p class="rubric">La tua proposta in 160 caratteri</p>
       <h2 class="display" id="partecipa-titolo">Crea il tuo manifesto</h2>
       <div class="rule-choice" hidden>
         <label for="tema-regola">Scegli il tema</label>
         <select id="tema-regola" autocomplete="off">
-          <option value="asili-nido" data-question="A che ora ti serve il nido?" data-source="/asili-nido">Asili nido · Orari flessibili</option>
-          <option value="governo" data-question="Chi può fermare una decisione dell’IA?" data-source="/proposta">Archivio · IA al governo</option>
-          <option value="cinque-minuti" data-question="Chi può chiedere di spostare l’ultima corsa?" data-source="/episodio-cinque-minuti">Trasporti · Cinque minuti</option>
-              <option value="l-altra-porta" data-question="Come si rimedia a un appuntamento perso per un errore nella lettera?" data-source="/episodio-l-altra-porta">Immigrazione e asilo · L’altra porta</option>
-              <option value="il-dodicesimo-lampione" data-question="Chi verifica sul posto se manca un lampione?" data-source="/episodio-il-dodicesimo-lampione">Appalti · Il dodicesimo lampione</option>
-              <option value="il-pane-quando" data-question="Come verificare che il pane sia arrivato alle famiglie?" data-source="/episodio-il-pane-quando">Gaza e partecipazione · Il pane, quando?</option>
-              <option value="l-ultima-mezz-ora" data-question="Come si recuperano le ore che mancano in busta paga?" data-source="/episodio-l-ultima-mezz-ora">IA e lavoro · L’ultima mezz’ora</option>
-              <option value="il-doppio-pagamento" data-question="Quanto tempo dovrebbe avere il fisco per rimborsare chi paga due volte?" data-source="/episodio-il-doppio-pagamento">Fisco e rimborsi · Il doppio pagamento</option>
+          <option value="asili-nido" data-question="A che ora ti serve il nido?" data-source="/asili-nido" data-draft="Prima delle iscrizioni, ogni nido indichi gli orari garantiti. Per scegliere le fasce chiediamo alle famiglie a che ora arrivano, viaggio compreso.">Asili nido · Orari flessibili</option>
+          <option value="governo" data-question="Chi può fermare una decisione dell’IA?" data-source="/proposta" data-draft="Chi contesta una decisione dell’IA può chiedere un riesame. Una persona diversa da chi ha firmato verifica gli originali e motiva la risposta.">Archivio · IA al governo</option>
+          <option value="cinque-minuti" data-question="Chi può chiedere di spostare l’ultima corsa?" data-source="/episodio-cinque-minuti" data-draft="Chi finisce il turno tardi può chiedere al Comune di spostare l’ultima corsa per un mese. Contiamo i passeggeri e le coincidenze perse.">Trasporti · Cinque minuti</option>
+            <option value="l-altra-porta" data-question="Come si rimedia a un appuntamento perso per un errore nella lettera?" data-source="/episodio-l-altra-porta" data-draft="Se la lettera indica l’ingresso sbagliato, l’ufficio fissa un nuovo colloquio. Una mediatrice verifica la mappa e le istruzioni prima dell’invio.">Immigrazione e asilo · L’altra porta</option>
+            <option value="il-dodicesimo-lampione" data-question="Chi verifica sul posto se manca un lampione?" data-source="/episodio-il-dodicesimo-lampione" data-draft="Se il numero di lampioni in strada non coincide con il verbale, il Comune manda un tecnico indipendente e pubblica l’esito del sopralluogo.">Appalti · Il dodicesimo lampione</option>
+            <option value="il-pane-quando" data-question="Come verificare che il pane sia arrivato alle famiglie?" data-source="/episodio-il-pane-quando" data-draft="Per ogni consegna, la rete dei panifici pubblichi la data, la quantità di pane distribuito e il nome dell’organizzazione che ha verificato la consegna.">Gaza e partecipazione · Il pane, quando?</option>
+            <option value="l-ultima-mezz-ora" data-question="Come si recuperano le ore che mancano in busta paga?" data-source="/episodio-l-ultima-mezz-ora" data-draft="Chi segnala ore mancanti riceva il confronto tra turni, presenze e busta paga. Se c’è un errore, l’ufficio paghe corregga anche i contributi.">IA e lavoro · L’ultima mezz’ora</option>
+            <option value="il-doppio-pagamento" data-question="Quanto tempo dovrebbe avere il fisco per rimborsare chi paga due volte?" data-source="/episodio-il-doppio-pagamento" data-draft="Propongo un rimborso entro 30 giorni dalla richiesta per chi ha pagato due volte. Il fisco pubblichi i tempi effettivi di accredito.">Fisco e rimborsi · Il doppio pagamento</option>
         </select>
       </div>
-      <h3 class="scenario" id="domanda-regola" aria-live="polite" aria-atomic="true">A che ora ti serve il nido?</h3>
-    </div>
-    <div>
-      <form id="proposta-form">
-        <p class="rule-intro">Il manifesto è personale. Per inviare una proposta puoi <a href="/contatti">scrivere alla redazione in privato</a> senza account o <a href="#bacheca">pubblicarla su GitHub</a> con il tuo profilo.</p>
-        <label for="proposta-testo">La tua regola <span>Max 160 caratteri</span></label>
-        <textarea autocomplete="off" spellcheck="false" id="proposta-testo" rows="3" maxlength="160" required aria-describedby="domanda-regola proposta-aiuto proposta-conteggio" placeholder="Scrivi la tua regola…"></textarea>
+      <h3 class="scenario" id="domanda-regola" aria-live="polite" aria-atomic="true" hidden></h3>
+      <a id="fonte-regola" class="pd-link" href="/asili-nido" hidden>Leggi la proposta →</a>
+      <form id="proposta-form" hidden>
+        <div class="rule-label">
+          <label for="proposta-testo" id="proposta-etichetta">Bozza dell’IA · puoi modificarla</label>
+          <button type="button" id="proposta-cancella" class="underlink">Scrivi da zero</button>
+          <button type="button" id="proposta-ripristina" class="underlink" hidden>Usa la bozza dell’IA</button>
+        </div>
+        <textarea autocomplete="off" spellcheck="false" id="proposta-testo" rows="4" maxlength="160" required aria-describedby="domanda-regola proposta-aiuto proposta-conteggio" placeholder="Scrivi la tua regola…"></textarea>
         <div class="input-caption">
-          <span id="proposta-aiuto">Ogni tema ha una bozza separata su questo dispositivo.</span>
+          <span id="proposta-aiuto">Ogni tema ha una bozza privata in questa scheda.</span>
           <span id="proposta-conteggio">0 / 160</span>
         </div>
         <div class="actions">
-          <button type="submit" class="button button-primary" disabled>Crea il manifesto</button>
-          <button type="button" id="proposta-cancella" class="underlink" hidden>Cancella</button>
+          <a class="pd-button pd-button-primary" id="proposta-scarica" download="politico-digitale-proposta.png" hidden>Scarica PNG <span aria-hidden="true">↓</span></a>
+          <button type="button" class="underlink" id="proposta-copia">Copia il testo</button>
+          <button type="button" class="underlink" id="proposta-condividi" hidden>Condividi ↗</button>
+          <button type="button" class="underlink" id="proposta-cancella-tutte" hidden>Cancella tutte le bozze</button>
         </div>
-        <p class="form-help">Creare l’immagine non invia nulla. Evita nomi, dati sanitari e altri dettagli personali.</p>
-        <noscript><p>Per creare l’immagine, attiva JavaScript. Puoi comunque <a href="/contatti">inviare una proposta</a>.</p></noscript>
+        <p role="status" aria-live="polite" id="proposta-stato"></p>
+        <div id="condividi-regola">
+          <p>Per inviare la proposta, copia il testo e incollalo nel <a id="proposta-privata" href="https://docs.google.com/forms/d/e/1FAIpQLSejecFHw7MCIfC43IUTL4zmrk1E9hpLbAt3_Y_No2KeX9GMbQ/viewform?hl=it" target="_blank" rel="noopener noreferrer">modulo riservato ↗</a> (Google, senza account) o <a id="proposta-bacheca" href="https://github.com/gunnit/politico-digitale/issues/new?template=proposta.md" target="_blank" rel="noopener noreferrer">su GitHub ↗</a> (con profilo pubblico).</p>
+          <p>Conferma l’invio solo dopo aver rimosso nomi e dati personali. <a href="/privacy#messaggi">Privacy</a></p>
+        </div>
       </form>
-      <p role="status" aria-live="polite" id="proposta-stato"></p>
-      <div id="proposta-risultato" hidden>
-        <div class="actions">
-          <a class="pd-button pd-button-primary" id="proposta-scarica" download="politico-digitale-proposta.png">Scarica PNG <span aria-hidden="true">↓</span></a>
-          <button class="underlink dark" type="button" id="proposta-copia">Copia il testo</button>
-        </div>
-        <div id="condividi-regola" class="rule-share">
-          <h3>Vuoi farci leggere la tua idea?</h3>
-          <p>Con «Copia il testo» puoi incollare la regola nel modulo riservato. Non serve un account.</p>
-          <a class="pd-link" href="/contatti">Invia alla redazione in privato →</a>
-          <p>Se vuoi discuterne in pubblico, su GitHub saranno visibili la proposta e il tuo profilo. Serve un account.</p>
-          <a class="pd-link" id="proposta-bacheca" href="https://github.com/gunnit/politico-digitale/issues/new?template=proposta.md" target="_blank" rel="noopener noreferrer">Pubblica su GitHub ↗</a>
-        </div>
-        <img id="proposta-immagine" alt="Anteprima del manifesto" width="1080" height="1350">
-      </div>
+      <noscript><p>Attiva JavaScript per modificare e scaricare il manifesto. Puoi anche <a href="/contatti">scrivere alla redazione</a> o <a href="#bacheca">leggere le proposte</a>.</p></noscript>
     </div>
+    <figure id="proposta-risultato" hidden>
+      <img id="proposta-immagine" alt="Anteprima del manifesto" width="1080" height="1350">
+      <figcaption>Anteprima · PNG 1080 × 1350</figcaption>
+    </figure>
   </section>
   <section class="public-board" id="bacheca" aria-labelledby="titolo-bacheca">
     <div>
-      <p class="rubric">Le idee dei lettori</p>
+      <p class="rubric">Dalla redazione</p>
       <h2 class="display" id="titolo-bacheca">Bacheca pubblica</h2>
-      <a class="pd-link" href="https://github.com/gunnit/politico-digitale/issues">Leggi le proposte e le rettifiche ↗</a>
     </div>
-    <div>
-      <h3>Vuoi aprire una discussione?</h3>
-      <p>Scrivi che cosa cambieresti e come si potrebbe verificare il risultato. Puoi farlo anche senza creare un manifesto.</p>
-      <p>La bacheca è su GitHub. Per scrivere serve un account. Il testo e il tuo profilo diventano pubblici quando confermi la pubblicazione. Evita nomi, recapiti e dati personali o sanitari.</p>
+    <div class="board-intro">
+      <p>Quale regola cambieresti? Parti da una delle proposte di Politico Digitale o apri una discussione su GitHub. Il testo e il tuo profilo saranno pubblici.</p>
       <div class="actions">
         <a class="pd-button pd-button-dark" href="https://github.com/gunnit/politico-digitale/issues/new?template=proposta.md" target="_blank" rel="noopener noreferrer">Proponi su GitHub ↗</a>
         <a class="pd-link" href="https://github.com/gunnit/politico-digitale/issues/new?template=rettifica.md" target="_blank" rel="noopener noreferrer">Chiedi una rettifica ↗</a>
         <a class="pd-link" href="/contatti">Scrivi in privato</a>
       </div>
     </div>
+    <div class="board-stories">
+      <article>
+        <a href="/temi#immigrazione">
+          <img src="racconti/l-altra-porta/copertina.webp" alt="" width="1280" height="720" loading="lazy">
+          <p class="rubric">Sportelli · L’altra porta</p>
+          <h3>La lettera indica l’ingresso giusto?</h3>
+        </a>
+        <p>Proponiamo di provare per due mesi una mappa con le istruzioni nella lingua scelta. Quanti appuntamenti saltano prima e dopo il cambio?</p>
+        <a class="pd-link" href="/partecipa?tema=l-altra-porta#manifesto">Riscrivi la regola →</a>
+      </article>
+      <article>
+        <a href="/asili-nido#progetto">
+          <img src="assets/nidi-480.webp" alt="" width="480" height="347" loading="lazy">
+          <p class="rubric">Asili nido · Bozza aggiornata</p>
+          <h3>Se stacchi alle 18, quando arrivi al nido?</h3>
+        </a>
+        <p>La prima bozza aggiungeva mezz’ora in un nido di Bologna. Ora proponiamo di scegliere gli orari con le famiglie, contando anche il viaggio.</p>
+        <a class="pd-link" href="/partecipa?tema=asili-nido#manifesto">Proponi un orario →</a>
+      </article>
+      <article>
+        <a href="/temi#trasporti">
+          <img src="racconti/cinque-minuti/copertina.webp" alt="" width="1280" height="720" loading="lazy">
+          <p class="rubric">Trasporti · Cinque minuti</p>
+          <h3>L’ultimo autobus può aspettare?</h3>
+        </a>
+        <p>Nel racconto il turno finisce cinque minuti dopo l’ultima corsa. Spostiamola di dieci minuti per un mese. Chi salirebbe? Chi perderebbe la coincidenza?</p>
+        <a class="pd-link" href="/partecipa?tema=cinque-minuti#manifesto">Cambia la proposta →</a>
+      </article>
+    </div>
         <div class="stato-proposte" id="stato-proposte">
-      <h3 id="titolo-stato-proposte">A che punto è la tua proposta?</h3>
-      <p>Segui le proposte pubbliche su GitHub. Non pubblichiamo quelle che ci invii in forma riservata.</p>
+      <h3 id="titolo-stato-proposte">Le proposte dei lettori</h3>
+      <p><a href="https://github.com/gunnit/politico-digitale/issues?q=is%3Aissue" target="_blank" rel="noopener noreferrer">Apri tutte le discussioni e le rettifiche su GitHub ↗</a> oppure filtra per stato. I messaggi privati restano riservati.</p>
       <ul aria-labelledby="titolo-stato-proposte">
         <li>
           <a class="pd-link" href="https://github.com/gunnit/politico-digitale/issues?q=is%3Aissue%20label%3Aproposta%20-label%3A%22in%20discussione%22%20-label%3Aadottata">Ricevute <span aria-hidden="true">↗</span></a>
