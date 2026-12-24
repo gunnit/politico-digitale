@@ -131,4 +131,8 @@ body.rivista {max-width:none;margin:0;padding:0;background:var(--paper);color:va
   .rivista footer .trail{display:grid;gap:4px}
   .rivista footer .trail span[aria-hidden]{display:none}
 }
+@media (min-width:480px) and (max-width:750px) and (max-height:400px) {
+  .rivista #sezioni.open {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+  .rivista #sezioni.open a:last-child {grid-column:1/-1}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

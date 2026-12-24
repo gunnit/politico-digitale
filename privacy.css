@@ -29,3 +29,24 @@
 .consenso-azioni {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1rem}
 .consenso-azioni .pd-button {justify-content:center;text-align:center;padding:10px;font-family:var(--pd-font-body)}
 @media(max-width:420px) {.consenso-azioni {grid-template-columns:1fr;gap:.5rem} #consenso {font-size:.93rem;bottom:.75rem}}
+@media (max-width:420px) and (max-height:630px) {
+  #consenso {max-height:calc(100dvh - 1.5rem);line-height:1.4;overscroll-behavior:contain}
+  #consenso h2 {margin-block:.4rem .7rem}
+  #consenso .consenso-azioni {margin-top:.65rem}
+}
+@media (min-width:480px) and (max-height:440px) {
+  #consenso {
+    width:min(44rem,calc(100% - 2rem));
+    max-height:calc(100% - 1rem);
+    max-height:calc(100dvh - 1rem);
+    bottom:.5rem;
+    padding:14px 18px;
+    font-size:.9375rem;
+    line-height:1.38;
+    overscroll-behavior:contain;
+  }
+  #consenso .rubric {display:none}
+  #consenso h2 {font-size:1.45rem;margin:0 2rem .4em 0}
+  #consenso p+p {margin-top:.42em}
+  #consenso .consenso-azioni {margin-top:.65em}
+}
