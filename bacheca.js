@@ -165,7 +165,7 @@
     const head = el("div","entry-meta");
     const when = el("time","",date.format(item.created));
     when.dateTime = new Date(item.created).toISOString();
-    head.append(el("strong","",title + " · n. " + item.id),when);
+    head.append(el("strong","",title),when);
     const actions = el("div","entry-actions");
     row.append(head,el("p","entry-text",item.text),actions);
     if (!item.parent) {
@@ -177,7 +177,7 @@
         toggle.textContent = panel.hidden ? label : "Chiudi discussione";
         toggle.setAttribute("aria-expanded", String(!panel.hidden));
         if (!panel.hidden) {
-          if (!panel.firstChild) discussion(panel, String(item.id), "Proposta n. "+item.id, n=>replyCount(row,n));
+          if (!panel.firstChild) discussion(panel, String(item.id), "Commenti", n=>replyCount(row,n));
           panel.scrollIntoView({block:"nearest"});
           panel.querySelector("h4").focus({preventScroll:true});
         }
