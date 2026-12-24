@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="nazionale.css?v=8061dd996ae2">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
   <script src="nazionale.js?v=0efcf5081c41" defer></script>
+  <link rel="stylesheet" href="prima-pagina.css?v=2fc35cb0d9d6">
+  <script src="prima-pagina.js?v=a66cdcb01564" defer></script>
   <link rel="preload" as="font" href="assets/news-pd.woff2" type="font/woff2" crossorigin>
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta name="google-site-verification" content="wLfV4k7v3lP4SzSpL89mYnVOckN8L1XdzpfMzIE2l_Y" />
@@ -46,30 +48,71 @@
 </header>
 <div id="contenuto" tabindex="-1">
 <main id="main">
-<section class="manifesto" aria-labelledby="promessa">
-<h1 id="promessa">La politica si può <em>riscrivere.</em></h1>
-<p>L’intelligenza artificiale studia cosa funziona nel mondo <span class="bozza">e scrive una prima proposta per l’Italia, tenendo conto dei vincoli di bilancio.</span> <span class="verifica">Noi verifichiamo le fonti e <span class="conti">rifacciamo i conti.</span> <strong>Tu puoi migliorarla.</strong></span></p>
-</section>
-<section class="lead" aria-labelledby="titolo">
-<div class="copy">
-<h2 id="titolo">A che ora <em>ti serve il nido?</em></h2>
-<p class="example">Fino a <strong>1.000 nidi in tutta Italia</strong> potrebbero aprire prima o chiudere più tardi, nei giorni che servono alle famiglie. Senza aumentare le rette.</p>
-<div class="actions"><a class="cta" href="/asili-nido">Leggi la proposta per l’Italia</a>
-<a class="watch" href="https://youtube.com/shorts/t_svzAqdtVw" target="_blank" rel="noopener noreferrer" aria-label="Guarda il video sul nido su YouTube, 1 minuto e 18 secondi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9 6.7 17.4 12 9 17.3Z" fill="white"/></svg><span><span class="verb">Guarda il </span><span class="noun">video</span><span class="duration"> · 1:18</span></span></a></div>
-<div class="source"><a href="/metodo#verifica">Bozza dell’IA da verificare</a><time datetime="2026-12-18">18 dicembre 2026</time></div>
-</div>
-<figure><img width="1474" height="1067" alt="Una seggiolina rossa vuota davanti a un orologio, con i portici di Bologna sullo sfondo." src="assets/nidi-850.webp" srcset="assets/nidi-480.webp 480w, assets/nidi-850.webp 850w, assets/nidi-1474.webp 1474w" sizes="(max-width:750px) 72vw, (min-width:1536px) 700px, 46vw" fetchpriority="high"><figcaption>Bologna, Savena · Illustrazione con&nbsp;IA</figcaption></figure>
-</section>
-<section class="debate" aria-labelledby="draft-name">
-<h2 id="draft-name">L’esempio<br> di Bologna</h2>
-<div><p>Alle 17:45 sei in ritardo o in anticipo?</p><p>Il prolungamento finisce alle 17:30 al Pezzoli e alle 18 al Cavazzoni. Due nidi nello stesso quartiere.</p></div>
-<button class="link" data-show="calcolo">Prova con il tuo turno <span aria-hidden="true">→</span></button>
-</section>
-<section class="desk" aria-labelledby="desk">
-<h2 id="desk">Dalla <br>redazione</h2>
-<a class="story" href="/nido-cavazzoni-bologna"><span class="thumb school"><img src="assets/cavazzoni-pd.webp" width="540" height="960" loading="lazy" alt=""></span><span><span class="genre">LA PROVA DEI CONTI</span><strong>Cinque milioni per il nido Cavazzoni. È il costo finale?</strong></span></a>
-<a class="story" href="/bonus-patente"><span class="thumb truck"><img src="assets/patente-pd.webp" width="520" height="924" loading="lazy" alt=""></span><span><span class="genre">BONUS PATENTE</span><strong>Corso da 4.000 €. Quanto ti resta da pagare dopo il rimborso?</strong></span></a>
-</section>
+  <section class="savena" aria-labelledby="titolo">
+    <div class="panorama">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/bologna-verticale.webp" width="900" height="1124">
+        <img src="assets/bologna-savena.webp" width="2172" height="724" fetchpriority="high" alt="Una donna e un bambino con lo zainetto giallo camminano verso il nido sotto i portici di Bologna.">
+      </picture>
+      <div class="domanda">
+        <p id="draft-name" class="luogo">Bologna · Savena</p>
+        <h2 id="titolo">A che ora arrivi al nido?</h2>
+        <div class="orologio">
+          <button type="button" id="prima" hidden aria-label="Anticipa di 5 minuti" aria-controls="arrivo confronto"></button>
+          <span id="arrivo" aria-label="Ora di arrivo al nido" aria-valuemin="960" aria-valuemax="1140" aria-describedby="intervallo">17:45</span>
+          <button type="button" id="dopo" hidden aria-label="Posticipa di 5 minuti" aria-controls="arrivo confronto"></button>
+        </div>
+        <p id="intervallo">Cambia l’orario di 5 minuti</p>
+      </div>
+    </div>
+    <div class="riscontri">
+      <div id="confronto" aria-live="polite" aria-atomic="true">
+        <div>
+          <h3>Nido Pezzoli <span>Uscita alle <time datetime="17:30">17:30</time></span></h3>
+          <strong id="pezzoli" data-esito="dopo">15 minuti dopo</strong>
+        </div>
+        <div>
+          <h3>Nido Cavazzoni <span>Uscita alle <time datetime="18:00">18:00</time></span></h3>
+          <strong id="cavazzoni" data-esito="prima">15 minuti prima</strong>
+        </div>
+      </div>
+      <div class="orari">
+        <p>Sezione Grandi con prolungamento massimo già concesso. <a href="https://www.comune.bologna.it/myportal/C_A944/api/content/download?id=69d7c77cbc868f009928f17e#page=28" target="_blank" rel="noopener noreferrer">Bando di Bologna <span aria-hidden="true">↗</span></a></p>
+        <button id="turno" data-show="calcolo">Prova con il tuo turno <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="iniziativa" aria-labelledby="misura">
+    <div>
+      <p class="rubrica">La proposta per l’Italia</p>
+      <h2 id="misura">Orari più flessibili<br> in <span>1.000 nidi.</span></h2>
+      <p class="sintesi">Fino a 1.000 nidi potrebbero aprire prima o chiudere più tardi nei giorni in cui serve alle famiglie. Senza aumentare le rette.</p>
+      <a class="approfondisci" href="/asili-nido">Leggi la proposta per l’Italia <span aria-hidden="true">→</span></a>
+      <p class="stato"><a href="/metodo#verifica">Bozza dell’IA da verificare</a> <span>·</span> <time datetime="2026-12-18">18 dicembre 2026</time></p>
+    </div>
+    <div class="racconto">
+      <a href="https://youtube.com/shorts/t_svzAqdtVw" target="_blank" rel="noopener noreferrer" aria-label="Guarda il video sul nido su YouTube, 1 minuto e 18 secondi">
+        <img src="assets/aula-nido.webp" width="1000" height="562" loading="lazy" alt="Due zainetti ai piedi di una seggiolina rossa, in una classe vuota.">
+        <span>Guarda il video · 1:18 <span aria-hidden="true">↗</span></span>
+      </a>
+      <p>Illustrazioni con IA</p>
+    </div>
+  </section>
+  <section class="intento" aria-labelledby="promessa">
+    <h1 id="promessa">La politica si può <span>riscrivere.</span></h1>
+    <p>L’intelligenza artificiale studia cosa funziona nel mondo e scrive una prima proposta per l’Italia, tenendo conto dei vincoli di bilancio. Noi verifichiamo le fonti e rifacciamo i conti. <a href="/partecipa">Tu puoi migliorarla.<span aria-hidden="true"> ↗</span></a></p>
+  </section>
+  <section class="inchieste" aria-labelledby="desk">
+    <h2 id="desk">Dalla redazione</h2>
+    <a href="/nido-cavazzoni-bologna">
+      <span class="thumb school"><img src="assets/cavazzoni-pd.webp" width="540" height="960" loading="lazy" alt=""></span>
+      <div><p class="rubrica">La prova dei conti</p><h3>Cinque milioni per il nido Cavazzoni. È il costo finale?</h3></div>
+    </a>
+    <a href="/bonus-patente">
+      <span class="thumb truck"><img src="assets/patente-pd.webp" width="520" height="924" loading="lazy" alt=""></span>
+      <div><p class="rubrica">Bonus patente</p><h3>Corso da 4.000 €. Quanto ti resta da pagare dopo il rimborso?</h3></div>
+    </a>
+  </section>
   <section class="frame latest" aria-labelledby="titolo-edizione">
       <header class="front-date">
         <h2 id="titolo-edizione">Il notiziario</h2>
