@@ -160,11 +160,11 @@
   function entry(item, changed) {
     const row = el("article","reader-entry");
     row.dataset.entry = String(item.id);
-    const title = item.parent ? "Commento" : topics.get(item.topic) || "Proposta";
     const head = el("div","entry-meta");
+    if (!item.parent) head.append(el("strong","",topics.get(item.topic) || "Proposta"));
     const when = el("time","",date.format(item.created));
     when.dateTime = new Date(item.created).toISOString();
-    head.append(el("strong","",title),when);
+    head.append(when);
     const actions = el("div","entry-actions");
     row.append(head,el("p","entry-text",item.text),actions);
     if (!item.parent) {
