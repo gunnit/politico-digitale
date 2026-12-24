@@ -32,7 +32,7 @@ if mobile:
     devices=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
     choices=[(tuple(map(int,k.split('iOS-')[-1].split('-'))),d) for k,ds in devices.items() if 'iOS-' in k for d in ds if d['name'].startswith('iPhone')]
     print('Devices',[(v,d['name']) for v,d in choices][:20])
-    v,d=max(choices,key=lambda t:(t[0],t[1]['name'] in ('iPhone 17','iPhone 16','iPhone 15'),'Max' not in t[1]['name']))
+    v,d=max(choices,key=lambda t:('SE' in t[1]['name'],t[1]['name'] in ('iPhone 16e','iPhone 17e','iPhone 15'),t[0],'Max' not in t[1]['name']))
     print('Using',d['name'],v)
     subprocess.run(['xcrun','simctl','bootstatus',d['udid'],'-b'],check=True,timeout=165)
     caps.update({'safari:useSimulator':True,'safari:deviceUDID':d['udid']})

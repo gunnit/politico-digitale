@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 13
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
           name: layout-mac
           path: proof/mac
           retention-days: 1
-      - name: Verify Safari in the iPhone Simulator
+      - name: Verify Safari on a smaller iPhone Simulator
         if: always()
         run: python3 -u .github/qa/safari.py iphone
       - name: Save phone evidence
