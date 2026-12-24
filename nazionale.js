@@ -18,6 +18,12 @@ const clock=m=>[Math.floor(m/60)%24,m%60].map(n=>String(n).padStart(2,'0')).join
 const minutes=m=>Math.abs(m)+(Math.abs(m)===1?' minuto':' minuti');
 function showCalculation(){
   const fields=Object.keys(values);
+  // Anche i browser che rendono il controllo dell'ora come testo accettano HH:MM.
+  const end=el('endtime');
+  if(end.type==='text'){
+    end.pattern='(?:[01][0-9]|2[0-3]):[0-5][0-9]';
+    end.placeholder='HH:MM';
+  }
   function calculate(){
     const baby=el('age').value==='baby';
     const limit=el('pickup');
@@ -25,8 +31,9 @@ function showCalculation(){
     limit.disabled=baby;
     for(const key of fields)values[key]=el(key).value;
     write('rule',baby?'A Bologna puoi chiedere il prolungamento solo quando il bambino compie un anno. Per il tempo pieno standard il calcolo usa le 16:30.':'Usa l’orario che il nido ti ha confermato. A Bologna puoi chiedere il prolungamento dai 12 mesi. Se cambi orario durante l’anno, la modifica parte dal mese successivo alla richiesta.');
-    const valid=el('trip').validity.valid&&el('endtime').validity.valid;
-    const arrival=el('endtime').valueAsNumber/60000+Number(values.trip);
+    const valid=el('trip').validity.valid&&end.validity.valid;
+    const [hours,minutesOfHour]=end.value.split(':').map(Number);
+    const arrival=hours*60+minutesOfHour+Number(values.trip);
     const delta=+limit.value-arrival;
     el('margin').classList.toggle('late',valid&&delta<0);
     if(!valid){
@@ -42,6 +49,7 @@ function showCalculation(){
   }
   function restore(){for(const key of fields)el(key).value=values[key];calculate()}
   for(const key of fields)el(key).oninput=calculate;
+  el('age').onchange=el('pickup').onchange=calculate;
   el('reset').onclick=()=>{Object.assign(values,defaults);restore()};
   restore();
 }

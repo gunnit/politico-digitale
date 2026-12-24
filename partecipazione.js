@@ -12,7 +12,11 @@
   const counter = byId("proposta-conteggio");
   const status = byId("proposta-stato");
   const result = byId("proposta-risultato");
-  const preview = byId("proposta-immagine");
+  // Mostra direttamente la tela. La lettura del PNG serve solo per il file.
+  const preview = document.createElement("canvas");
+  preview.id = "proposta-immagine";
+  preview.setAttribute("role", "img");
+  byId(preview.id).replaceWith(preview);
   const download = byId("proposta-scarica");
   const copy = byId("proposta-copia");
   const share = byId("proposta-condividi");
@@ -61,14 +65,16 @@
     clearTimeout(timer);
     if (!posterText) return;
     try {
-      const png = makePoster(statement());
-      preview.src = png;
-      preview.alt = question + " " + attribution + " «" + statement() + "». " + channel;
+      makePoster(statement());
+      preview.setAttribute("aria-label", question + " " + attribution + " «" + statement() + "». " + channel);
+      result.hidden = false;
+      const png = preview.toDataURL("image/png");
+      if (!png.startsWith("data:image/png;base64,")) throw new Error("PNG non disponibile");
       download.href = png;
       download.download = "politico-digitale-" + topic + ".png";
-      result.hidden = download.hidden = false;
+      download.hidden = false;
     } catch {
-      result.hidden = download.hidden = true;
+      download.hidden = true;
       download.removeAttribute("href");
       status.textContent = "Immagine non disponibile. Puoi comunque copiare il testo.";
     }
@@ -117,8 +123,8 @@
     clearTimeout(timer);
     if (!value) {
       result.hidden = download.hidden = true;
-      preview.removeAttribute("src");
-      preview.alt = "Anteprima del manifesto";
+      preview.width = preview.width;
+      preview.removeAttribute("aria-label");
       download.removeAttribute("href");
     } else if (event && !result.hidden) {
       // Avoid encoding a new PNG on every keystroke. Flush before a download.
@@ -152,7 +158,7 @@
   }
 
   function makePoster(statement) {
-    const canvas = document.createElement("canvas");
+    const canvas = preview;
     canvas.width = 1080;
     canvas.height = 1350;
     const ctx = canvas.getContext("2d");
@@ -230,7 +236,6 @@
     ctx.fillStyle = paper;
     type(700, 47);
     ctx.fillText(channel, margin, 1305, width);
-    return canvas.toDataURL("image/png");
   }
 
   // Keep text local to this history entry. Never put it in a query or form URL.

@@ -61,8 +61,10 @@
         adjusted = false;
       }
       const reflect = () => {
-        const m = end.valueAsNumber / 60000 + trip.valueAsNumber;
-        if (trip.validity.valid && end.validity.valid && m >= min && m <= max) display(m);
+        if (!trip.validity.valid || !end.validity.valid) return;
+        const [hours, minutes] = end.value.split(':').map(Number);
+        const m = hours * 60 + minutes + trip.valueAsNumber;
+        if (m >= min && m <= max) display(m);
       };
       trip.addEventListener('input', reflect);
       end.addEventListener('input', reflect);

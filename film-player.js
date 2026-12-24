@@ -97,6 +97,7 @@
   window.PoliticoYouTube = {mount, valid, plainClick};
 
   function openDetails() {
+    if (!location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
     if (target instanceof HTMLDetailsElement) target.open = true;
   }

@@ -160,6 +160,7 @@
   .take-part #manifesto h2.display { font-size: clamp(37px,4.1vw,63px); }
   #manifesto .rule-choice { margin: 24px 0; }
   #manifesto .rule-choice label { font-size: 1rem; }
+  :is(#manifesto,#bacheca,#calcolo) select { height: 46px; }
   #manifesto .scenario { margin-top: 0; font: 625 clamp(24px, 2.2vw, 34px)/1.2 var(--nr); }
   :is(#manifesto,#bacheca,#calcolo) :is(input:not([type=checkbox]),textarea,select) {
     color: var(--ink);
@@ -184,6 +185,7 @@
   }
   #proposta-form .input-caption { font-size: .91rem; color: #40584f; margin-top: .6em; }
   #proposta-form .actions { flex-wrap: wrap; column-gap: 1.4em; }
+  #proposta-form #proposta-scarica { white-space: nowrap; }
   #condividi-regola { margin-top: 1.4em; padding-top: 1.4em; }
   #condividi-regola .pd-button { margin-bottom: 1em; }
   #manifesto #proposta-risultato {
@@ -193,6 +195,8 @@
     border: none;
   }
   #proposta-risultato #proposta-immagine {
+    display: block;
+    height: auto;
     width: min(90%,380px);
     box-shadow: 0 3px 0 #192b2426;
   }
