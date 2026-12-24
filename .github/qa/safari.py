@@ -5,8 +5,8 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 mobile = sys.argv[1] == 'iphone'
-out = Path('proof')
-out.mkdir(exist_ok=True)
+out = Path('proof',sys.argv[1])
+out.mkdir(exist_ok=True,parents=True)
 server = 'http://localhost:4444'
 sid = ''
 probe = (Path(__file__).parent / 'layout.js').read_text()
@@ -39,7 +39,15 @@ if mobile:
 driver=subprocess.Popen(['/usr/bin/safaridriver','-p','4444'])
 try:
     time.sleep(1)
-    session=call('/session',{'capabilities':{'alwaysMatch':caps}})
+    try:
+        session=call('/session',{'capabilities':{'alwaysMatch':caps}})
+    except RuntimeError as error:
+        if not mobile: raise
+        print('Device selection',error)
+        time.sleep(5)
+        del caps['safari:deviceUDID']
+        caps['safari:deviceType']='iPhone'
+        session=call('/session',{'capabilities':{'alwaysMatch':caps}})
     sid='/session/'+session['sessionId']
     print('Safari',session['capabilities'])
     if not mobile:
@@ -68,12 +76,15 @@ try:
                 print('Calculator',js('return '+probe)['fields'],js("return document.querySelector('#panel').innerText.includes('75 minuti')"))
                 print('Time',js("const t=document.querySelector('#endtime');return [t.type,t.value,document.querySelector('#margin').innerText]"))
                 screenshot('turno')
+                assert js("return document.querySelector('#margin').textContent.includes('75 minuti')")
             elif page=='partecipa':
                 js("document.querySelector('#tema-regola').scrollIntoView({block:'center'})")
                 time.sleep(.7)
                 screenshot('manifesto')
                 print('Poster',js("const e=document.querySelector('#proposta-immagine'),s=document.querySelector('#proposta-scarica');return [e.tagName,e.naturalWidth,e.width,e.height,e.clientWidth,e.clientHeight,s.href.length,s.href.slice(0,22),s.hidden,document.querySelector('#proposta-stato').innerText]"))
                 print('Drafts',js("return Array.from(document.querySelector('#tema-regola').options,o=>{o.selected=true;o.parentElement.dispatchEvent(new Event('change'));const t=document.querySelector('#proposta-testo');return t.scrollHeight-t.clientHeight})"))
+                print('Controls',js("return Array.from(document.querySelectorAll('select'),s=>[s.id,s.offsetWidth,s.offsetHeight])"))
+                assert js("return document.querySelector('#proposta-immagine').tagName==='CANVAS' && document.querySelector('#proposta-scarica').href.startsWith('data:image/png;base64,')")
             elif page=='asili-nido':
                 js("document.querySelector('#model').scrollIntoView({block:'center'})")
                 time.sleep(.7)

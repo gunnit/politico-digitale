@@ -6,26 +6,32 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 13
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [iphone]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check public URLs
+      - name: Verify Safari on the Mac
         run: |
           xcodebuild -version
           safaridriver --version
           sudo safaridriver --enable
-          python3 -u .github/qa/safari.py ${{ matrix.target }}
-      - name: Save layout evidence
+          python3 -u .github/qa/safari.py mac
+      - name: Save desktop evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: layout-${{ matrix.target }}
-          path: proof
+          name: layout-mac
+          path: proof/mac
+          retention-days: 1
+      - name: Verify Safari in the iPhone Simulator
+        if: always()
+        run: python3 -u .github/qa/safari.py iphone
+      - name: Save phone evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-iphone
+          path: proof/iphone
           retention-days: 1
