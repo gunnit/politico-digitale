@@ -6,8 +6,8 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-26
-    timeout-minutes: 23
+    runs-on: macos-15
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,6 +18,9 @@ jobs:
           safaridriver --version
           sudo safaridriver --enable
           python3 -u .github/qa/safari.py iphone
+      - name: Test the iOS web view if the driver cannot control Safari
+        if: failure()
+        run: bash .github/qa/ios.sh
       - name: Save phone evidence
         if: always()
         uses: actions/upload-artifact@v4

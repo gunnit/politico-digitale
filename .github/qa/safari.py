@@ -36,8 +36,13 @@ if mobile:
     print('Devices',[(v,d['name']) for v,d in choices][:20])
     v,d=max(choices,key=lambda t:(t[0],t[1]['name'] in ('iPhone 17','iPhone 16','iPhone 15'),'Max' not in t[1]['name']))
     print('Using',d['name'],v)
-    subprocess.run(['xcrun','simctl','bootstatus',d['udid'],'-b'],check=True,timeout=320,stdout=subprocess.DEVNULL)
+    Path("simulator-id").write_text(d['udid'])
+    subprocess.run(['xcrun','simctl','bootstatus',d['udid'],'-b'],check=True,timeout=420,stdout=subprocess.DEVNULL)
     print('Simulator ready')
+    subprocess.run(['open','-a','Simulator','--args','-CurrentDeviceUDID',d['udid']],timeout=50)
+    subprocess.run(['xcrun','simctl','openurl',d['udid'],'https://politicodigitale.eu/'],timeout=90)
+    time.sleep(24)
+    subprocess.run(['xcrun','simctl','io',d['udid'],'screenshot',str(out/'initial-safari.png')],timeout=45)
     caps.update({'safari:useSimulator':True,'safari:deviceUDID':d['udid']})
 driver=subprocess.Popen(['/usr/bin/safaridriver','-p','4444'])
 try:
@@ -55,7 +60,7 @@ try:
     except (RuntimeError,OSError) as error:
         if not mobile: raise
         print('Device selection',error)
-        time.sleep(5)
+        time.sleep(12)
         del caps['safari:deviceUDID']
         caps['safari:deviceType']='iPhone'
         session=call('/session',{'capabilities':{'alwaysMatch':caps}})
