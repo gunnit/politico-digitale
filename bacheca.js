@@ -165,7 +165,9 @@
     const head = el("div","entry-meta");
     const when = el("time","",date.format(item.created));
     when.dateTime = new Date(item.created).toISOString();
-    head.append(el("strong","",title + " · n. " + item.id),when);
+    const label=el("strong","",title + " · n. " + item.id);
+    if (item.byline) label.append(el("span","entry-byline",item.byline));
+    head.append(label,when);
     const actions = el("div","entry-actions");
     row.append(head,el("p","entry-text",item.text),actions);
     if (!item.parent) {
@@ -223,7 +225,7 @@
       refresh.disabled=more.disabled=true;
       message.textContent="Caricamento…";
       try {
-        const data=await request(path+(append&&cursor?(path.includes("?")?"&":"?")+"before="+cursor:""));
+        const data=await request(path+(path.includes("?")?"&":"?")+"byline=1"+(append&&cursor?"&before="+cursor:""));
         if (run!==version) return;
         const current=new Map([...list.children].map(row=>[row.dataset.entry,row]));
         const nodes=data.items.map(item=>{
