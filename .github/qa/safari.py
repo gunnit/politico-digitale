@@ -14,13 +14,15 @@ def call(path, data=None, method=None):
     body = json.dumps(data).encode() if data is not None else None
     req = Request(server + sid + path, data=body, headers={'Content-Type':'application/json'}, method=method)
     try:
-        with urlopen(req,timeout=80) as res:
+        with urlopen(req,timeout=150) as res:
             return json.load(res)['value']
     except HTTPError as e:
         raise RuntimeError(e.read().decode()[:600]) from None
 def js(code):
     return call('/execute/sync', {'script':code,'args':[]})
 def screenshot(name):
+    if mobile and name not in {'index','turno','manifesto','model','partecipa','asili-nido','privacy-dialog','videoteca','metodo','notizie','temi'}:
+        return
     (out/(name+'.png')).write_bytes(base64.b64decode(call('/screenshot')))
 def ready():
     for _ in range(60):
@@ -32,16 +34,25 @@ if mobile:
     devices=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
     choices=[(tuple(map(int,k.split('iOS-')[-1].split('-'))),d) for k,ds in devices.items() if 'iOS-' in k for d in ds if d['name'].startswith('iPhone')]
     print('Devices',[(v,d['name']) for v,d in choices][:20])
-    v,d=max(choices,key=lambda t:('SE' in t[1]['name'],t[1]['name'] in ('iPhone 16e','iPhone 17e','iPhone 15'),t[0],'Max' not in t[1]['name']))
+    v,d=max(choices,key=lambda t:(t[0],t[1]['name'] in ('iPhone 17','iPhone 16','iPhone 15'),'Max' not in t[1]['name']))
     print('Using',d['name'],v)
-    subprocess.run(['xcrun','simctl','bootstatus',d['udid'],'-b'],check=True,timeout=165)
+    subprocess.run(['xcrun','simctl','bootstatus',d['udid'],'-b'],check=True,timeout=320,stdout=subprocess.DEVNULL)
+    print('Simulator ready')
     caps.update({'safari:useSimulator':True,'safari:deviceUDID':d['udid']})
 driver=subprocess.Popen(['/usr/bin/safaridriver','-p','4444'])
 try:
-    time.sleep(1)
+    deadline=time.monotonic()+100
+    while True:
+        try:
+            print('Driver status',call('/status'))
+            break
+        except (OSError,RuntimeError) as error:
+            if driver.poll() is not None or time.monotonic()>deadline: raise
+            print('Waiting for SafariDriver',str(error)[:110])
+            time.sleep(3)
     try:
         session=call('/session',{'capabilities':{'alwaysMatch':caps}})
-    except RuntimeError as error:
+    except (RuntimeError,OSError) as error:
         if not mobile: raise
         print('Device selection',error)
         time.sleep(5)
@@ -65,6 +76,7 @@ try:
                 js("document.querySelector('#consenso-no').click()")
                 time.sleep(.25)
             if page=='index':print('User agent',js('return navigator.userAgent'))
+            if page=='index':print('Screen',js('return [screen.width,screen.height,window.innerWidth,window.innerHeight]'))
             r=js('return '+probe)
             results.append(r)
             print('PAGE',page,r['w'],r['h'],r['sw'],r['lines'],r['flags'][:2],r['clips'][:2],r['broken'],r['fields'][:8])

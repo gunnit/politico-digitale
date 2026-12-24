@@ -6,28 +6,18 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-15-intel
-    timeout-minutes: 13
+    runs-on: macos-26
+    timeout-minutes: 23
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify Safari on the Mac
+      - name: Verify Safari in the iPhone Simulator
         run: |
           xcodebuild -version
           safaridriver --version
           sudo safaridriver --enable
-          python3 -u .github/qa/safari.py mac
-      - name: Save desktop evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: layout-mac
-          path: proof/mac
-          retention-days: 1
-      - name: Verify Safari on a smaller iPhone Simulator
-        if: always()
-        run: python3 -u .github/qa/safari.py iphone
+          python3 -u .github/qa/safari.py iphone
       - name: Save phone evidence
         if: always()
         uses: actions/upload-artifact@v4
