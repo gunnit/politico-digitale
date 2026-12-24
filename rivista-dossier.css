@@ -254,7 +254,8 @@
 }
 #metodo .steps h3 { margin: .05em 0 0; text-wrap: pretty; }
 #metodo .met-stato h3 { color: var(--forest); }
-#metodo #origini p:last-of-type { font-size: 1rem; line-height: 2; }
+#metodo #origini p:last-of-type { font-size: 1rem; line-height: 2; text-wrap: balance; }
+#metodo #origini p:last-of-type a { white-space: nowrap; }
 @media (max-width: 750px) {
   #metodo .met-indice { margin-top: .8rem; padding: 14px 0 2px; }
   #metodo .met-indice .category { width: 100%; }

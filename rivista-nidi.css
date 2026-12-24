@@ -302,6 +302,7 @@
   #nido .model select{font-size:16px;text-overflow:ellipsis}
 }
 @media(max-width:365px){
+  #nido .model {margin-inline:calc(-50% / 9);padding-inline:5vw}
   #nido .apertura .actions {align-items:start;flex-direction:column}
   #nido .contents>div {display:block}
   #nido .contents a, #nido .contents button{min-height:44px}

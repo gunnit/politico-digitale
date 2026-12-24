@@ -310,7 +310,7 @@
 .rivista .short-head button { font: 500 2rem/1 var(--dm); }
 .rivista .short-item .reel-reference { font-size: .87rem; }
 .rivista .collection .short-grid { row-gap: 36px; }
-.rivista .collection .short-item .short-links { margin-top: 10px; }
+.rivista .collection .short-item .short-links { margin-top: auto; padding-top: 10px; }
 .rivista .library .film-grid { column-gap: 3.8%; }
 @media (min-width: 1001px) {
   .rivista .film-grid:not(:has([hidden])) {
@@ -430,6 +430,7 @@
 .rivista .side-index :is(li,li:last-child) { border-color: var(--rule); }
 .rivista .side-index a:hover { color: var(--red); }
 .rivista .issue-brief { max-width: 100%; }
+.rivista .issue-brief > header + p { margin-top: 12px; }
 .rivista .issue-brief + .issue-brief { padding-top: var(--section-gap); margin-top: var(--section-gap); }
 .rivista .issue-brief h2 {
   margin: .23em 0 .35em;

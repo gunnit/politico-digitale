@@ -47,7 +47,7 @@ function showCalculation(){
 }
 function showLicence(){
   const amount=el('price');
-  const euro=cents=>(cents/100).toLocaleString('it-IT',{useGrouping:'always',minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2})+' €';
+  const euro=cents=>(cents/100).toLocaleString('it-IT',{useGrouping:'always',minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2})+'\u00a0€';
   amount.value=price;
   amount.oninput=()=>{
     price=amount.value;
@@ -59,12 +59,16 @@ function showLicence(){
     const refund=Math.min(quote*80,250000);
     write('refund','Rimborso previsto di '+euro(refund)+'.');
     write('cost','A tuo carico '+euro(quote*100-refund));
-    write('threshold',quote>3125?'L’80% sarebbe '+euro(quote*80)+'. Si applica il limite di 2.500 €.':quote===3125?'Con questo importo raggiungi esattamente il massimale.':'Il rimborso rientra nel limite di 2.500 €.');
+    write('threshold',quote>3125?'L’80% sarebbe '+euro(quote*80)+'. Si applica il limite di 2.500\u00a0€.':quote===3125?'Con questo importo raggiungi esattamente il massimale.':'Il rimborso rientra nel limite di 2.500\u00a0€.');
   };
   amount.oninput();
 }
 function toggleNav(active){nav.classList.toggle('open',active);menu.setAttribute('aria-expanded',String(active))}
 menu.addEventListener('click',()=>toggleNav(!nav.classList.contains('open')));
+document.addEventListener('focusin',e=>{
+  if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))toggleNav(false);
+});
+matchMedia('(max-width:750px)').addEventListener('change',()=>toggleNav(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggleNav(false);menu.focus()}});
 document.addEventListener('click',e=>{
   const action=e.target.closest('[data-show]');
@@ -136,7 +140,7 @@ if(location.hash==='#risorse')el('risorse').open=true;
 // National spending scenarios. Each alternative uses 40 five-day weeks.
 // The full evaluation budget is included even for a smaller trial.
 const quantities = new Intl.NumberFormat('it-IT',{useGrouping:'always'});
-const displayMoney = n=>quantities.format(n)+' €';
+const displayMoney = n=>quantities.format(n)+'\u00a0€';
 const costs = {
   team:Math.round((2700*2+2236)*200*1.25)/100+1000,
   single:161*40,

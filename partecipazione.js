@@ -377,6 +377,22 @@
   heading.hidden = source.hidden = false;
   restoreDrafts();
   showTopic(topicFromUrl());
+  // La bacheca crea il secondo selettore dopo questo script. Il testo
+  // completo resta disponibile per il titolo delle discussioni.
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!window.ResizeObserver) return;
+    const sizes = new ResizeObserver(entries => {
+      for (const { target, contentRect } of entries) {
+        const compact = contentRect.width < 21 * parseFloat(getComputedStyle(target).fontSize);
+        for (const option of target.options) {
+          const label = compact ? option.text.split(" · ")[0] : option.text;
+          if (option.label !== label) option.label = label;
+        }
+      }
+    });
+    document.querySelectorAll("#tema-regola, #bacheca .topic-picker select")
+      .forEach(select => sizes.observe(select));
+  });
   // Fonts and branding enhance the preview but must not block it.
   document.fonts?.ready.then(renderPoster);
   mark?.addEventListener("load", renderPoster, { once: true });

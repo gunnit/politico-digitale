@@ -45,7 +45,7 @@
     const places = counts();
     const required = sum(places.map(n => Math.ceil(n * 2 / 3)));
     const full = sum(places);
-    scope.replaceChildren(new Option('Minimo richiesto (' + required + ' su ' + full + ')', required));
+    scope.replaceChildren(new Option('Minimo (' + required + ' su ' + full + ')', required));
     if (required !== full) scope.add(new Option('Tutti i collegi (' + full + ')', full));
     scope.hidden = id('nome-copertura').hidden = required === full;
     calculate();
@@ -54,8 +54,8 @@
     const prev = area.value;
     id('nome-territorio').textContent = isSenate() ? 'Regione' : 'Circoscrizione';
     area.replaceChildren(...Object.keys(districts()).map(place => new Option(place, place)));
-    area.add(new Option(isSenate() ? 'Tutte le 18 regioni incluse' : 'Tutte le 26 circoscrizioni incluse', 'tutti'));
-    if (!isSenate()) area.add(new Option('Esempio su 14 circoscrizioni', 'esempio'), 0);
+    area.add(new Option(isSenate() ? 'Tutte le 18 regioni' : 'Tutte le 26 circoscrizioni', 'tutti'));
+    if (!isSenate()) area.add(new Option('14 circoscrizioni (esempio)', 'esempio'), 0);
     if (prev && prev !== 'esempio') {
       const region = prev.replace(/ [1-4]$/, '');
       const match = Object.keys(districts()).find(name => name === region || name.startsWith(region + ' '));
