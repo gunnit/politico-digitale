@@ -296,7 +296,7 @@
       manualCopy = undefined;
       copy.focus();
     }
-    if (text === posterText) status.textContent = "Testo copiato. Ora puoi incollarlo nel modulo o su GitHub.";
+    if (text === posterText) status.textContent = "Testo copiato.";
   }
 
   async function sharePoster() {

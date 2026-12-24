@@ -1,0 +1,73 @@
+/* La bacheca condivide i colori e la tipografia del manifesto. */
+#bacheca {scroll-margin-top:0}
+#condividi-regola .pd-button {margin-bottom:10px}
+#bacheca .board-stories {row-gap:18px}
+.board-stories>h3 {grid-column:1/-1}
+#bacheca .board-stories>h3 {margin:0;border-top:1px solid var(--pd-line);padding-top:24px}
+.board-stories .entry-actions {margin-top:auto}
+.board-stories .entry-actions button {font-size:1rem}
+#bacheca .entry-actions {display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap}
+#bacheca .entry-actions button {min-height:44px}
+#bacheca .entry-actions>:first-child {color:var(--pd-red)}
+#bacheca .board-compose, .board-feed, #thread-redazione {grid-column:1/-1;scroll-margin-top:16px}
+.board-compose {
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:20px var(--column-gap);padding:clamp(18px,2.3vw,34px);
+  border-top:4px solid var(--pd-green);background:var(--pd-tint)
+}
+.board-compose h3 {margin-top:6px}
+.board-compose p:not(.rubric) {max-width:42ch;font-size:1rem}
+.board-compose a,.board-consent a {text-decoration:underline;text-underline-offset:3px}
+.board-form {display:grid;gap:14px;min-width:0}
+.board-form label:not(.board-consent),#ritiro label {display:block;color:var(--pd-green);font-weight:bold;font-size:1rem}
+.board-form textarea,.board-form select,.report-controls select,#ritiro input {
+  display:block;width:100%;max-width:100%;min-width:0;
+  padding:12px 14px;background:var(--pd-paper);font-size:1rem;line-height:1.45;
+  color:var(--pd-ink);border:1px solid var(--pd-green);border-radius:2px;font-weight:400;
+}
+.board-form select,.board-form textarea {margin-top:5px}
+.board-form textarea {min-height:116px;resize:vertical}
+.board-form .board-trap {position:absolute;left:-9999px;width:1px;height:1px}
+.board-form .post-meta {margin-top:-9px;display:flex;justify-content:space-between;gap:12px;color:#385448;font-size:.875rem}
+.post-count {white-space:nowrap;font-variant-numeric:tabular-nums}
+.board-consent {display:flex;align-items:flex-start;gap:10px;line-height:1.42;font-size:.93rem}
+.board-consent input {accent-color:var(--pd-green);margin:2px 0 0;flex:0 0 20px;width:20px;height:20px}
+.board-form .pd-button {justify-self:start}
+.board-form:has(input[type=checkbox]:not(:checked)) .pd-button {background:var(--pd-green)}
+#bacheca button:disabled {cursor:wait;opacity:.66}
+.board-status,.board-note {font-size:.96rem;color:var(--pd-green);overflow-wrap:anywhere}
+.board-status:empty,.board-note:empty {display:none}
+.board-status strong {display:block}
+.board-feed {border-top:3px solid var(--pd-green);padding-top:25px}
+.feed-heading {display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;margin-bottom:15px;color:var(--pd-green)}
+#bacheca .feed-heading h3 {margin:0}
+#bacheca h4 {margin:0;font:700 1.34rem/1.25 Georgia,serif}
+.reader-entry {border-top:1px solid var(--pd-line);padding:20px 0 10px;font-size:1rem}
+.entry-meta {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;color:var(--pd-green)}
+.entry-meta time {font-size:.875rem;color:var(--pd-field-hint)}
+.entry-text {max-width:82ch;white-space:pre-wrap;overflow-wrap:anywhere;margin-block:10px 4px}
+.reader-entry .entry-actions>:only-child {font-size:.875rem}
+.board-panel {margin-block:10px;background:#f1f4eb;border-left:4px solid var(--pd-green);padding:clamp(14px,2.1vw,30px)}
+.board-panel .board-form {max-width:760px;margin-bottom:20px}
+.board-panel input {min-width:0}
+.board-panel .reader-entry {padding:12px 0 4px}
+.board-panel .reader-entry .entry-text {margin-block:4px 0}
+#bacheca summary {cursor:pointer;font-weight:bold;text-decoration:underline;text-underline-offset:.22em;color:var(--pd-green);padding-block:12px}
+.board-receipt input {margin-top:8px;font:1rem monospace}
+#ritira-proposta {border-top:1px solid var(--pd-line);margin-top:22px;font-size:.94rem}
+#ritiro {display:grid;gap:10px;max-width:580px;margin-top:14px;justify-items:start}
+.report-controls {display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:8px}
+.report-controls select {width:auto}
+@media (max-width:750px) {
+  .board-compose {grid-template-columns:minmax(0,1fr);padding:17px}
+  .board-form {grid-template-columns:minmax(0,1fr)}
+  .board-form textarea,.board-form select {padding:10px}
+  .board-form .pd-button {width:100%;justify-content:center}
+  .board-consent {font-size:.9rem}
+  #bacheca .board-stories {row-gap:21px}
+  #bacheca .board-stories>h3 {padding-top:18px}
+  .entry-meta {display:block}
+  .entry-meta time {display:block;margin-top:4px}
+  .report-controls select {width:100%}
+}
+@media print {#bacheca,#manifesto {display:none!important}}

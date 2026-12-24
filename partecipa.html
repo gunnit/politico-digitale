@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="manifesto.css?v=30a317472c28">
   <link rel="stylesheet" href="firme.css?v=b7fc5bcb4dc2">
   <link rel="stylesheet" href="privacy.css?v=59fcb268077d">
-  <script src="partecipazione.js?v=f778b5457e14" defer></script>
+  <link rel="stylesheet" href="bacheca.css?v=ea1701fef9aa">
+  <script src="partecipazione.js?v=becc52712c19" defer></script>
+  <script src="bacheca.js?v=68c3803bb673" defer></script>
   <script src="firme.js?v=0f26567704b7" defer></script>
   <script defer src="consenso.js?v=57628ee55744" data-host="politicodigitale.eu" data-id="G-WKFR6VW8TQ"></script>
   <meta property="og:type" content="website">
@@ -49,9 +51,10 @@
       <p class="rubric">Politico Digitale · Le tue idee</p>
       <h1 class="pd-display">Partecipa</h1>
       <p class="invitation">Cosa cambieresti nella proposta?</p>
-      <p class="pd-lead">Puoi suggerire una modifica o segnalare un errore. Scrivi alla redazione in privato senza registrarti, oppure discuti la tua idea in pubblico su GitHub.</p>
+      <p class="pd-lead">Pubblica una proposta o commenta quelle degli altri, senza registrarti. Se preferisci, puoi scrivere in privato alla redazione.</p>
       <div class="actions">
-        <a class="pd-button pd-button-primary" href="/contatti">Scrivi alla redazione <span aria-hidden="true">→</span></a>
+        <a class="pd-button pd-button-primary" href="#nuova-proposta">Scrivi una proposta</a>
+        <a class="pd-link" href="/contatti">Scrivi in privato</a>
         <a class="pd-link" href="#manifesto">Crea il tuo manifesto</a>
         <a class="pd-link" href="#bacheca">Vai alla bacheca ↓</a>
         <a class="pd-link" href="#calcolo">Calcola le firme</a>
@@ -98,8 +101,8 @@
         </div>
         <p role="status" aria-live="polite" id="proposta-stato"></p>
         <div id="condividi-regola">
-          <p>Per inviare la proposta, copia il testo e incollalo nel <a id="proposta-privata" href="https://docs.google.com/forms/d/e/1FAIpQLSejecFHw7MCIfC43IUTL4zmrk1E9hpLbAt3_Y_No2KeX9GMbQ/viewform?hl=it" target="_blank" rel="noopener noreferrer">modulo riservato ↗</a> (Google, senza account) o <a id="proposta-bacheca" href="https://github.com/gunnit/politico-digitale/issues/new?template=proposta.md" target="_blank" rel="noopener noreferrer">su GitHub ↗</a> (con profilo pubblico).</p>
-          <p>Conferma l’invio solo dopo aver rimosso nomi e dati personali. <a href="/privacy#messaggi">Privacy</a></p>
+          <button type="button" class="pd-button pd-button-dark" id="proposta-bacheca" hidden>Porta la bozza in bacheca</button>
+          <p>Puoi rileggerla prima di pubblicare. Per scrivere in privato, copia il testo nel <a id="proposta-privata" href="https://docs.google.com/forms/d/e/1FAIpQLSejecFHw7MCIfC43IUTL4zmrk1E9hpLbAt3_Y_No2KeX9GMbQ/viewform?hl=it" target="_blank" rel="noopener noreferrer">modulo riservato ↗</a>.</p>
         </div>
       </form>
       <noscript><p>Attiva JavaScript per modificare e scaricare il manifesto. Puoi anche <a href="/contatti">scrivere alla redazione</a> o <a href="#bacheca">leggere le proposte</a>.</p></noscript>
@@ -111,19 +114,20 @@
   </section>
   <section class="public-board" id="bacheca" aria-labelledby="titolo-bacheca">
     <div>
-      <p class="rubric">Dalla redazione</p>
+      <p class="rubric">Proposte e commenti</p>
       <h2 class="display" id="titolo-bacheca">Bacheca pubblica</h2>
     </div>
     <div class="board-intro">
-      <p>Quale regola cambieresti? Parti da una delle proposte di Politico Digitale o apri una discussione su GitHub. Il testo e il tuo profilo saranno pubblici.</p>
+      <p>Quale regola cambieresti? Scrivi qui la tua idea o rispondi alle proposte della redazione e dei lettori. I messaggi sono pubblici. Non serve un account.</p>
       <div class="actions">
-        <a class="pd-button pd-button-dark" href="https://github.com/gunnit/politico-digitale/issues/new?template=proposta.md" target="_blank" rel="noopener noreferrer">Proponi su GitHub ↗</a>
-        <a class="pd-link" href="https://github.com/gunnit/politico-digitale/issues/new?template=rettifica.md" target="_blank" rel="noopener noreferrer">Chiedi una rettifica ↗</a>
+        <a class="pd-button pd-button-dark" href="#nuova-proposta">Scrivi una proposta</a>
+        <a class="pd-link" href="#stato-proposte">Discussioni dei lettori</a>
         <a class="pd-link" href="/contatti">Scrivi in privato</a>
       </div>
     </div>
-    <div class="board-stories">
-      <article>
+    <div class="board-stories" aria-label="Proposte di Politico Digitale">
+      <h3>Dalla redazione</h3>
+      <article data-thread="ed-l-altra-porta">
         <a href="/temi#immigrazione">
           <img src="racconti/l-altra-porta/copertina.webp" alt="" width="1280" height="720" loading="lazy">
           <p class="rubric">Sportelli · L’altra porta</p>
@@ -132,7 +136,7 @@
         <p>Proponiamo di provare per due mesi una mappa con le istruzioni nella lingua scelta. Quanti appuntamenti saltano prima e dopo il cambio?</p>
         <a class="pd-link" href="/partecipa?tema=l-altra-porta#manifesto">Riscrivi la regola →</a>
       </article>
-      <article>
+      <article data-thread="ed-asili-nido">
         <a href="/asili-nido#progetto">
           <img src="assets/nidi-480.webp" alt="" width="480" height="347" loading="lazy">
           <p class="rubric">Asili nido · Bozza aggiornata</p>
@@ -141,7 +145,7 @@
         <p>La prima bozza aggiungeva mezz’ora in un nido di Bologna. Ora proponiamo di scegliere gli orari con le famiglie, contando anche il viaggio.</p>
         <a class="pd-link" href="/partecipa?tema=asili-nido#manifesto">Proponi un orario →</a>
       </article>
-      <article>
+      <article data-thread="ed-cinque-minuti">
         <a href="/temi#trasporti">
           <img src="racconti/cinque-minuti/copertina.webp" alt="" width="1280" height="720" loading="lazy">
           <p class="rubric">Trasporti · Cinque minuti</p>
@@ -151,24 +155,56 @@
         <a class="pd-link" href="/partecipa?tema=cinque-minuti#manifesto">Cambia la proposta →</a>
       </article>
     </div>
-        <div class="stato-proposte" id="stato-proposte">
-      <h3 id="titolo-stato-proposte">Le proposte dei lettori</h3>
-      <p><a href="https://github.com/gunnit/politico-digitale/issues?q=is%3Aissue" target="_blank" rel="noopener noreferrer">Apri tutte le discussioni e le rettifiche su GitHub ↗</a> oppure filtra per stato. I messaggi privati restano riservati.</p>
-      <ul aria-labelledby="titolo-stato-proposte">
-        <li>
-          <a class="pd-link" href="https://github.com/gunnit/politico-digitale/issues?q=is%3Aissue%20label%3Aproposta%20-label%3A%22in%20discussione%22%20-label%3Aadottata">Ricevute <span aria-hidden="true">↗</span></a>
-          <p>Le idee pubblicate dai lettori in attesa di discussione.</p>
-        </li>
-        <li>
-          <a class="pd-link" href="https://github.com/gunnit/politico-digitale/issues?q=is%3Aissue%20label%3Aproposta%20label%3A%22in%20discussione%22%20-label%3Aadottata">In discussione <span aria-hidden="true">↗</span></a>
-          <p>Le proposte su cui la redazione ha aperto un confronto.</p>
-        </li>
-        <li>
-          <a class="pd-link" href="https://github.com/gunnit/politico-digitale/issues?q=is%3Aissue%20label%3Aproposta%20label%3Aadottata">Adottate <span aria-hidden="true">↗</span></a>
-          <p>Le idee che la redazione ha accolto nelle proposte pubblicate.</p>
-        </li>
-      </ul>
+        <div id="thread-redazione" class="board-panel" hidden></div>
+    <div id="nuova-proposta" class="board-compose">
+      <div>
+        <p class="rubric">In pubblico · Senza account</p>
+        <h3>Scrivi una proposta</h3>
+        <p>Che cosa cambieresti? Spiega chi potrebbe farlo e come capiresti se funziona.</p>
+        <p>Puoi anche segnalare un errore scegliendo «Rettifica». Evita nomi, recapiti, link e informazioni su altre persone.</p>
+        <p>Per un messaggio riservato <a href="/contatti">scrivi alla redazione</a>.</p>
+      </div>
+      <div id="scrivi-proposta">
+        <p class="board-fallback">Per pubblicare o commentare attiva JavaScript. Puoi anche <a href="/contatti">inviare un messaggio in privato</a>.</p>
+      </div>
     </div>
+    <div id="stato-proposte" class="board-feed">
+      <div class="feed-heading">
+        <h3>Le proposte dei lettori</h3>
+        <button class="underlink" id="aggiorna-proposte" type="button" hidden>Aggiorna</button>
+      </div>
+      <p class="board-note" id="attesa-proposte" role="status"></p>
+      <div id="elenco-proposte"></div>
+      <button class="pd-button pd-button-dark" id="altre-proposte" type="button" hidden>Altre proposte</button>
+      <details id="ritira-proposta" hidden>
+        <summary>Elimina un tuo messaggio con il codice</summary>
+        <p>Incolla il codice privato ricevuto dopo la pubblicazione. Se elimini una proposta, spariranno anche i suoi commenti.</p>
+        <form id="ritiro" autocomplete="off">
+          <label for="codice-ritiro">Codice di rimozione</label>
+          <input id="codice-ritiro" class="pd-input" type="password" required maxlength="72" autocomplete="off" spellcheck="false">
+          <button class="pd-button pd-button-dark" type="submit">Elimina messaggio</button>
+          <p role="status"></p>
+        </form>
+      </details>
+    </div>
+    <template id="modulo-pubblico">
+      <form class="board-form" autocomplete="off">
+        <label class="topic-picker">Tema
+          <select required></select>
+        </label>
+        <label class="post-text"><span>La tua proposta</span>
+          <textarea autocomplete="off" class="pd-textarea" minlength="3" maxlength="1800" rows="5" spellcheck="false" required placeholder="Propongo di…"></textarea>
+        </label>
+        <div class="post-meta"><span>Niente dati personali o sanitari.</span><span class="post-count"></span></div>
+        <input class="board-trap" type="text" tabindex="-1" aria-hidden="true" autocomplete="off" title="Lascia vuoto">
+        <label class="board-consent">
+          <input type="checkbox" required>
+          <span>Acconsento al trattamento e alla pubblicazione del mio testo, anche se rivela opinioni politiche. Posso ritirare il consenso eliminandolo. <a href="/privacy#bacheca" target="_blank" rel="noopener noreferrer">Privacy</a></span>
+        </label>
+        <button class="pd-button pd-button-primary" type="submit">Pubblica proposta</button>
+        <p role="status" class="board-status"></p>
+      </form>
+    </template>
 
   </section>
   <section id="raccolta-firme" aria-labelledby="titolo-firme" class="signature-drive">
