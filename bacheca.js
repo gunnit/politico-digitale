@@ -146,6 +146,7 @@
       toggle.setAttribute("aria-expanded", String(!panel.hidden));
       if (!panel.hidden) reason.focus();
     });
+    toggle.classList.add("report-toggle");
     toggle.setAttribute("aria-expanded","false");
     panel.append(reason,send);
     row.append(panel,message);

@@ -11,6 +11,13 @@
 #bacheca .entry-actions {display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap}
 #bacheca .entry-actions button {min-height:44px}
 #bacheca .entry-actions>:first-child {color:var(--pd-red)}
+#bacheca .entry-actions .report-toggle {
+  min-width:44px;font-size:.8125rem;font-weight:400;
+  color:var(--pd-field-hint);text-decoration-color:var(--pd-line)
+}
+#bacheca .report-toggle:is(:hover,:focus-visible,[aria-expanded="true"]) {
+  color:var(--pd-green);text-decoration-color:currentColor
+}
 #bacheca .board-compose, .board-feed, #thread-redazione {grid-column:1/-1;scroll-margin-top:16px}
 .board-compose {
   display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
