@@ -66,6 +66,11 @@ final class Controller: UIViewController, WKNavigationDelegate {
         }
     }
     func capture(_ slug:String,done:@escaping ()->Void){
+        if slug=="index-action" {
+            web.evaluateJavaScript("JSON.stringify(['endtime','trip'].map(id=>{const t=document.getElementById(id).getBoundingClientRect();return [t.left,t.top,t.right,t.bottom]}))"){value,_ in
+                if let s=value as? String {try? s.write(to:self.dir.appendingPathComponent("ios-controls.json"),atomically:true,encoding:.utf8)}
+            }
+        }
         let config=WKSnapshotConfiguration()
         config.snapshotWidth=NSNumber(value:Double(web.bounds.width/UIScreen.main.scale)*1.5)
         web.takeSnapshot(with:config){img,_ in

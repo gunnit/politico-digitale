@@ -37,4 +37,7 @@ data=json.loads(Path('proof/iphone/ios-pages.json').read_text())
 for row in data:
  print('iOS',row['path'],row['w'],row['sw'],row['flags'][:1],row['broken'])
 assert len(data)==len(list(Path('.').glob('*.html')))
+left,right=json.loads(Path('proof/iphone/ios-controls.json').read_text())
+print('Time',left,'Trip',right)
+assert left[2] < right[0] and abs(left[1]-right[1])<1
 PY

@@ -12,19 +12,30 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify Safari in the iPhone Simulator
+      - name: Prepare the iPhone Simulator
         run: |
           xcodebuild -version
           safaridriver --version
           sudo safaridriver --enable
-          python3 -u .github/qa/safari.py iphone
-      - name: Test the iOS web view if the driver cannot control Safari
-        if: failure()
+          python3 -u .github/qa/safari.py iphone --boot
+      - name: Verify iOS WebKit and native time control dimensions
         run: bash .github/qa/ios.sh
+      - name: Save iOS WebKit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-webview
+          path: proof/iphone/ios-*
+          retention-days: 1
+      - name: Verify in the Safari app
+        if: always()
+        run: python3 -u .github/qa/safari.py iphone
       - name: Save phone evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: layout-iphone
-          path: proof/iphone
+          path: |
+            proof/iphone
+            !proof/iphone/ios-*
           retention-days: 1
