@@ -200,9 +200,11 @@ body { padding: 0; max-width: none; }
   letter-spacing: -.04em;
   grid-column: 1 / -1;
 }
-.inchieste a { display: grid; align-items: center; grid-template-columns: 32% 1fr; gap: 5%; }
-.inchieste .thumb { height: auto; width: 100%; aspect-ratio: 1.08; }
-.inchieste .thumb img { filter: none; }
+/* La cornice riserva lo spazio prima che Safari carichi la foto verticale. */
+.inchieste a { display: flex; align-items: center; column-gap: 5%; }
+.inchieste a > div { flex: 1; min-width: 0; }
+.inchieste .thumb { position: relative; flex: none; height: auto; width: 32%; aspect-ratio: 1.08; }
+.inchieste .thumb img { position: absolute; inset: 0; filter: none; }
 .inchieste h3, #main .latest h3 { font: 620 clamp(23px, 2vw, 33px)/1.13 var(--nr); letter-spacing: -.027em; text-wrap: balance; }
 .inchieste h3 { margin-top: .52em; }
 .inchieste a:hover h3 { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
@@ -239,8 +241,9 @@ footer a, footer button { padding-block: .32em; }
   #confronto > div:first-child { padding: 0 2% 0 0; }
   #confronto > div + div { padding: 0 0 0 2%; }
   #confronto strong { font-size: clamp(23px, 4.1vw, 35px); }
-  .inchieste { grid-template-columns: 1fr; }
-  .inchieste a { grid-template-columns: min(28%, 175px) 1fr; gap: 4%; }
+  .inchieste { display: flex; flex-direction: column; }
+  .inchieste a { column-gap: 4%; }
+  .inchieste .thumb { width: min(28%, 175px); }
   .inchieste h3 { font-size: clamp(21px, 3.3vw, 30px); }
   #nav { gap: 2vw; font-size: 15px; }
   .brand { font-size: 24px; }
@@ -302,8 +305,7 @@ footer a, footer button { padding-block: .32em; }
   .stato time { flex-basis: 100%; }
   .orologio { gap: .6vw; }
   #arrivo { font-size: 24vw; }
-  .inchieste a { grid-template-columns: 24% 1fr; }
-  .inchieste .thumb { aspect-ratio: .7; }
+  .inchieste .thumb { width: 24%; aspect-ratio: .7; }
 }
 @media (prefers-reduced-motion: reduce) {
   .orologio button, #turno span, .approfondisci span { transition: none; }
