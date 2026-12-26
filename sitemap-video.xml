@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-26</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-26/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 26 dicembre 2026</video:title>
+      <video:description>A22, le ore da bollino nero verso il Brennero e verso Modena. Le scadenze della manovra, Solimena a Capodimonte e la sfida per il primato in Serie B.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/auy_gdczwjw</video:player_loc>
+      <video:publication_date>2026-12-26T14:23:26+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-24</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-24/copertina.jpg</video:thumbnail_loc>
