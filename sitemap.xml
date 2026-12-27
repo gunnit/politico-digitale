@@ -31,6 +31,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-27</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-27/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 27 dicembre 2026</video:title>
+      <video:description>Allerta valanghe sulle Dolomiti venete, treni e bus a Trieste, il fine settimana nel congedo parentale e il ricordo di Ernesto Colnago.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/04lVbA4AQI0</video:player_loc>
+      <video:publication_date>2026-12-27T11:11:39+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-26</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-26/copertina.jpg</video:thumbnail_loc>
