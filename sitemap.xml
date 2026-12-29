@@ -31,6 +31,16 @@
     <loc>https://politicodigitale.eu/videoteca</loc>
   </url>
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-29</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-29/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 29 dicembre 2026</video:title>
+      <video:description>La risposta italiana alla crisi a Cuba, la fiducia sulla manovra al Senato, i contributi sociali nel costo del lavoro secondo l’Istat e la discesa di Bormio.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/XpmXPgru54E</video:player_loc>
+      <video:publication_date>2026-12-29T09:50:17+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-28</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-28/copertina.jpg</video:thumbnail_loc>
