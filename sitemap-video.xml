@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-30</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-30/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 30 dicembre 2026</video:title>
+      <video:description>Le previsioni del traffico per Capodanno, il voto finale sul bilancio 2027, i musei gratuiti a Roma e i risultati del supergigante di Bormio.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/LlIG52859kI</video:player_loc>
+      <video:publication_date>2026-12-30T20:58:46+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-29</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-29/copertina.jpg</video:thumbnail_loc>
