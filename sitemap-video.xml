@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://politicodigitale.eu/notizie-2026-12-31</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-31/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario del 31 dicembre 2026</video:title>
+      <video:description>Gli orari della metro di Roma a Capodanno, le bollette della luce in Maggior Tutela, i dati Istat sulla fiducia e le semifinali di Coppa Italia di pallavolo.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/jDSsBXWtox0</video:player_loc>
+      <video:publication_date>2026-12-31T09:17:14+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-30</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-30/copertina.jpg</video:thumbnail_loc>
