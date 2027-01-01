@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://politicodigitale.eu/notizie-2027-01-01</loc>
+    <video:video>
+      <video:thumbnail_loc>https://politicodigitale.eu/notizie/2027-01-01/copertina.jpg</video:thumbnail_loc>
+      <video:title>Il notiziario dell’1 gennaio 2027</video:title>
+      <video:description>Il pedaggio tra Tarquinia e Civitavecchia, gli auguri di Mattarella e l’IA, il concerto alla Fenice e il primato di Battocletti a Bolzano.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/EgV_QZ0_yIw</video:player_loc>
+      <video:publication_date>2027-01-01T09:50:14+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://politicodigitale.eu/notizie-2026-12-31</loc>
     <video:video>
       <video:thumbnail_loc>https://politicodigitale.eu/notizie/2026-12-31/copertina.jpg</video:thumbnail_loc>
